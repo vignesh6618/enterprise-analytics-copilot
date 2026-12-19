@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Analytics Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(56, 189, 248, 0.26) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 22%, rgba(167, 139, 250, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 95%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+        linear-gradient(135deg, #e0f0ff 0%, #eef4ff 48%, #ede7ff 100%);
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .studio-header {
+      background: linear-gradient(90deg, #06359c 0%, #0b49c7 48%, #1055dc 100%);
+      box-shadow: 0 6px 24px -4px rgba(6, 53, 156, 0.35);
+    }
+    .frosted-bar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px -8px rgba(30, 58, 138, 0.12), 0 4px 12px -4px rgba(79, 70, 229, 0.08);
+    }
+    .studio-panel {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 40px -10px rgba(30, 58, 138, 0.14);
+    }
+    .btn-enhance {
+      background: linear-gradient(180deg, #fff1c9 0%, #ffe094 100%);
+      border: 1px solid #f7c768;
+      color: #92400e;
+      box-shadow: 0 4px 12px -2px rgba(245, 158, 11, 0.28);
+    }
+    .btn-enhance:hover { background: linear-gradient(180deg, #ffe9ad 0%, #ffd573 100%); }
+    .btn-run {
+      background: linear-gradient(90deg, #0d6efd 0%, #4f46e5 55%, #7c3aed 100%);
+      box-shadow: 0 6px 18px -3px rgba(79, 70, 229, 0.45);
+    }
+    .btn-run:hover { background: linear-gradient(90deg, #2563eb 0%, #6366f1 55%, #8b5cf6 100%); }
+    .btn-connect {
+      background: linear-gradient(90deg, #7c3aed 0%, #6d28d9 100%);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      box-shadow: 0 4px 14px -2px rgba(109, 40, 217, 0.45);
+    }
+    .btn-connect:hover { background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%); }
+    .tab-active {
+      background: linear-gradient(90deg, #0d6efd 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #ffffff !important;
+      position: relative;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
+    }
+    .tab-active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #22d3ee 0%, #818cf8 45%, #fbbf24 75%, #f43f5e 100%);
+    }
+    .report-desk {
+      background-color: #e4ecfa;
+      background-image: radial-gradient(#93a8cf 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; border-radius: 0.65rem; overflow: hidden; }
+    .prose th, .prose td { border: 1px solid #cbd5e1; padding: 0.6rem 0.85rem; text-align: left; }
+    .prose th { background: linear-gradient(90deg, #e0f2fe 0%, #ede9fe 100%); color: #1e3a8a; font-weight: 700; }
+    .prose tr:nth-child(even) td { background-color: #f8fafc; }
+    .prose h2, .prose h3 { color: #0f172a; font-weight: 700; margin-top: 1.25rem; margin-bottom: 0.5rem; }
+    .prose ul { list-style-type: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+    .bi-card { position: absolute; transition: box-shadow 0.15s; }
+    .bi-card.selected { outline: 2px solid #4f46e5; box-shadow: 0 12px 28px -5px rgba(79, 70, 229, 0.3); z-index: 20; }
+    .resize-handle {
+      position: absolute; right: 2px; bottom: 2px; width: 14px; height: 14px;
+      cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, #4f46e5 50%);
+      border-bottom-right-radius: 6px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #powerBiCanvas, #powerBiCanvas * { visibility: visible; }
+      .no-print, .resize-handle { display: none !important; }
+      .bi-card { outline: none !important; box-shadow: none !important; }
+      #powerBiCanvas { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Royal Blue Top Bar -->
+  <header class="studio-header sticky top-0 z-30 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 border border-white/30 flex items-center justify-center font-extrabold text-white text-base shadow-lg">
+        AI
+      </div>
+      <div>
+        <h1 class="text-lg font-bold text-white tracking-tight">Enterprise Analytics Studio</h1>
+        <p class="text-[11px] text-sky-200 font-medium">Multi-Agent Text-to-SQL • ML Risk & Anomaly • Hybrid Policy RAG</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex items-center gap-2 bg-blue-950/55 border border-sky-300/30 rounded-full px-4 py-1.5 backdrop-blur">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs text-sky-200">Workspace:</span>
+        <select id="workspaceSelect" onchange="switchWorkspace(this.value)" class="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer"></select>
+        <button id="deleteWsBtn" onclick="deleteActiveWorkspace()" title="Remove workspace" class="hidden text-xs text-rose-300 hover:text-white ml-1 font-bold">✕</button>
+      </div>
+
+      <button onclick="openDataModal()" class="btn-connect text-white text-xs font-semibold px-4 py-2 rounded-full transition flex items-center gap-2">
+        <span>+ Connect DB / Folders / PDFs</span>
+        <span id="pdfBadge" class="bg-indigo-950/75 text-sky-200 px-2 py-0.5 rounded-full text-[10px] font-bold">0 PDFs</span>
+      </button>
+
+      <div class="flex items-center bg-amber-400 rounded-full shadow overflow-hidden">
+        <button id="scanBtn" onclick="runComplianceScan()" class="hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 transition">
+          🛡️ Compliance Scan
+        </button>
+        <button onclick="openRulesModal()" title="View or edit compliance rules & SQL" class="bg-amber-500/80 hover:bg-amber-300 text-slate-950 text-xs font-bold px-2.5 py-2 border-l border-amber-600/30 transition">
+          ⚙️ Rules
+        </button>
+      </div>
+
+      <button onclick="viewSchema()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3.5 py-2 rounded-full border border-white/25 transition">
+        Schema
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 flex flex-col gap-5">
+    <!-- Frosted Query Bar -->
+    <div class="frosted-bar rounded-3xl p-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Ask any question or follow-up (e.g., 'Now filter that to West Region' or 'Run Isolation Forest anomaly detection')..."
+          class="flex-1 min-w-[260px] bg-white border border-blue-200/90 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 shadow-inner focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-400/25"
+          onkeydown="if(event.key==='Enter') submitQuery()"
+        />
+        <button id="enhanceBtn" onclick="enhancePrompt()" class="btn-enhance font-bold px-5 py-3.5 rounded-2xl text-xs transition flex items-center gap-1.5">
+          <span>✨ Enhance Prompt</span>
+        </button>
+        <button id="askBtn" onclick="submitQuery()" class="btn-run text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition flex items-center gap-2">
+          <span>▶ Run Analysis</span>
+        </button>
+      </div>
+
+      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-semibold text-slate-600">💡 Try Prompts:</span>
+          <button onclick="setPrompt(this.innerText)" class="text-xs bg-sky-100/90 hover:bg-sky-200/80 text-blue-800 font-medium px-3.5 py-1.5 rounded-full border border-sky-300/80 transition">
+            Make a donut chart of delayed orders by carrier
+          </button>
+          <button onclick="setPrompt(this.innerText)" class="text-xs bg-violet-100/90 hover:bg-violet-200/80 text-indigo-800 font-medium px-3.5 py-1.5 rounded-full border border-violet-300/80 transition">
+            Plot monthly profit margin by category for Q3 2026 as an area chart and cite breaches
+          </button>
+          <button id="mlPromptBtn" onclick="setPrompt(this.innerText)" class="text-xs bg-emerald-100/90 hover:bg-emerald-200/80 text-emerald-800 font-medium px-3.5 py-1.5 rounded-full border border-emerald-300/80 transition">
+            Run Isolation Forest anomaly detection and report delay risk ROC-AUC
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="agentBadges" class="flex gap-1.5 text-xs"></div>
+          <button id="traceToggleBtn" onclick="toggleTraceDrawer()" class="hidden text-xs bg-slate-900 hover:bg-slate-800 text-cyan-300 font-semibold px-3 py-1 rounded-full shadow-sm transition">
+            🔍 Agent Trace
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Live Agent Trace Drawer -->
+      <div id="traceDrawer" class="hidden mt-4 bg-slate-950 text-slate-100 rounded-2xl p-4 border border-slate-800 shadow-inner">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Multi-Agent Execution Trace & Latency</span>
+          <span id="resolvedPromptLabel" class="text-[11px] text-slate-400 italic"></span>
+        </div>
+        <div id="traceStepsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- Inline Error Banner -->
+    <div id="errorBanner" class="hidden bg-rose-50 border border-rose-300 text-rose-900 rounded-2xl px-4 py-3 text-xs flex items-center justify-between gap-3 shadow-sm">
+      <span id="errorBannerText" class="font-medium"></span>
+      <button onclick="document.getElementById('errorBanner').classList.add('hidden')" class="text-rose-700 hover:text-rose-950 font-bold">✕</button>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden studio-panel rounded-3xl p-12 text-center">
+      <div class="inline-block animate-spin rounded-full h-9 w-9 border-4 border-indigo-600 border-t-transparent"></div>
+      <p class="mt-3 text-sm text-slate-700 font-semibold">Agents are querying data, running ML models & verifying policy lineage...</p>
+    </div>
+
+    <!-- Main Studio Container -->
+    <div class="studio-panel rounded-3xl overflow-hidden flex-1 flex flex-col">
+      <div class="flex flex-wrap border-b border-slate-200/80 bg-white/60 px-4 pt-3 gap-2">
+        <button onclick="switchTab('insights')" id="tab-insights" class="tab-btn tab-active px-5 py-2.5 text-xs font-bold rounded-t-xl transition">
+          1. Executive Insights
+        </button>
+        <button onclick="switchTab('chart')" id="tab-chart" class="tab-btn px-5 py-2.5 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/60 transition">
+          2. Interactive Chart
+        </button>
+        <button onclick="switchTab('data')" id="tab-data" class="tab-btn px-5 py-2.5 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/60 transition">
+          3. SQL & Data Table
+        </button>
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-5 py-2.5 text-xs font-semibold rounded-t-xl text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/60 transition">
+          4. Dashboard Sheet (<span id="pinCount">0</span>)
+        </button>
+      </div>
+
+      <!-- Tab 1: Executive Insights + Multi-Turn Sub-Chat & Direct KPI Pinning -->
+      <div id="panel-insights" class="p-6 flex flex-col gap-5 bg-white/95 flex-1">
+        <!-- Empty State Hero (Hidden once a conversation starts) -->
+        <div id="insightsEmptyHero" class="py-10 flex flex-col items-center justify-center text-center">
+          <svg class="w-40 h-28 mb-4 drop-shadow-sm" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="62" cy="82" r="38" fill="#bae6fd" fill-opacity="0.65"/>
+            <circle cx="142" cy="72" r="36" fill="#ddd6fe" fill-opacity="0.7"/>
+            <rect x="44" y="24" width="104" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="58" y="36" width="28" height="5" rx="2.5" fill="#cbd5e1"/>
+            <rect x="58" y="45" width="18" height="4" rx="2" fill="#e2e8f0"/>
+            <rect x="60" y="74" width="12" height="20" rx="3" fill="#38bdf8"/>
+            <rect x="78" y="64" width="12" height="30" rx="3" fill="#0ea5e9"/>
+            <rect x="96" y="54" width="12" height="40" rx="3" fill="#4f46e5"/>
+            <rect x="114" y="44" width="12" height="50" rx="3" fill="#f59e0b"/>
+            <circle cx="132" cy="84" r="22" fill="#e0f2fe" fill-opacity="0.55" stroke="#6366f1" stroke-width="3.5"/>
+            <line x1="148" y1="100" x2="164" y2="116" stroke="#312e81" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 34L35 28L38 34L44 37L38 40L35 46L32 40L26 37L32 34Z" fill="#14b8a6"/>
+          </svg>
+          <p class="text-lg font-extrabold text-slate-900">
+            Ask a main question above or click <span class="text-amber-600">🛡️ Compliance Scan</span>
+          </p>
+          <p class="text-sm text-slate-500 mt-1">Then use the follow-up chat below to drill down, compare segments, and pin numbers straight to your Dashboard KPIs.</p>
+          <div id="workspaceExamplesBox" class="hidden mt-5 flex flex-col items-center gap-2 max-w-2xl">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Suggested Questions for This Workspace</span>
+            <div id="workspaceExamplesList" class="flex flex-wrap justify-center gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Multi-Turn Conversation Thread -->
+        <div id="chatThreadContainer" class="hidden flex flex-col gap-4 max-h-[520px] overflow-y-auto pr-1"></div>
+
+        <!-- Dedicated Sub-Chat Follow-Up Bar -->
+        <div id="subChatBar" class="hidden bg-gradient-to-r from-sky-50/90 to-indigo-50/90 border border-indigo-200/90 rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-indigo-800 uppercase">💬 Continue Thread:</span>
+              <button onclick="sendFollowUp('Break that down by region')" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full border border-indigo-200 transition">+ By Region</button>
+              <button onclick="sendFollowUp('Show that as a bar chart')" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full border border-indigo-200 transition">+ As Bar Chart</button>
+              <button onclick="sendFollowUp('Check policy guidelines and SLA breaches for this')" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 font-semibold px-2.5 py-1 rounded-full border border-indigo-200 transition">+ Check Policy Rules</button>
+            </div>
+            <button onclick="resetConversationThread()" class="text-[11px] text-rose-600 hover:text-rose-500 font-semibold">Clear Thread</button>
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="followUpInput"
+              type="text"
+              placeholder="Ask a follow-up without changing your main question (e.g., 'What was the Consumer amount?' or 'Filter only to SwiftLogix')..."
+              class="flex-1 bg-white border border-indigo-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+              onkeydown="if(event.key==='Enter') submitFollowUp()"
+            />
+            <button id="followUpBtn" onclick="submitFollowUp()" class="btn-run text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              Send Follow-Up ↵
+            </button>
+          </div>
+        </div>
+
+        <!-- Grounding & Jump-to-Source Links Bar -->
+        <div id="sourceJumpBar" class="hidden border-t border-slate-200 pt-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">✓ Data Grounding & Source Links (Zero-Hallucination Audit)</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchTab('data')" class="text-xs bg-sky-100 hover:bg-sky-200 text-blue-800 font-semibold px-3 py-1.5 rounded-full border border-sky-300 transition">
+                🔗 Jump to Gathered SQL & Data Table →
+              </button>
+              <button id="jumpChartLink" onclick="switchTab('chart')" class="hidden text-xs bg-violet-100 hover:bg-violet-200 text-indigo-800 font-semibold px-3 py-1.5 rounded-full border border-violet-300 transition">
+                📊 Jump to Interactive Visual →
+              </button>
+            </div>
+          </div>
+          <div id="citationsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 empty:hidden"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Interactive Chart + Optional Code Drawer -->
+      <div id="panel-chart" class="hidden p-6 flex flex-col gap-4 bg-white/95">
+        <div id="chartToolbar" class="hidden flex flex-wrap justify-between items-center gap-3 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-3 rounded-2xl border border-indigo-200/80 shadow-sm">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-slate-700">Switch Visual Type:</label>
+            <select id="liveChartType" onchange="restyleMainChart(this.value)" class="bg-white border border-indigo-200 text-xs font-bold text-indigo-700 rounded-xl px-3 py-1.5 shadow-sm">
+              <option value="auto">Auto (AI Selected)</option>
+              <option value="bar">Bar Chart</option>
+              <option value="line">Line Chart</option>
+              <option value="area">Area Chart</option>
+              <option value="pie">Pie Chart</option>
+              <option value="donut">Donut Chart</option>
+              <option value="scatter">Scatter Plot</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleChartCode()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+              &lt;/&gt; Show Chart Code
+            </button>
+            <button onclick="pinCurrentChart()" class="btn-run text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+              + Add Visual to Dashboard Sheet
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div id="plotlyChart" class="w-full h-[460px]"></div>
+        </div>
+
+        <div id="chartCodeBox" class="hidden flex flex-col gap-2 bg-slate-900 text-slate-100 rounded-2xl p-4 shadow-lg">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold uppercase text-cyan-400">Generated Python Plotly Chart Code</span>
+            <button onclick="copyChartCode()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-lg text-slate-200">Copy Code</button>
+          </div>
+          <pre id="chartCodePre" class="text-xs text-emerald-300 overflow-x-auto"></pre>
+        </div>
+
+        <p id="noChartMsg" class="text-sm text-slate-500 text-center py-8">No chart generated yet. Ask for a pie, donut, line, bar, area, or scatter visual!</p>
+      </div>
+
+      <!-- Tab 3: SQL & Data Table -->
+      <div id="panel-data" class="hidden p-6 flex flex-col gap-4 bg-white/95">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Executed Read-Only SQL & Verified Records</span>
+          <div class="flex gap-2">
+            <button onclick="pinCurrentTable()" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-xl font-semibold shadow-sm">+ Pin table</button>
+            <button onclick="exportWorkbook('xlsx')" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-xl font-semibold shadow-sm">Export Excel (.xlsx)</button>
+            <button onclick="exportWorkbook('csv')" class="text-xs bg-sky-50 hover:bg-sky-100 text-blue-800 px-3.5 py-1.5 rounded-xl border border-sky-200 font-semibold">Download CSV</button>
+          </div>
+        </div>
+        <pre id="sqlBox" class="bg-slate-900 border border-slate-800 p-4 rounded-2xl text-xs text-cyan-300 overflow-x-auto shadow-inner">-- No SQL executed yet</pre>
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl max-h-96 bg-white shadow-sm">
+          <table id="dataTable" class="w-full text-left text-xs"></table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Freeform Dashboard Sheet -->
+      <div id="panel-dashboard" class="hidden p-6 flex flex-col gap-4 report-desk">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur p-3.5 rounded-2xl border border-indigo-200/80 shadow-sm">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Dashboard Sheet (Click Any Item to Style/Edit • Drag to Move • Drag Corner ↘ to Resize)</h3>
+            <p class="text-xs text-slate-500">Click any KPI card's <strong>✓ Verified SQL</strong> badge to inspect the exact query behind that number. <span id="lastRefreshedLabel" class="ml-2 text-indigo-700 font-semibold"></span></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="refreshDashBtn" onclick="refreshAllDashboardItems()" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-3 py-1.5 rounded-xl">↻ Refresh all</button>
+            <button onclick="addCanvasItem('title')" class="text-xs bg-violet-50 hover:bg-violet-100 text-indigo-800 border border-violet-200 font-semibold px-3 py-1.5 rounded-xl">+ Add Text / Title</button>
+            <button onclick="openKpiModal()" class="text-xs bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1.5 rounded-xl shadow-sm">+ Add Live KPI Card</button>
+            <button onclick="exportPowerBiPack()" class="btn-enhance text-xs font-bold px-3 py-1.5 rounded-xl">Export for Power BI (.xlsx)</button>
+            <button onclick="exportStandaloneHtml()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-1.5 rounded-xl shadow-sm">Export Interactive HTML</button>
+            <button onclick="window.print()" class="btn-run text-xs text-white font-semibold px-3 py-1.5 rounded-xl">Print / PDF</button>
+            <button onclick="clearDashboard()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl font-semibold">Clear</button>
+          </div>
+        </div>
+
+        <div id="selectionBar" class="hidden flex flex-wrap items-center gap-2.5 bg-gradient-to-r from-blue-900 to-indigo-900 text-white rounded-2xl px-4 py-2.5 text-xs shadow-lg">
+          <span class="font-bold text-cyan-300">Selected Card Controls:</span>
+          <div class="flex items-center gap-1.5">
+            <label class="text-sky-200">Card Fill:</label>
+            <select id="selBgColor" onchange="updateSelected('bgStyle', this.value)" class="bg-blue-950 border border-sky-400/40 rounded-lg px-2 py-1 text-white font-medium">
+              <option value="white">Pure White</option>
+              <option value="sky">Sky Blue Tint</option>
+              <option value="violet">Soft Lavender</option>
+              <option value="emerald">Mint Emerald</option>
+              <option value="amber">Warm Amber</option>
+              <option value="slate">Executive Dark Slate</option>
+            </select>
+          </div>
+
+          <div id="chartOnlyControls" class="flex flex-wrap items-center gap-2">
+            <label class="text-sky-200">Chart:</label>
+            <select id="selChartType" onchange="updateSelected('chartType', this.value)" class="bg-blue-950 border border-sky-400/40 rounded-lg px-2 py-1 text-white font-medium">
+              <option value="pie">Pie</option>
+              <option value="donut">Donut</option>
+              <option value="bar">Bar</option>
+              <option value="line">Line</option>
+              <option value="area">Area</option>
+              <option value="scatter">Scatter</option>
+            </select>
+            <label class="text-sky-200">Palette:</label>
+            <select id="selPalette" onchange="updateSelected('palette', this.value)" class="bg-blue-950 border border-sky-400/40 rounded-lg px-2 py-1 text-white font-medium">
+              <option value="corporate">Royal Blue & Violet</option>
+              <option value="emerald">Emerald & Sky</option>
+              <option value="sunset">Amber & Coral</option>
+            </select>
+            <button onclick="toggleSelectedLabels()" class="bg-white/15 hover:bg-white/25 border border-white/20 rounded-lg px-2.5 py-1 text-white font-medium">Toggle Labels</button>
+          </div>
+
+          <div id="textOnlyControls" class="hidden flex items-center gap-2">
+            <label class="text-sky-200">Text Size:</label>
+            <select id="selFontSize" onchange="updateSelected('fontSize', this.value)" class="bg-blue-950 border border-sky-400/40 rounded-lg px-2 py-1 text-white font-medium">
+              <option value="text-2xl font-extrabold">Dashboard Title (Large)</option>
+              <option value="text-lg font-bold">Section Header (Medium)</option>
+              <option value="text-xs font-normal">Body Note (Small)</option>
+            </select>
+          </div>
+
+          <button onclick="deleteSelected()" class="ml-auto bg-rose-500 hover:bg-rose-400 text-white font-semibold px-3 py-1 rounded-lg">Delete Selected</button>
+        </div>
+
+        <div id="powerBiCanvas" onclick="if(event.target===this) selectItem(null)" class="relative bg-white text-slate-900 rounded-2xl shadow-xl border border-indigo-200/80 w-full h-[780px] overflow-auto">
+          <div id="emptyDashMsg" class="pointer-events-none absolute inset-0 flex items-center justify-center text-slate-400 text-sm">
+            Blank Report Page — Add visuals from Tab 2 or click <strong>"+ Add Live KPI Card"</strong> / <strong>"+ Add Text / Title"</strong> above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- In-App Styled KPI Builder Modal -->
+  <div id="kpiModal" onclick="if(event.target===this) closeKpiModal()" class="hidden fixed inset-0 z-50 bg-blue-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-indigo-200 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl text-slate-900">
+      <div class="studio-header text-white px-5 py-3.5 flex justify-between items-center">
+        <h3 class="text-sm font-bold">Calculate Live Database KPI Card</h3>
+        <button onclick="closeKpiModal()" class="bg-white/20 hover:bg-rose-500 rounded-full px-2.5 py-0.5 text-xs font-bold">✕</button>
+      </div>
+      <div class="p-5 flex flex-col gap-4">
+        <p class="text-xs text-slate-600">Select a quick KPI preset or type any metric—our SQL agent will query your live workspace and attach the verifiable SQL query to the card.</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="document.getElementById('kpiMetricInput').value='Total Revenue'" class="text-xs bg-sky-50 hover:bg-sky-100 text-blue-800 border border-sky-200 px-2.5 py-1 rounded-full font-medium">Total Revenue</button>
+          <button onclick="document.getElementById('kpiMetricInput').value='Average Profit Margin %'" class="text-xs bg-violet-50 hover:bg-violet-100 text-indigo-800 border border-violet-200 px-2.5 py-1 rounded-full font-medium">Avg Profit Margin %</button>
+          <button onclick="document.getElementById('kpiMetricInput').value='Average Delivery Delay Days'" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full font-medium">Avg Delivery Delay</button>
+          <button onclick="document.getElementById('kpiMetricInput').value='Total Returned Orders'" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1 rounded-full font-medium">Total Returned Orders</button>
+        </div>
+        <input id="kpiMetricInput" type="text" placeholder="e.g., Total Revenue in West Region" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-blue-600" onkeydown="if(event.key==='Enter') submitLiveKpi()" />
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col gap-2 text-xs">
+          <span class="font-bold text-slate-700">Optional Threshold Coloring (Green = pass, Red = breach)</span>
+          <select id="kpiRuleSelect" onchange="applyRuleThresholdPreset(this.value)" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800">
+            <option value="">-- Optional: fill from active compliance rule --</option>
+          </select>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="kpiThresholdOp" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-slate-800">
+              <option value="">No threshold</option>
+              <option value=">=">&gt;= (at least)</option>
+              <option value="<=">&lt;= (at most)</option>
+            </select>
+            <input id="kpiThresholdVal" type="number" step="any" placeholder="Value (e.g. 18)" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800" />
+            <input id="kpiThresholdRule" type="text" placeholder="Rule label" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeKpiModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-xl">Cancel</button>
+          <button id="kpiSubmitBtn" onclick="submitLiveKpi()" class="btn-run text-xs text-white font-bold px-5 py-2 rounded-xl">Compute & Pin KPI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Workspace Modal -->
+  <div id="dataModal" onclick="if(event.target===this) closeDataModal()" class="hidden fixed inset-0 z-50 bg-blue-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-indigo-200 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
+      <div class="sticky top-0 z-10 studio-header text-white px-6 py-4 flex justify-between items-center">
+        <h2 class="text-base font-bold">Manage Isolated Data Workspaces & Documents</h2>
+        <button onclick="closeDataModal()" class="bg-white/20 hover:bg-rose-500 text-white rounded-full px-3.5 py-1 text-xs font-bold transition">✕ Close (Esc)</button>
+      </div>
+      <div class="p-6 overflow-y-auto flex flex-col gap-5">
+        <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200 rounded-2xl p-3.5 text-xs text-slate-700">
+          <strong class="text-blue-700">Data Isolation Guarantee:</strong> Adding a new database link, file, or folder creates a separate workspace. Your previous databases and uploaded PDFs remain completely untouched.
+        </div>
+        <p class="text-[11px] text-slate-500">Your question, the table schema, up to 2 sample rows per table, query results and matching document passages are sent to Gemini/Groq. Check your provider's data-use terms before uploading sensitive data.</p>
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold uppercase text-blue-700">1. Connect New SQL Database Link</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="newDbName" type="text" placeholder="Workspace Name" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900" />
+            <input id="newDbUrl" type="text" placeholder="URL (postgresql://... or sqlite:///C:/path/db.sqlite)" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900" />
+          </div>
+          <button onclick="saveDbLink()" class="self-start bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-4 py-2 rounded-xl">Connect & Switch to DB</button>
+        </div>
+        <hr class="border-slate-200" />
+        <div class="flex flex-col gap-2">
+          <label class="text-xs font-bold uppercase text-emerald-700">2. Import CSV/Excel File OR Entire Data Folder</label>
+          <input id="sheetWsName" type="text" placeholder="Workspace Name (e.g., Q4 Sales Folder)" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+            <div class="bg-emerald-50/50 border border-emerald-200 p-3 rounded-xl flex flex-col gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-700">Single File (.csv, .xlsx)</span>
+              <input id="sheetFileInput" type="file" accept=".csv,.xlsx,.xls" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-100 file:text-emerald-800" />
+              <button onclick="uploadSheetSource('sheetFileInput')" class="mt-1 self-start bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-1.5 rounded-xl">Import Single File</button>
+            </div>
+            <div class="bg-emerald-50/50 border border-emerald-200 p-3 rounded-xl flex flex-col gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-700">Entire Folder of CSVs/Excel</span>
+              <input id="sheetFolderInput" type="file" webkitdirectory directory multiple class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-100 file:text-emerald-800" />
+              <button onclick="uploadSheetSource('sheetFolderInput')" class="mt-1 self-start bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-1.5 rounded-xl">Import Entire Folder</button>
+            </div>
+          </div>
+          <div id="sheetProfileStatus" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-3 py-2 text-xs"></div>
+        </div>
+        <hr class="border-slate-200" />
+        <div class="flex flex-col gap-2">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-bold uppercase text-indigo-700">3. Business metrics (optional)</label>
+            <span id="metricsSavedBadge" class="text-[11px] text-slate-500"></span>
+          </div>
+          <textarea id="workspaceMetricsInput" rows="4" placeholder="metrics:&#10;  net_margin_pct:&#10;    formula: &quot;ROUND(100.0 * SUM(profit) / SUM(revenue), 2)&quot;&#10;    description: &quot;Net margin %&quot;" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 font-mono text-[11px] text-slate-800"></textarea>
+          <button id="saveMetricsBtn" onclick="saveWorkspaceMetrics()" class="self-start bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl">Save Business Metrics</button>
+        </div>
+        <hr class="border-slate-200" />
+        <div class="flex flex-col gap-2">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-bold uppercase text-violet-700">4. Policy Documents (.pdf, .docx, .txt) in Active Workspace</label>
+            <span id="chunkStats" class="text-[11px] text-slate-500">0 chunks indexed</span>
+          </div>
+          <div id="uploadedPdfList" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-1.5 max-h-32 overflow-y-auto text-xs"></div>
+          <div id="ocrWarningBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-3 py-2 text-xs font-medium"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+            <div class="bg-violet-50/50 border border-violet-200 p-3 rounded-xl flex flex-col gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-700">Upload Documents (.pdf, .docx, .txt)</span>
+              <input id="pdfFileInput" type="file" accept=".pdf,.docx,.txt" multiple class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-100 file:text-violet-800" />
+              <button onclick="uploadWorkspacePdfs('pdfFileInput')" class="mt-1 self-start btn-connect text-white font-bold text-xs px-3 py-1.5 rounded-xl">Upload & Index Docs</button>
+            </div>
+            <div class="bg-violet-50/50 border border-violet-200 p-3 rounded-xl flex flex-col gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-700">Upload Entire Document Folder</span>
+              <input id="pdfFolderInput" type="file" webkitdirectory directory multiple class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-100 file:text-violet-800" />
+              <button onclick="uploadWorkspacePdfs('pdfFolderInput')" class="mt-1 self-start btn-connect text-white font-bold text-xs px-3 py-1.5 rounded-xl">Upload & Index Folder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viewable & Editable Compliance Rules Modal -->
+  <div id="rulesModal" onclick="if(event.target===this) closeRulesModal()" class="hidden fixed inset-0 z-50 bg-blue-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-indigo-200 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden text-slate-900">
+      <div class="studio-header text-white px-6 py-4 flex justify-between items-center">
+        <div>
+          <h2 class="text-base font-bold">Workspace Compliance Rules & Audit SQL</h2>
+          <p class="text-[11px] text-sky-200">Auto-extracted from active PDFs + schema. Edit thresholds/SQL or add custom rules.</p>
+        </div>
+        <button onclick="closeRulesModal()" class="bg-white/20 hover:bg-rose-500 text-white rounded-full px-3.5 py-1 text-xs font-bold">✕ Close</button>
+      </div>
+      <div class="p-5 overflow-y-auto flex flex-col gap-4 flex-1">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div class="flex gap-2">
+            <button onclick="refreshRulesFromPdfs()" id="reextractBtn" class="text-xs bg-violet-100 hover:bg-violet-200 text-indigo-900 font-bold px-3.5 py-2 rounded-xl border border-violet-300">
+              🔄 Auto-Extract Rules from Active PDFs
+            </button>
+            <button onclick="addBlankRule()" class="text-xs bg-sky-100 hover:bg-sky-200 text-blue-900 font-bold px-3.5 py-2 rounded-xl border border-sky-300">
+              + Add Custom Rule
+            </button>
+          </div>
+          <button onclick="saveAndRunRules()" class="btn-run text-white text-xs font-bold px-5 py-2 rounded-xl">
+            💾 Save & Run Audit
+          </button>
+        </div>
+        <div id="rulesEditorList" class="flex flex-col gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showErrorBanner(msg) {
+      const banner = document.getElementById("errorBanner");
+      document.getElementById("errorBannerText").textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function makeShortTitle(cols, fallbackQuestion) {
+      if (cols && cols.length >= 2) {
+        const clean = s => s.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+        const base = `${clean(cols[1])} by ${clean(cols[0])}`;
+        const scope = (fallbackQuestion || "").match(/\b(Electronics|Home & Kitchen|Office Supplies|Apparel|SwiftLogix|Delhivery|BlueDart|North|South|East|West|Q[1-4])\b/i);
+        return scope && !base.toLowerCase().includes(scope[1].toLowerCase())
+          ? `${scope[1]} ${base}`
+          : base;
+      }
+      return (fallbackQuestion || "Executive Visual").split(" ").slice(0, 6).join(" ");
+    }
+
+    let sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+    let latestColumns = [], latestTableData = [], latestSqlQuery = "", latestChartSpec = null, latestChartType = "bar", latestShortTitle = "Analytics Visual";
+    let canvasItems = [], selectedId = null, isDemoMode = false, dashSaveTimer = null, activeWorkspaceId = "default_ops";
+    const workspaceExamplesCache = {};
+    const PALETTES = {
+      corporate: ["#0d6efd", "#6366f1", "#06b6d4", "#f59e0b", "#8b5cf6"],
+      emerald: ["#059669", "#0ea5e9", "#14b8a6", "#6366f1", "#1e3a8a"],
+      sunset: ["#f59e0b", "#f43f5e", "#8b5cf6", "#06b6d4", "#2563eb"]
+    };
+    const BG_STYLES = {
+      white:   { card: "bg-white border-indigo-200/80 text-slate-900", hex: "#ffffff", dark: false },
+      sky:     { card: "bg-gradient-to-br from-sky-50 to-blue-100/80 border-sky-300 text-slate-900", hex: "#f0f9ff", dark: false },
+      violet:  { card: "bg-gradient-to-br from-violet-50 to-indigo-100/80 border-violet-300 text-slate-900", hex: "#f5f3ff", dark: false },
+      emerald: { card: "bg-gradient-to-br from-emerald-50 to-teal-100/80 border-emerald-300 text-slate-900", hex: "#ecfdf5", dark: false },
+      amber:   { card: "bg-gradient-to-br from-amber-50 to-orange-100/80 border-amber-300 text-slate-900", hex: "#fffbeb", dark: false },
+      slate:   { card: "bg-slate-900 border-slate-700 text-white", hex: "#0f172a", dark: true }
+    };
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDataModal();
+        closeKpiModal();
+        closeRulesModal();
+      }
+    });
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadWorkspaces();
+      await loadWorkspaceDocs();
+      await loadWorkspaceMetrics();
+      await loadDashboard();
+      await loadWorkspaceExamples();
+    });
+
+    function toggleTraceDrawer() {
+      document.getElementById("traceDrawer").classList.toggle("hidden");
+    }
+
+    function generatePythonChartCode() {
+      if (!latestColumns.length || !latestTableData.length) return "# Run a chart query first.";
+      const xCol = latestColumns[0];
+      const yCol = latestColumns.find(c => typeof latestTableData[0][c] === "number") || latestColumns[1];
+      const xList = JSON.stringify(latestTableData.map(r => r[xCol]));
+      const yList = JSON.stringify(latestTableData.map(r => Number(r[yCol]) || 0));
+      if (latestChartType === "pie" || latestChartType === "donut") {
+        return `import plotly.express as px\n\nfig = px.pie(\n    names=${xList},\n    values=${yList},\n    hole=${latestChartType === "donut" ? 0.45 : 0},\n    title="${latestShortTitle}"\n)\nfig.update_traces(textposition="inside", textinfo="percent+label")\nfig.show()`;
+      }
+      return `import plotly.express as px\n\nfig = px.${latestChartType === "area" ? "area" : (latestChartType === "line" ? "line" : "bar")}(\n    x=${xList},\n    y=${yList},\n    labels={"x": "${xCol}", "y": "${yCol}"},\n    title="${latestShortTitle}"\n)\nfig.show()`;
+    }
+
+    function toggleChartCode() {
+      const box = document.getElementById("chartCodeBox");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) {
+        document.getElementById("chartCodePre").textContent = generatePythonChartCode();
+      }
+    }
+
+    function copyChartCode() { navigator.clipboard.writeText(document.getElementById("chartCodePre").textContent); }
+
+    async function loadWorkspaces() {
+      const res = await fetch("/api/workspaces");
+      const data = await res.json();
+      isDemoMode = Boolean(data.demo_mode);
+      activeWorkspaceId = data.active_id || "default_ops";
+      const select = document.getElementById("workspaceSelect");
+      select.innerHTML = "";
+      Object.values(data.sources).forEach(src => {
+        const opt = document.createElement("option");
+        opt.value = src.id;
+        opt.className = "text-slate-900 bg-white";
+        opt.textContent = `${src.name} (${src.type.toUpperCase()})`;
+        if (src.id === data.active_id) opt.selected = true;
+        select.appendChild(opt);
+      });
+      document.getElementById("deleteWsBtn").classList.toggle("hidden", data.active_id === "default_ops");
+      const mlBtn = document.getElementById("mlPromptBtn");
+      if (mlBtn) mlBtn.classList.toggle("hidden", data.active_id !== "default_ops");
+    }
+
+    async function loadWorkspaceExamples() {
+      const box = document.getElementById("workspaceExamplesBox");
+      const list = document.getElementById("workspaceExamplesList");
+      if (!box || !list) return;
+      if (conversationTurns.length > 0 || activeWorkspaceId === "default_ops") {
+        box.classList.add("hidden");
+        return;
+      }
+      if (workspaceExamplesCache[activeWorkspaceId]) {
+        renderWorkspaceExamples(workspaceExamplesCache[activeWorkspaceId]);
+        return;
+      }
+      const seeds = [
+        "Show summary metrics by the main category or group",
+        "Plot a chart of key totals or trends over time",
+        "List the top records and check any outliers or policy rules"
+      ];
+      list.innerHTML = '<span class="text-xs text-slate-400">Generating example questions from workspace schema...</span>';
+      box.classList.remove("hidden");
+      const generated = [];
+      for (const s of seeds) {
+        try {
+          const res = await fetch("/api/enhance", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: s, session_id: sessionId })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            if (d.enhanced_prompt) generated.push(d.enhanced_prompt);
+          }
+        } catch (e) {}
+      }
+      if (generated.length) {
+        workspaceExamplesCache[activeWorkspaceId] = generated;
+        renderWorkspaceExamples(generated);
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function renderWorkspaceExamples(examples) {
+      const box = document.getElementById("workspaceExamplesBox");
+      const list = document.getElementById("workspaceExamplesList");
+      if (!box || !list || !examples.length || conversationTurns.length > 0) {
+        if (box) box.classList.add("hidden");
+        return;
+      }
+      list.innerHTML = examples.map(q =>
+        `<button onclick="setPrompt(this.innerText)" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-medium px-3.5 py-2 rounded-2xl border border-indigo-200 text-left transition">${escapeHtml(q)}</button>`
+      ).join("");
+      box.classList.remove("hidden");
+    }
+
+    async function loadWorkspaceMetrics() {
+      const ta = document.getElementById("workspaceMetricsInput");
+      const btn = document.getElementById("saveMetricsBtn");
+      const badge = document.getElementById("metricsSavedBadge");
+      if (!ta) return;
+      const res = await fetch("/api/workspaces/metrics");
+      if (!res.ok) return;
+      const data = await res.json();
+      ta.value = data.yaml || "";
+      ta.disabled = Boolean(data.readonly);
+      if (btn) btn.classList.toggle("hidden", Boolean(data.readonly));
+      if (badge) badge.textContent = data.readonly ? "Demo workspace metrics (read-only)" : "Optional YAML for this workspace";
+    }
+
+    async function saveWorkspaceMetrics() {
+      const ta = document.getElementById("workspaceMetricsInput");
+      const badge = document.getElementById("metricsSavedBadge");
+      const res = await fetch("/api/workspaces/metrics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ yaml: ta.value })
+      });
+      if (!res.ok) return alert((await res.json()).detail);
+      if (badge) badge.textContent = "Saved!";
+    }
+
+    async function loadWorkspaceDocs() {
+      const res = await fetch("/api/workspaces/docs");
+      const info = await res.json();
+      document.getElementById("pdfBadge").textContent = `${info.files.length} PDFs`;
+      document.getElementById("chunkStats").textContent = `${info.indexed_chunks} chunks indexed in ChromaDB`;
+      const listDiv = document.getElementById("uploadedPdfList");
+      if (!info.files.length) {
+        listDiv.innerHTML = `<span class="text-slate-400">No PDFs uploaded in "${escapeHtml(info.workspace_name)}" yet.</span>`;
+        return;
+      }
+      listDiv.innerHTML = info.files.map(f => {
+        const safeText = escapeHtml(f);
+        const safeJs = escapeHtml(encodeURIComponent(f).replace(/'/g, "%27"));
+        return `<div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200"><span class="text-emerald-700 font-semibold">✓ ${safeText}</span><button onclick="removePdf(decodeURIComponent('${safeJs}'))" class="text-rose-600 hover:text-rose-500 text-[11px] font-medium">Remove</button></div>`;
+      }).join("");
+    }
+
+    async function removePdf(filename) {
+      const res = await fetch(`/api/workspaces/docs/${encodeURIComponent(filename)}`, { method: "DELETE" });
+      if (!res.ok) return alert((await res.json()).detail || "Failed to delete document.");
+      resetConversationThread();
+      resetResultTabs();
+      await loadWorkspaceDocs();
+    }
+    async function switchWorkspace(id) { await fetch(`/api/workspaces/switch/${id}`, { method: "POST" }); resetConversationThread(); await loadWorkspaces(); await loadWorkspaceDocs(); await loadWorkspaceMetrics(); await loadDashboard(); await loadWorkspaceExamples(); }
+    async function deleteActiveWorkspace() { const id = document.getElementById("workspaceSelect").value; if (id === "default_ops" || !confirm("Remove this workspace?")) return; await fetch(`/api/workspaces/${id}`, { method: "DELETE" }); resetConversationThread(); await loadWorkspaces(); await loadWorkspaceDocs(); await loadWorkspaceMetrics(); await loadDashboard(); await loadWorkspaceExamples(); }
+    async function openDataModal() { await loadWorkspaceDocs(); await loadWorkspaceMetrics(); document.getElementById("dataModal").classList.remove("hidden"); }
+    function closeDataModal() { document.getElementById("dataModal").classList.add("hidden"); }
+
+    async function saveDbLink() {
+      const name = document.getElementById("newDbName").value.trim(), url = document.getElementById("newDbUrl").value.trim();
+      if (!name || !url) return;
+      const res = await fetch("/api/workspaces/db", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, url }) });
+      if (!res.ok) return alert((await res.json()).detail);
+      await loadWorkspaces(); await loadWorkspaceDocs(); closeDataModal();
+    }
+
+    function formatProfilesSummary(profiles) {
+      const entries = Object.entries(profiles || {});
+      if (!entries.length) return "";
+      const parts = entries.map(([tbl, cols]) => {
+        const colList = Object.entries(cols || {}).map(([c, t]) => `${c}: ${t}`).join(", ");
+        return `${tbl} (${colList})`;
+      });
+      return `Detected ${entries.length} table${entries.length === 1 ? "" : "s"}: ${parts.join("; ")}`;
+    }
+
+    async function uploadSheetSource(inputId) {
+      const name = document.getElementById("sheetWsName").value.trim(), fileInput = document.getElementById(inputId);
+      if (!name || !fileInput.files.length) return;
+      const form = new FormData(); form.append("name", name);
+      for (const f of fileInput.files) form.append("files", f);
+      const res = await fetch("/api/workspaces/upload-sheet", { method: "POST", body: form });
+      if (!res.ok) return alert((await res.json()).detail);
+      const data = await res.json();
+      const summary = formatProfilesSummary(data.profiles);
+      const box = document.getElementById("sheetProfileStatus");
+      if (box && summary) {
+        box.textContent = summary;
+        box.classList.remove("hidden");
+      }
+      await loadWorkspaces(); await loadWorkspaceDocs(); await loadWorkspaceMetrics(); await loadDashboard(); await loadWorkspaceExamples();
+    }
+
+    async function uploadWorkspacePdfs(inputId) {
+      const pdfInput = document.getElementById(inputId);
+      if (!pdfInput.files.length) return;
+      const form = new FormData();
+      for (const f of pdfInput.files) form.append("files", f);
+      const res = await fetch("/api/workspaces/upload-docs", { method: "POST", body: form });
+      if (!res.ok) return alert((await res.json()).detail);
+      const data = await res.json();
+      const warn = document.getElementById("ocrWarningBanner");
+      if (warn) {
+        if (data.needs_ocr && data.needs_ocr.length) {
+          warn.textContent = `This PDF appears to be scanned; its text could not be read. (${data.needs_ocr.join(", ")})`;
+          warn.classList.remove("hidden");
+        } else {
+          warn.classList.add("hidden");
+        }
+      }
+      resetConversationThread();
+      resetResultTabs();
+      await loadWorkspaceDocs();
+    }
+
+    async function enhancePrompt() {
+      const input = document.getElementById("questionInput"), raw = input.value.trim();
+      if (!raw) return;
+      const btn = document.getElementById("enhanceBtn"); btn.textContent = "✨ Enhancing..."; btn.disabled = true;
+      try {
+        const res = await fetch("/api/enhance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: raw, session_id: sessionId }) });
+        const data = await res.json();
+        if (data.enhanced_prompt) input.value = data.enhanced_prompt;
+      } finally { btn.innerHTML = "<span>✨ Enhance Prompt</span>"; btn.disabled = false; }
+    }
+
+    async function viewSchema() { const res = await fetch("/api/schema"); const data = await res.json(); switchTab("data"); document.getElementById("sqlBox").textContent = data.schema; }
+    function setPrompt(text) { document.getElementById("questionInput").value = text; submitQuery(); }
+
+    function switchTab(name) {
+      ["insights", "chart", "data", "dashboard"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === name) {
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-600", "hover:text-indigo-700", "hover:bg-indigo-50/60");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-600", "hover:text-indigo-700", "hover:bg-indigo-50/60");
+        }
+      });
+      if (name === "chart" || name === "dashboard") window.dispatchEvent(new Event("resize"));
+    }
+
+    function buildChartSpec(cols, rows, type, title, paletteKey = "corporate", showLabels = true) {
+      if (!cols.length || !rows.length) return null;
+      const xCol = cols[0];
+      const yCol = cols.find(c => typeof rows[0][c] === "number") || cols[1];
+      const groupCol = cols.find(c => c !== xCol && c !== yCol && typeof rows[0][c] !== "number");
+      const colors = PALETTES[paletteKey] || PALETTES.corporate;
+
+      const makeTrace = (sliceRows, traceName, singleColor, isGrouped) => {
+        const xVals = sliceRows.map(r => r[xCol]);
+        const yVals = sliceRows.map(r => Number(r[yCol]) || 0);
+        if (type === "pie" || type === "donut") {
+          return { labels: xVals, values: yVals, type: "pie", hole: type === "donut" ? 0.45 : 0, textinfo: showLabels ? "percent+label" : "none", marker: { colors } };
+        }
+        if (type === "line" || type === "area") {
+          const t = { x: xVals, y: yVals, type: "scatter", mode: showLabels ? "lines+markers+text" : "lines+markers", meta: { kind: type }, text: yVals, textposition: "top center", fill: type === "area" ? "tozeroy" : "none", line: { color: singleColor, width: 3 } };
+          if (traceName !== null) t.name = traceName;
+          return t;
+        }
+        if (type === "scatter") {
+          const t = { x: xVals, y: yVals, type: "scatter", mode: showLabels ? "markers+text" : "markers", meta: { kind: "scatter" }, text: yVals, textposition: "top center", marker: { size: 12, color: singleColor } };
+          if (traceName !== null) t.name = traceName;
+          return t;
+        }
+        const t = { x: xVals, y: yVals, type: "bar", text: showLabels ? yVals : undefined, textposition: "auto", marker: { color: isGrouped ? singleColor : colors } };
+        if (traceName !== null) t.name = traceName;
+        return t;
+      };
+
+      let data;
+      const hasGroups = Boolean(groupCol) && type !== "pie" && type !== "donut";
+      if (hasGroups) {
+        const groups = [...new Set(rows.map(r => r[groupCol]))];
+        data = groups.map((gv, i) => makeTrace(rows.filter(r => r[groupCol] === gv), String(gv ?? ""), colors[i % colors.length], true));
+      } else {
+        data = [makeTrace(rows, null, colors[0], false)];
+      }
+      const layout = { title: { text: title, font: { size: 15 } }, paper_bgcolor: "#ffffff", plot_bgcolor: "#ffffff", font: { color: "#0f172a" }, margin: { l: 40, r: 20, t: 45, b: 40 }, showlegend: hasGroups };
+      if (hasGroups && (!type || type === "bar" || type === "auto")) layout.barmode = "group";
+      return { data, layout };
+    }
+
+    function restyleMainChart(type) {
+      if (type === "auto") return;
+      latestChartType = type;
+      const spec = buildChartSpec(latestColumns, latestTableData, type, latestShortTitle);
+      if (spec) {
+        latestChartSpec = spec;
+        Plotly.newPlot("plotlyChart", spec.data, spec.layout, { responsive: true });
+        document.getElementById("chartCodePre").textContent = generatePythonChartCode();
+      }
+    }
+
+    let activeRules = [];
+
+    async function openRulesModal() {
+      document.getElementById("rulesModal").classList.remove("hidden");
+      document.getElementById("rulesEditorList").innerHTML = '<p class="text-xs text-slate-500">Loading workspace rules...</p>';
+      const res = await fetch("/api/compliance-rules");
+      const data = await res.json();
+      activeRules = data.rules || [];
+      renderRulesEditor();
+    }
+
+    function closeRulesModal() { document.getElementById("rulesModal").classList.add("hidden"); }
+
+    async function refreshRulesFromPdfs() {
+      const btn = document.getElementById("reextractBtn");
+      btn.textContent = "🔄 Extracting from PDFs...";
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/compliance-rules?refresh=true");
+        const data = await res.json();
+        activeRules = data.rules || [];
+        renderRulesEditor();
+      } finally {
+        btn.textContent = "🔄 Auto-Extract Rules from Active PDFs";
+        btn.disabled = false;
+      }
+    }
+
+    function addBlankRule() {
+      activeRules.push({
+        id: "rule_" + Date.now(),
+        name: "Custom Compliance Check",
+        description: "Describe violation condition",
+        threshold_label: "Custom Threshold",
+        source_doc: "Manual Rule",
+        audit_sql: "SELECT * FROM orders LIMIT 5",
+        enabled: true
+      });
+      renderRulesEditor();
+    }
+
+    function deleteRule(idx) {
+      activeRules.splice(idx, 1);
+      renderRulesEditor();
+    }
+
+    function renderRulesEditor() {
+      const container = document.getElementById("rulesEditorList");
+      if (!activeRules.length) {
+        container.innerHTML = '<div class="text-xs text-slate-500 bg-slate-50 p-4 rounded-2xl border border-slate-200">No rules yet. Click <strong>Auto-Extract Rules from Active PDFs</strong> or <strong>+ Add Custom Rule</strong>.</div>';
+        return;
+      }
+      container.innerHTML = activeRules.map((r, idx) => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col gap-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 font-bold text-slate-900">
+              <input type="checkbox" ${r.enabled !== false ? "checked" : ""} onchange="activeRules[${idx}].enabled = this.checked" />
+              <input type="text" value="${escapeHtml(r.name || "")}" onchange="activeRules[${idx}].name = this.value" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 font-bold text-slate-900 w-64" />
+            </label>
+            <div class="flex items-center gap-2">
+              ${r.status === "draft" ? `<span class="bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full font-semibold">Draft: review the SQL before trusting</span>` : ""}
+              <span class="bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full font-semibold">${escapeHtml(r.source_doc || "Policy PDF")}</span>
+              <button onclick="deleteRule(${idx})" class="text-rose-600 hover:text-rose-500 font-bold">Delete</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(r.threshold_label || "")}" onchange="activeRules[${idx}].threshold_label = this.value" placeholder="Threshold (e.g., Margin >= 18%)" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700" />
+            <input type="text" value="${escapeHtml(r.description || "")}" onchange="activeRules[${idx}].description = this.value" placeholder="Violation description" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700" />
+          </div>
+          <div>
+            <span class="text-[11px] font-bold text-slate-500 uppercase">Audit SQL (Read-Only):</span>
+            <textarea rows="3" onchange="activeRules[${idx}].audit_sql = this.value" class="mt-1 w-full bg-slate-900 text-cyan-300 font-mono text-[11px] rounded-xl p-2.5">${escapeHtml(r.audit_sql || "")}</textarea>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveAndRunRules() {
+      await fetch("/api/compliance-rules", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rules: activeRules })
+      });
+      closeRulesModal();
+      await runComplianceScan();
+    }
+
+    async function runComplianceScan() {
+      const btn = document.getElementById("scanBtn");
+      btn.textContent = "🛡️ Scanning...";
+      btn.disabled = true;
+      document.getElementById("errorBanner").classList.add("hidden");
+      document.getElementById("loader").classList.remove("hidden");
+      try {
+        const res = await fetch("/api/compliance-scan", { method: "POST" });
+        const data = await res.json();
+        const results = data.results || [];
+
+        let md = `### 🛡️ Universal Workspace Policy Compliance Audit\n\n`;
+        if (!results.length) {
+          md += `${data.message || "No enabled compliance rules found for this workspace."}\n`;
+        } else {
+          results.forEach((r, i) => {
+            const badge = r.status === "unverified"
+              ? `⚪ **Unverified Draft (${r.violation_count} rows)**`
+              : (r.status === "breach"
+                ? `⚠️ **${r.violation_count} Violations Found**`
+                : (r.status === "compliant"
+                  ? "✅ **Compliant (0 Violations)**"
+                  : (r.status === "warning"
+                    ? `🟡 **Check rule:** ${r.warning_note}`
+                    : `❌ **SQL Error:** ${r.error}`)));
+            md += `#### ${i + 1}. ${r.name} (${r.threshold_label}) — ${badge}\n`;
+            md += `*Source Policy: \`${r.source_doc}\` • ${r.description}*\n`;
+            if (r.status === "unverified" && r.warning_note) {
+              md += `*Warning: ${r.warning_note}*\n`;
+            }
+            md += `\n`;
+            if (r.rows && r.rows.length && r.columns && r.columns.length) {
+              md += `| ${r.columns.join(" | ")} |\n| ${r.columns.map(() => "---").join(" | ")} |\n`;
+              r.rows.forEach(row => {
+                md += `| ${r.columns.map(c => row[c]).join(" | ")} |\n`;
+              });
+              md += `\n`;
+            }
+          });
+        }
+
+        conversationTurns.push({
+          question: "🛡️ Workspace Policy Compliance Scan",
+          final_answer: md,
+          isFollowUp: false,
+          kpiCandidates: [],
+          table_columns: [],
+          table_data: [],
+          sql_query: "",
+          chart_json: null
+        });
+        renderConversationThread();
+
+        const jumpBar = document.getElementById("sourceJumpBar");
+        jumpBar.classList.remove("hidden");
+        document.getElementById("jumpChartLink").classList.add("hidden");
+        document.getElementById("citationsList").innerHTML = `
+          <div onclick="openRulesModal()" class="cursor-pointer bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 border border-amber-300 rounded-2xl p-3.5 text-xs shadow-sm transition">
+            <div class="font-bold text-amber-900 mb-1">⚙️ Inspect or Edit Audit Rules & SQL Queries →</div>
+            <p class="text-slate-700">Click here to view the exact SQL queries used for this compliance scan, modify thresholds, or re-extract rules from uploaded PDFs.</p>
+          </div>
+        `;
+        switchTab("insights");
+      } finally {
+        btn.textContent = "🛡️ Compliance Scan";
+        btn.disabled = false;
+        document.getElementById("loader").classList.add("hidden");
+      }
+    }
+
+    let conversationTurns = [];
+
+    function resetResultTabs() {
+      latestColumns = [];
+      latestTableData = [];
+      latestSqlQuery = "";
+      latestShortTitle = "";
+      latestChartSpec = null;
+      latestChartType = "bar";
+      document.getElementById("citationsList").innerHTML = "";
+      document.getElementById("agentBadges").innerHTML = "";
+      document.getElementById("traceToggleBtn").classList.add("hidden");
+      document.getElementById("traceDrawer").classList.add("hidden");
+      document.getElementById("traceStepsList").innerHTML = "";
+      document.getElementById("resolvedPromptLabel").textContent = "";
+      document.getElementById("jumpChartLink").classList.add("hidden");
+      document.getElementById("sqlBox").textContent = "-- No SQL executed yet";
+      document.getElementById("dataTable").innerHTML = "";
+      const chartDiv = document.getElementById("plotlyChart");
+      if (window.Plotly && chartDiv) Plotly.purge(chartDiv);
+      if (chartDiv) chartDiv.parentElement.classList.add("hidden");
+      document.getElementById("chartToolbar").classList.add("hidden");
+      document.getElementById("chartCodeBox").classList.add("hidden");
+      document.getElementById("chartCodePre").textContent = "";
+      document.getElementById("noChartMsg").classList.remove("hidden");
+    }
+
+    function resetConversationThread() {
+      sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+      conversationTurns = [];
+      document.getElementById("chatThreadContainer").innerHTML = "";
+      document.getElementById("chatThreadContainer").classList.add("hidden");
+      document.getElementById("subChatBar").classList.add("hidden");
+      document.getElementById("insightsEmptyHero").classList.remove("hidden");
+      document.getElementById("sourceJumpBar").classList.add("hidden");
+      loadWorkspaceExamples();
+    }
+
+    function sendFollowUp(text) {
+      document.getElementById("followUpInput").value = text;
+      submitFollowUp();
+    }
+
+    async function submitFollowUp() {
+      const input = document.getElementById("followUpInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      await executeAnalysisQuery(q, true);
+    }
+
+    async function submitQuery() {
+      const question = document.getElementById("questionInput").value.trim();
+      if (!question) return;
+      sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
+      conversationTurns = [];
+      document.getElementById("chatThreadContainer").innerHTML = "";
+      await executeAnalysisQuery(question, false);
+    }
+
+    function extractMetricCandidates(answerText, tableData, cols) {
+      const candidates = [];
+      if (tableData && tableData.length && cols && cols.length >= 2) {
+        const labelCol = cols[0];
+        const numCol = cols.find(c => typeof tableData[0][c] === "number") || cols[1];
+        tableData.slice(0, 4).forEach(r => {
+          const val = r[numCol];
+          const formatted = typeof val === "number" ? val.toLocaleString(undefined, { maximumFractionDigits: 2 }) : String(val);
+          candidates.push({
+            label: `${String(r[labelCol])} (${numCol.replace(/_/g, " ")})`,
+            value: formatted
+          });
+        });
+      }
+      if (!candidates.length && answerText) {
+        const matches = [...answerText.matchAll(/([A-Za-z0-9 &_-]{3,28}):\s*(\$?[\d,]+(?:\.\d+)?%?)/g)];
+        matches.slice(0, 4).forEach(m => {
+          candidates.push({ label: m[1].trim(), value: m[2].trim() });
+        });
+      }
+      return candidates;
+    }
+
+    function pinExtractedKpi(label, value, sqlText) {
+      const id = `item_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+      const kpiCount = canvasItems.filter(i => i.kind === "kpi").length;
+      canvasItems.push({
+        id,
+        kind: "kpi",
+        label,
+        value,
+        verified: Boolean(sqlText && !sqlText.startsWith("-- No SQL")),
+        sql: sqlText || "-- Pinned from Executive Insights Sub-Chat",
+        note: "Pinned directly from conversation insight.",
+        bgStyle: "sky",
+        x: 24 + (kpiCount % 3) * 250,
+        y: 24,
+        w: 235,
+        h: 118
+      });
+      renderCanvas();
+      selectItem(id);
+      switchTab("dashboard");
+      updatePinCount();
+      scheduleDashboardSave();
+    }
+
+    function restoreTurn(turnIdx) {
+      const turn = conversationTurns[turnIdx];
+      if (!turn) return;
+      latestColumns = turn.table_columns || [];
+      latestTableData = turn.table_data || [];
+      latestSqlQuery = turn.sql_query || "";
+      latestShortTitle = makeShortTitle(latestColumns, turn.resolved_question || turn.question);
+      latestChartType = turn.chart_type || "bar";
+      document.getElementById("sqlBox").textContent = turn.sql_query || "-- No SQL executed";
+      renderReadOnlyTable(latestColumns, latestTableData);
+
+      const chartDiv = document.getElementById("plotlyChart");
+      const noChartMsg = document.getElementById("noChartMsg");
+      const chartToolbar = document.getElementById("chartToolbar");
+      if (turn.chart_json) {
+        latestChartSpec = JSON.parse(turn.chart_json);
+        latestChartSpec.layout.title = { text: latestShortTitle, font: { size: 16 } };
+        chartDiv.parentElement.classList.remove("hidden");
+        chartToolbar.classList.remove("hidden");
+        noChartMsg.classList.add("hidden");
+        Plotly.newPlot("plotlyChart", latestChartSpec.data, latestChartSpec.layout, { responsive: true });
+      } else {
+        latestChartSpec = null;
+        chartDiv.parentElement.classList.add("hidden");
+        chartToolbar.classList.add("hidden");
+        noChartMsg.classList.remove("hidden");
+      }
+    }
+
+    function renderConversationThread() {
+      const hero = document.getElementById("insightsEmptyHero");
+      const container = document.getElementById("chatThreadContainer");
+      const subBar = document.getElementById("subChatBar");
+      hero.classList.add("hidden");
+      container.classList.remove("hidden");
+      subBar.classList.remove("hidden");
+
+      container.innerHTML = conversationTurns.map((t, idx) => {
+        const kpiChips = (t.kpiCandidates || []).map(k => {
+          const safeLabel = escapeHtml(String(k.label || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          const safeVal = escapeHtml(String(k.value || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          const safeSql = escapeHtml((t.sql_query || "").replace(/\\/g, "\\\\").replace(/`/g, "").replace(/'/g, "\\'").replace(/\r?\n/g, " "));
+          return `<button onclick="pinExtractedKpi('${safeLabel}', '${safeVal}', '${safeSql}')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold px-2.5 py-1 rounded-full transition">📌 Pin ${escapeHtml(k.label)}: <strong>${escapeHtml(k.value)}</strong></button>`;
+        }).join("");
+
+        const rowCount = (t.table_data || []).length;
+        const warnBadges = (t.warnings || []).map(w =>
+          `<span class="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full font-semibold">⚠ ${escapeHtml(w)}</span>`
+        ).join("");
+        const sourceChips = (t.policy_docs || []).map(d =>
+          `<span class="text-[10px] bg-indigo-50 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded-full font-semibold">📄 ${escapeHtml(d.source)} p.${escapeHtml(d.page ?? "?")}</span>`
+        ).join("");
+        const sqlDisclosure = t.sql_query ? `
+          <details class="mt-2 text-xs">
+            <summary class="cursor-pointer font-semibold text-slate-600 hover:text-indigo-700 select-none">SQL used (${rowCount} rows)</summary>
+            <pre class="mt-1.5 bg-slate-900 text-cyan-300 rounded-xl p-3 text-[11px] overflow-x-auto">${escapeHtml(t.sql_query)}</pre>
+          </details>
+        ` : "";
+        const trustPanel = (t.sql_query || warnBadges || sourceChips) ? `
+          <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-200/80 flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${t.sql_query ? `<span class="text-[10px] bg-sky-100 text-blue-900 border border-sky-200 px-2 py-0.5 rounded-full font-bold">${rowCount} rows</span>` : ""}
+              ${sourceChips}
+              ${warnBadges}
+            </div>
+            ${sqlDisclosure}
+          </div>
+        ` : "";
+
+        return `
+          <div class="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase bg-indigo-600 text-white px-2 py-0.5 rounded-full">${t.isFollowUp ? `Follow-Up #${idx}` : "Main Question"}</span>
+                <span class="text-xs font-bold text-slate-900">${escapeHtml(t.question)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="restoreTurn(${idx}); switchTab('data')" class="text-[11px] bg-white hover:bg-sky-100 text-blue-800 border border-sky-200 px-2.5 py-0.5 rounded-full font-semibold">SQL Table</button>
+                ${t.chart_json ? `<button onclick="restoreTurn(${idx}); switchTab('chart')" class="text-[11px] bg-white hover:bg-violet-100 text-indigo-800 border border-violet-200 px-2.5 py-0.5 rounded-full font-semibold">Chart</button>` : ""}
+              </div>
+            </div>
+            <div class="p-4 prose max-w-none text-slate-800 text-sm leading-relaxed">
+              ${DOMPurify.sanitize(marked.parse(t.final_answer || "No response generated."))}
+            </div>
+            ${trustPanel}
+            ${kpiChips ? `<div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Add to Dashboard KPIs:</span>${kpiChips}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function executeAnalysisQuery(question, isFollowUp) {
+      document.getElementById("errorBanner").classList.add("hidden");
+      document.getElementById("loader").classList.remove("hidden");
+      document.getElementById("askBtn").disabled = true;
+      const fBtn = document.getElementById("followUpBtn");
+      if (fBtn) fBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, session_id: sessionId })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+
+        const badges = [];
+        if (data.routing?.needs_sql) badges.push('<span class="bg-sky-100 text-blue-800 border border-sky-300 px-2.5 py-0.5 rounded-full font-bold">SQL</span>');
+        if (data.routing?.needs_chart) badges.push('<span class="bg-violet-100 text-indigo-800 border border-violet-300 px-2.5 py-0.5 rounded-full font-bold">Viz</span>');
+        if (data.routing?.needs_rag) badges.push('<span class="bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full font-bold">RAG</span>');
+        if (data.routing?.needs_ml) badges.push('<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full font-bold">ML</span>');
+        if (data.model_info?.model && data.model_info.model !== "none") {
+          badges.push(`<span class="bg-slate-100 text-slate-700 border border-slate-300 px-2.5 py-0.5 rounded-full font-semibold">${escapeHtml(data.model_info.provider)}: ${escapeHtml(data.model_info.model)}</span>`);
+        }
+        document.getElementById("agentBadges").innerHTML = badges.join("");
+
+        const traces = data.trace_steps || [];
+        const traceBtn = document.getElementById("traceToggleBtn");
+        if (traces.length) {
+          traceBtn.classList.remove("hidden");
+          document.getElementById("resolvedPromptLabel").textContent =
+            data.resolved_question !== data.question ? `Resolved follow-up: "${data.resolved_question}"` : "";
+          document.getElementById("traceStepsList").innerHTML = traces.map(t => `
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+              <div class="flex justify-between items-center font-bold text-cyan-300 mb-1">
+                <span>${escapeHtml(t.agent)}</span>
+                <span class="text-[10px] bg-slate-800 text-emerald-400 px-2 py-0.5 rounded-full">${escapeHtml(t.duration_ms)} ms</span>
+              </div>
+              <p class="text-slate-300 text-[11px]">${escapeHtml(t.detail)}</p>
+            </div>
+          `).join("");
+        }
+
+        const kpiCandidates = extractMetricCandidates(data.final_answer, data.table_data, data.table_columns);
+        conversationTurns.push({
+          ...data,
+          isFollowUp,
+          kpiCandidates
+        });
+        renderConversationThread();
+        restoreTurn(conversationTurns.length - 1);
+
+        const jumpBar = document.getElementById("sourceJumpBar");
+        const citList = document.getElementById("citationsList");
+        const hasSql = (data.table_data && data.table_data.length > 0);
+        const hasDocs = (data.policy_docs && data.policy_docs.length > 0);
+        jumpBar.classList.toggle("hidden", !hasSql && !hasDocs);
+        document.getElementById("jumpChartLink").classList.toggle("hidden", !data.chart_json);
+
+        if (hasDocs) {
+          citList.innerHTML = data.policy_docs.map((d, idx) => `
+            <div onclick="openDataModal()" title="Click to inspect workspace documents" class="cursor-pointer bg-gradient-to-r from-sky-50 to-indigo-50 hover:from-sky-100 hover:to-indigo-100 border border-indigo-200 rounded-2xl p-3.5 text-xs shadow-sm transition">
+              <div class="flex justify-between items-center font-bold text-indigo-900 mb-1">
+                <span>🔗 [${idx + 1}] ${escapeHtml(d.source)} (Page ${escapeHtml(d.page)})</span>
+                <span class="text-[10px] text-blue-600 underline">View Source →</span>
+              </div>
+              <p class="text-slate-700">${escapeHtml(d.content)}</p>
+            </div>
+          `).join("");
+        } else {
+          citList.innerHTML = "";
+        }
+
+        switchTab(data.chart_json && !isFollowUp ? "chart" : "insights");
+      } catch (err) {
+        showErrorBanner("Error: " + err.message);
+      } finally {
+        document.getElementById("loader").classList.add("hidden");
+        document.getElementById("askBtn").disabled = false;
+        if (fBtn) fBtn.disabled = false;
+      }
+    }
+
+    function renderReadOnlyTable(cols, rows) {
+      const table = document.getElementById("dataTable");
+      if (!cols.length || !rows.length) { table.innerHTML = '<tr><td class="p-4 text-slate-500">No tabular records returned.</td></tr>'; return; }
+      const thead = `<thead class="bg-gradient-to-r from-sky-50 to-indigo-50 text-indigo-900 font-bold"><tr>${cols.map(c => `<th class="px-3.5 py-2.5 border-b border-slate-200">${escapeHtml(c)}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody class="divide-y divide-slate-200">${rows.map(r => `<tr class="even:bg-slate-50/70 hover:bg-sky-50/50">${cols.map(c => `<td class="px-3.5 py-2 text-slate-700">${escapeHtml(r[c])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+      table.innerHTML = thead + tbody;
+    }
+
+    function exportWorkbook(format) {
+      if (!latestColumns.length || !latestTableData.length) return;
+      const ws = XLSX.utils.json_to_sheet(latestTableData, { header: latestColumns });
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Analytics_Data");
+      XLSX.writeFile(wb, format === "xlsx" ? "enterprise_analytics.xlsx" : "enterprise_analytics.csv");
+    }
+
+    async function openKpiModal() {
+      document.getElementById("kpiMetricInput").value = "";
+      document.getElementById("kpiThresholdOp").value = "";
+      document.getElementById("kpiThresholdVal").value = "";
+      document.getElementById("kpiThresholdRule").value = "";
+      const sel = document.getElementById("kpiRuleSelect");
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Optional: fill from active compliance rule --</option>';
+        try {
+          const res = await fetch("/api/compliance-rules");
+          if (res.ok) {
+            const data = await res.json();
+            window._kpiRulesCache = (data.rules || []).filter(r => r.enabled !== false && r.status !== "draft");
+            window._kpiRulesCache.forEach((r, idx) => {
+              const opt = document.createElement("option");
+              opt.value = String(idx);
+              opt.textContent = `${r.name} (${r.threshold_label || "rule"})`;
+              sel.appendChild(opt);
+            });
+          }
+        } catch (e) {}
+      }
+      document.getElementById("kpiModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("kpiMetricInput").focus(), 50);
+    }
+    function closeKpiModal() { document.getElementById("kpiModal").classList.add("hidden"); }
+
+    function applyRuleThresholdPreset(idxStr) {
+      if (idxStr === "" || !window._kpiRulesCache) return;
+      const rule = window._kpiRulesCache[Number(idxStr)];
+      if (!rule) return;
+      const lbl = rule.threshold_label || "";
+      const m = lbl.match(/(>=|<=|>|<)\s*(-?[\d.]+)/);
+      if (m) {
+        document.getElementById("kpiThresholdOp").value = m[1].startsWith(">") ? ">=" : "<=";
+        document.getElementById("kpiThresholdVal").value = m[2];
+      }
+      document.getElementById("kpiThresholdRule").value = rule.name || "";
+    }
+
+    function parseNumericValue(val) {
+      if (typeof val === "number") return val;
+      const cleaned = String(val ?? "").replace(/[$,%\s]/g, "");
+      const num = Number(cleaned);
+      return cleaned !== "" && !isNaN(num) ? num : NaN;
+    }
+
+    function formatKpiDisplay(raw) {
+      if (typeof raw === "number") return raw.toLocaleString(undefined, { maximumFractionDigits: 2 });
+      const n = parseNumericValue(raw);
+      return !isNaN(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 2 }) : String(raw ?? "No Data");
+    }
+
+    async function submitLiveKpi() {
+      const metric = document.getElementById("kpiMetricInput").value.trim();
+      if (!metric) return;
+      const op = document.getElementById("kpiThresholdOp").value;
+      const tValRaw = document.getElementById("kpiThresholdVal").value;
+      const tRule = document.getElementById("kpiThresholdRule").value.trim();
+      const threshold = (op && tValRaw !== "" && !isNaN(Number(tValRaw)))
+        ? { op, value: Number(tValRaw), ruleName: tRule || `${op} ${tValRaw}` }
+        : null;
+
+      const btn = document.getElementById("kpiSubmitBtn");
+      btn.textContent = "Computing...";
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/kpi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: metric, session_id: sessionId })
+        });
+        const data = await res.json();
+        const id = `item_${Date.now()}`;
+        const kpiCount = canvasItems.filter(i => i.kind === "kpi").length;
+        canvasItems.push({
+          id, kind: "kpi",
+          title: data.label,
+          label: data.label,
+          value: data.value,
+          rawValue: parseNumericValue(data.value),
+          verified: data.verified,
+          sql: data.sql,
+          note: data.note,
+          threshold,
+          bgStyle: data.verified ? "sky" : "amber",
+          x: 24 + (kpiCount % 3) * 250,
+          y: 24,
+          w: 235,
+          h: 128
+        });
+        closeKpiModal();
+        renderCanvas();
+        selectItem(id);
+        scheduleDashboardSave();
+      } catch (err) {
+        alert("KPI calculation error: " + err.message);
+      } finally {
+        btn.textContent = "Compute & Pin KPI";
+        btn.disabled = false;
+      }
+    }
+
+    function inspectKpiSql(id) {
+      const it = canvasItems.find(i => i.id === id);
+      if (!it) return;
+      document.getElementById("sqlBox").textContent = `-- KPI Audit: ${it.label}\n-- Status: ${it.note}\n\n${it.sql}`;
+      switchTab("data");
+    }
+
+    function pinCurrentChart() {
+      if (!latestChartSpec) return;
+      const idx = canvasItems.filter(i => i.kind === "chart").length;
+      const id = `item_${Date.now()}`;
+      canvasItems.push({
+        id, kind: "chart",
+        title: latestShortTitle,
+        cols: [...latestColumns],
+        rows: JSON.parse(JSON.stringify(latestTableData)),
+        chartType: latestChartType,
+        palette: "corporate",
+        bgStyle: "white",
+        showLabels: true,
+        sql: latestSqlQuery,
+        spec: JSON.parse(JSON.stringify(latestChartSpec)),
+        x: 24 + (idx % 2) * 460,
+        y: 165 + Math.floor(idx / 2) * 340,
+        w: 440,
+        h: 320
+      });
+      updatePinCount();
+      renderCanvas();
+      selectItem(id);
+      scheduleDashboardSave();
+      switchTab("dashboard");
+    }
+
+    function pinCurrentTable() {
+      if (!latestColumns.length || !latestTableData.length) return;
+      const idx = canvasItems.filter(i => i.kind === "table").length;
+      const id = `item_${Date.now()}`;
+      canvasItems.push({
+        id, kind: "table",
+        title: latestShortTitle || "Data Table",
+        cols: [...latestColumns],
+        rows: JSON.parse(JSON.stringify(latestTableData)),
+        sql: latestSqlQuery,
+        sortCol: null,
+        sortAsc: true,
+        bgStyle: "white",
+        x: 24 + (idx % 2) * 480,
+        y: 165 + Math.floor(idx / 2) * 320,
+        w: 500,
+        h: 300
+      });
+      updatePinCount();
+      renderCanvas();
+      selectItem(id);
+      scheduleDashboardSave();
+      switchTab("dashboard");
+    }
+
+    function sortTableCard(itemId, col) {
+      const item = canvasItems.find(i => i.id === itemId && i.kind === "table");
+      if (!item || !item.rows) return;
+      item.sortAsc = item.sortCol === col ? !item.sortAsc : true;
+      item.sortCol = col;
+      const dir = item.sortAsc ? 1 : -1;
+      item.rows.sort((a, b) => {
+        const av = a[col], bv = b[col];
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir;
+        return String(av).localeCompare(String(bv)) * dir;
+      });
+      renderCanvas();
+      selectItem(item.id);
+      scheduleDashboardSave();
+    }
+
+    function addCanvasItem(kind) {
+      const id = `item_${Date.now()}`;
+      if (kind === "title") {
+        canvasItems.push({
+          id, kind: "title",
+          title: "Executive Performance Report",
+          text: "Executive Performance Report",
+          fontSize: "text-2xl font-extrabold",
+          bgStyle: "white",
+          x: 24, y: 20, w: 520, h: 64
+        });
+      }
+      renderCanvas();
+      selectItem(id);
+      scheduleDashboardSave();
+    }
+
+    function selectItem(id) {
+      selectedId = id;
+      document.querySelectorAll(".bi-card").forEach(el => el.classList.toggle("selected", el.dataset.id === id));
+      const bar = document.getElementById("selectionBar");
+      const item = canvasItems.find(i => i.id === id);
+      if (!item) { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      document.getElementById("selBgColor").value = item.bgStyle || "white";
+      document.getElementById("chartOnlyControls").classList.toggle("hidden", item.kind !== "chart");
+      document.getElementById("textOnlyControls").classList.toggle("hidden", item.kind !== "title");
+      if (item.kind === "chart") {
+        document.getElementById("selChartType").value = item.chartType || "bar";
+        document.getElementById("selPalette").value = item.palette || "corporate";
+      } else if (item.kind === "title") {
+        document.getElementById("selFontSize").value = item.fontSize || "text-2xl font-extrabold";
+      }
+    }
+
+    function updateSelected(prop, val) {
+      const item = canvasItems.find(i => i.id === selectedId);
+      if (!item) return;
+      item[prop] = val;
+
+      if (item.kind === "chart" && item.spec) {
+        if (prop === "chartType") {
+          item.spec = buildChartSpec(item.cols, item.rows, item.chartType, item.title, item.palette, item.showLabels);
+        } else if (prop === "palette") {
+          const colors = PALETTES[val] || PALETTES.corporate;
+          item.spec.data.forEach((trace, i) => {
+            const c = colors[i % colors.length];
+            if (trace.type === "pie") {
+              trace.marker = Object.assign({}, trace.marker, { colors });
+            } else {
+              trace.marker = Object.assign({}, trace.marker, { color: c });
+              if (trace.line) trace.line.color = c;
+            }
+          });
+        }
+      }
+      renderCanvas();
+      selectItem(item.id);
+      scheduleDashboardSave();
+    }
+
+    function toggleSelectedLabels() {
+      const item = canvasItems.find(i => i.id === selectedId);
+      if (!item || item.kind !== "chart" || !item.spec) return;
+      item.showLabels = !item.showLabels;
+      item.spec.data.forEach(trace => {
+        if (trace.type === "pie") {
+          trace.textinfo = item.showLabels ? "percent+label" : "none";
+        } else if (trace.type === "scatter") {
+          const kind = (trace.meta && trace.meta.kind) || item.chartType || "line";
+          const base = (kind === "scatter") ? "markers" : "lines+markers";
+          trace.mode = item.showLabels ? base + "+text" : base;
+        } else {
+          trace.textposition = item.showLabels ? "auto" : "none";
+        }
+      });
+      renderCanvas();
+      selectItem(item.id);
+      scheduleDashboardSave();
+    }
+
+    function deleteSelected() {
+      if (!selectedId) return;
+      canvasItems = canvasItems.filter(i => i.id !== selectedId);
+      selectedId = null;
+      document.getElementById("selectionBar").classList.add("hidden");
+      updatePinCount();
+      renderCanvas();
+      scheduleDashboardSave();
+    }
+
+    function clearDashboard() {
+      canvasItems = []; selectedId = null;
+      document.getElementById("selectionBar").classList.add("hidden");
+      updatePinCount();
+      renderCanvas();
+      scheduleDashboardSave();
+    }
+
+    function updatePinCount() {
+      document.getElementById("pinCount").textContent = canvasItems.filter(i => i.kind === "chart" || i.kind === "table").length;
+    }
+
+    function serializeDashboardItems() {
+      return canvasItems.map(i => ({
+        id: i.id,
+        kind: i.kind,
+        title: i.title || i.label || i.text || "",
+        label: i.label,
+        text: i.text,
+        value: i.value,
+        rawValue: i.rawValue,
+        verified: i.verified,
+        note: i.note,
+        threshold: i.threshold || null,
+        x: i.x, y: i.y, w: i.w, h: i.h,
+        bgStyle: i.bgStyle || "white",
+        fontSize: i.fontSize,
+        showLabels: i.showLabels,
+        chartType: i.chartType || null,
+        palette: i.palette || "corporate",
+        sql: i.sql || "",
+        cols: i.cols || [],
+        rows: i.rows || [],
+        spec: i.spec || null,
+      }));
+    }
+
+    function scheduleDashboardSave() {
+      if (isDemoMode) return;
+      clearTimeout(dashSaveTimer);
+      dashSaveTimer = setTimeout(async () => {
+        try {
+          await fetch("/api/dashboards", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: serializeDashboardItems() })
+          });
+        } catch (e) {}
+      }, 1000);
+    }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch("/api/dashboards");
+        if (!res.ok) return;
+        const data = await res.json();
+        canvasItems = Array.isArray(data.items) ? data.items : [];
+        selectedId = null;
+        document.getElementById("selectionBar").classList.add("hidden");
+        updatePinCount();
+        renderCanvas();
+      } catch (e) {}
+    }
+
+    async function refreshAllDashboardItems() {
+      const btn = document.getElementById("refreshDashBtn");
+      if (btn) { btn.textContent = "↻ Refreshing..."; btn.disabled = true; }
+      try {
+        for (const item of canvasItems) {
+          const sql = (item.sql || "").trim();
+          if (!sql || sql.startsWith("--")) continue;
+          if (!["chart", "kpi", "table"].includes(item.kind)) continue;
+          const res = await fetch("/api/dashboards/run-sql", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sql, kind: item.kind, chart_type: item.chartType })
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (item.kind === "chart") {
+            item.cols = data.columns || [];
+            item.rows = data.rows || [];
+            if (data.chart_json) {
+              item.spec = JSON.parse(data.chart_json);
+            } else {
+              item.spec = buildChartSpec(item.cols, item.rows, item.chartType || "bar", item.title, item.palette || "corporate", item.showLabels !== false);
+            }
+          } else if (item.kind === "table") {
+            item.cols = data.columns || [];
+            item.rows = data.rows || [];
+          } else if (item.kind === "kpi" && data.rows && data.rows.length === 1 && data.columns && data.columns.length) {
+            const rawVal = data.rows[0][data.columns[0]];
+            item.rawValue = parseNumericValue(rawVal);
+            item.value = formatKpiDisplay(rawVal);
+          }
+        }
+        renderCanvas();
+        scheduleDashboardSave();
+        const lbl = document.getElementById("lastRefreshedLabel");
+        if (lbl) lbl.textContent = `Last refreshed ${new Date().toLocaleTimeString()}`;
+      } finally {
+        if (btn) { btn.textContent = "↻ Refresh all"; btn.disabled = false; }
+      }
+    }
+
+    function renderCanvas() {
+      const canvas = document.getElementById("powerBiCanvas");
+      const emptyMsg = document.getElementById("emptyDashMsg");
+      canvas.querySelectorAll(".bi-card").forEach(n => n.remove());
+      emptyMsg.classList.toggle("hidden", canvasItems.length > 0);
+
+      canvasItems.forEach(item => {
+        const bg = BG_STYLES[item.bgStyle] || BG_STYLES.white;
+        let cardClass = bg.card;
+        if (item.kind === "kpi" && item.threshold && item.threshold.op && !isNaN(item.threshold.value)) {
+          const numVal = !isNaN(Number(item.rawValue)) ? Number(item.rawValue) : parseNumericValue(item.value);
+          if (!isNaN(numVal)) {
+            const holds = item.threshold.op === ">=" ? (numVal >= item.threshold.value) : (numVal <= item.threshold.value);
+            cardClass = holds
+              ? "bg-emerald-50 border-emerald-400 text-emerald-950"
+              : "bg-rose-50 border-rose-400 text-rose-950";
+          }
+        }
+        const card = document.createElement("div");
+        card.className = `bi-card border rounded-2xl shadow-md flex flex-col overflow-hidden ${cardClass} ${item.id === selectedId ? 'selected' : ''}`;
+        card.dataset.id = item.id;
+        card.style.left = item.x + "px";
+        card.style.top = item.y + "px";
+        card.style.width = item.w + "px";
+        card.style.height = item.h + "px";
+        card.onmousedown = e => {
+          if (e.target.classList.contains("resize-handle") || e.target.tagName === "BUTTON" || e.target.tagName === "TH") return;
+          selectItem(item.id);
+          if (e.target.getAttribute("contenteditable") === "true") return;
+          const startX = e.clientX - item.x, startY = e.clientY - item.y;
+          let moved = false;
+          const onMove = ev => {
+            moved = true;
+            item.x = Math.max(0, ev.clientX - startX);
+            item.y = Math.max(0, ev.clientY - startY);
+            card.style.left = item.x + "px";
+            card.style.top = item.y + "px";
+          };
+          const onUp = () => {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+            if (moved) scheduleDashboardSave();
+          };
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+        };
+
+        if (item.kind === "title") {
+          card.classList.add("p-3", "cursor-move");
+          if (item.bgStyle === "white") {
+            card.classList.remove("border", "shadow-md");
+            card.classList.add("border-transparent", "hover:border-indigo-300");
+          }
+          const safeId = escapeHtml(String(item.id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          card.innerHTML = `<div contenteditable="true" onblur="itemTextBlur('${safeId}', this.innerText)" class="${escapeHtml(item.fontSize)} focus:outline-none w-full h-full">${escapeHtml(item.text)}</div>`;
+        } else if (item.kind === "kpi") {
+          card.classList.add("p-4", "cursor-move", "justify-between");
+          const safeId = escapeHtml(String(item.id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          const badgeHtml = item.verified
+            ? `<button onclick="inspectKpiSql('${safeId}')" title="Click to inspect the SQL query behind this KPI" class="text-[10px] font-bold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full hover:bg-emerald-500/30">✓ Verified SQL</button>`
+            : `<button onclick="inspectKpiSql('${safeId}')" title="${escapeHtml(item.note)}" class="text-[10px] font-bold bg-amber-500/20 text-amber-800 px-2 py-0.5 rounded-full">⚠ Fallback</button>`;
+          const ruleSub = item.threshold && item.threshold.ruleName
+            ? `<div class="text-[10px] opacity-75 truncate">${escapeHtml(item.threshold.ruleName)}</div>`
+            : "";
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-1">
+              <div contenteditable="true" class="text-xs font-bold uppercase opacity-80 focus:outline-none">${escapeHtml(item.label)}</div>
+              ${badgeHtml}
+            </div>
+            <div>
+              <div contenteditable="true" class="text-2xl font-extrabold mt-1 focus:outline-none">${escapeHtml(item.value)}</div>
+              ${ruleSub}
+            </div>
+          `;
+        } else if (item.kind === "chart") {
+          const safeId = escapeHtml(String(item.id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          card.innerHTML = `
+            <div class="px-3.5 py-2 border-b border-slate-200/60 cursor-move flex items-center justify-between">
+              <span contenteditable="true" onblur="itemTitleBlur('${safeId}', this.innerText)" class="text-xs font-bold focus:outline-none truncate">${escapeHtml(item.title)}</span>
+              <span class="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">${escapeHtml(item.chartType)}</span>
+            </div>
+            <div id="plot_${escapeHtml(item.id)}" class="flex-1 w-full"></div>
+          `;
+        } else if (item.kind === "table") {
+          const cols = item.cols || [];
+          const allRows = item.rows || [];
+          const shownRows = allRows.slice(0, 200);
+          const safeId = escapeHtml(String(item.id || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+          const thead = cols.length ? `<thead><tr>${cols.map(c => `<th onclick="sortTableCard('${safeId}', '${escapeHtml(String(c).replace(/\\/g, "\\\\").replace(/'/g, "\\'"))}')" class="cursor-pointer sticky top-0 bg-indigo-50 text-indigo-900 px-2.5 py-1.5 border-b border-slate-200 text-left font-bold select-none">${escapeHtml(c)}${item.sortCol === c ? (item.sortAsc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>` : "";
+          const tbody = `<tbody>${shownRows.map(r => `<tr class="even:bg-slate-50/70">${cols.map(c => `<td class="px-2.5 py-1 border-b border-slate-100">${escapeHtml(r[c])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+          card.innerHTML = `
+            <div class="px-3.5 py-2 border-b border-slate-200/60 cursor-move flex items-center justify-between">
+              <span contenteditable="true" onblur="itemTitleBlur('${safeId}', this.innerText)" class="text-xs font-bold focus:outline-none truncate">${escapeHtml(item.title)}</span>
+              <span class="text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">showing ${shownRows.length} of ${allRows.length}</span>
+            </div>
+            <div class="flex-1 overflow-auto text-[11px]">
+              <table class="w-full border-collapse">${thead}${tbody}</table>
+            </div>
+          `;
+        }
+
+        const handle = document.createElement("div");
+        handle.className = "resize-handle";
+        handle.onmousedown = e => {
+          e.stopPropagation();
+          selectItem(item.id);
+          const startW = item.w, startH = item.h, startX = e.clientX, startY = e.clientY;
+          let resized = false;
+          const onResize = ev => {
+            resized = true;
+            item.w = Math.max(160, startW + (ev.clientX - startX));
+            item.h = Math.max(50, startH + (ev.clientY - startY));
+            card.style.width = item.w + "px";
+            card.style.height = item.h + "px";
+            if (item.kind === "chart") Plotly.Plots.resize(document.getElementById(`plot_${item.id}`));
+          };
+          const onUp = () => {
+            window.removeEventListener("mousemove", onResize);
+            window.removeEventListener("mouseup", onUp);
+            if (resized) scheduleDashboardSave();
+          };
+          window.addEventListener("mousemove", onResize);
+          window.addEventListener("mouseup", onUp);
+        };
+        card.appendChild(handle);
+        canvas.appendChild(card);
+
+        if (item.kind === "chart" && item.spec) {
+          const layout = Object.assign({}, item.spec.layout, {
+            title: undefined,
+            paper_bgcolor: bg.hex, plot_bgcolor: bg.hex,
+            font: { color: bg.dark ? "#f8fafc" : "#0f172a", size: 11 },
+            margin: { l: 38, r: 15, t: 18, b: 35 }
+          });
+          Plotly.newPlot(`plot_${item.id}`, item.spec.data, layout, { responsive: true, displayModeBar: false });
+        }
+      });
+    }
+
+    function itemTextBlur(id, val) { const it = canvasItems.find(i => i.id === id); if (it) { it.text = val; it.title = val; scheduleDashboardSave(); } }
+    function itemTitleBlur(id, val) { const it = canvasItems.find(i => i.id === id); if (it) { it.title = val; scheduleDashboardSave(); } }
+
+    function exportPowerBiPack() {
+      const dataItems = canvasItems.filter(i => (i.kind === "chart" || i.kind === "table") && i.rows && i.rows.length);
+      if (!dataItems.length) return;
+      const wb = XLSX.utils.book_new();
+      dataItems.forEach((c, idx) => {
+        const sheetName = (c.title || `Visual_${idx + 1}`).replace(/[^a-zA-Z0-9 ]/g, "").slice(0, 28) || `Sheet_${idx + 1}`;
+        const ws = XLSX.utils.json_to_sheet(c.rows, { header: c.cols });
+        XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      });
+      XLSX.writeFile(wb, "PowerBI_Dashboard_DataPack.xlsx");
+    }
+
+    function exportStandaloneHtml() {
+      const visualItems = canvasItems.filter(i => i.kind === "chart" || i.kind === "table");
+      if (!visualItems.length) return;
+      const payload = JSON.stringify(canvasItems).replace(/<\//g, "<\\/");
+      const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Dashboard Export</title><script src="https://cdn.plot.ly/plotly-2.35.2.min.js"><\/script><style>body{font-family:sans-serif;background:#eef4ff;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px}.card{background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.05);overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#eef2ff}</style></head><body><h2>Executive Analytics Dashboard</h2><div class="grid" id="g"></div><script>const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));const items=${payload};const g=document.getElementById('g');items.filter(i=>i.kind==='chart'||i.kind==='table').forEach(c=>{const d=document.createElement('div');d.className='card';if(c.kind==='chart'){const cid=esc(c.id);d.innerHTML='<h4>'+esc(c.title)+'</h4><div id="'+cid+'" style="height:340px"></div>';g.appendChild(d);Plotly.newPlot(cid,c.spec.data,c.spec.layout,{responsive:true});}else{const cols=c.cols||[];const rows=(c.rows||[]).slice(0,200);const th=cols.map(x=>'<th>'+esc(x)+'</th>').join('');const tb=rows.map(r=>'<tr>'+cols.map(x=>'<td>'+esc(r[x])+'</td>').join('')+'</tr>').join('');d.innerHTML='<h4>'+esc(c.title)+' (showing '+rows.length+' of '+(c.rows||[]).length+')</h4><table><thead><tr>'+th+'</tr></thead><tbody>'+tb+'</tbody></table>';g.appendChild(d);}});<\/script></body></html>`;
+      const blob = new Blob([doc], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Interactive_Dashboard_Report.html";
+      a.click();
+    }
+  </script>
+</body>
+</html>

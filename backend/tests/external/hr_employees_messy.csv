@@ -1,0 +1,805 @@
+HR Workforce Payroll Export 2026,,,,,,,
+,,,,,,,
+employee_id,department,location,employment_type,hire_date,annual_salary,bonus_amount,attrition_flag
+EMP-0001,Engineering,Denver,Part-Time,2021-04-20,$144130,"$15,087.57",0
+EMP-0002,HR,Boston,Contract,"Aug 08, 2025"," $66,086.18 ","$3,997.82",0
+EMP-0003,Engineering,Austin,Contract,11/11/2024,$130148,"$10,762.78",0
+EMP-0004, Support ,Boston,Part-Time,2025-11-03," $80,585.81 ","$4,968.63",0
+EMP-0005,Engineering,Seattle,Contract,"May 01, 2025",$151825,"$14,871.23",0
+EMP-0006,Engineering,Denver,Full-Time,07/17/2021," $150,286.67 ","$24,448.35",0
+EMP-0007,Sales,Denver,Full-Time,2024-10-16,$100440,"$15,535.35",0
+EMP-0008, Finance ,Austin,Part-Time,"Nov 04, 2025"," $120,388.46 ","$12,739.90",0
+EMP-0009,HR,Austin,Full-Time,11/16/2024,$90294,"$15,778.92",0
+EMP-0010,Engineering,Boston,Full-Time,2023-09-26," $144,993.34 ","$20,412.46",0
+EMP-0011,Sales,Seattle,Full-Time,"Jan 02, 2023",$88095,"$14,506.15",0
+EMP-0012, Finance ,Boston,Full-Time,05/23/2022," $112,509.35 ","$13,103.37",0
+EMP-0013,Finance,Denver,Full-Time,2021-05-11,$111560,"$17,352.89",0
+EMP-0014,Finance,Denver,Full-Time,"Jul 27, 2022"," $120,751.13 ","$20,795.51",0
+EMP-0015,Support,Chicago,Full-Time,03/15/2024,$87160,"$5,402.37",0
+EMP-0016, Operations ,Austin,Full-Time,2022-04-04," $91,116.54 ","$13,461.66",0
+EMP-0017,Operations,Chicago,Full-Time,"Nov 19, 2023",$89526,"$15,255.74",0
+EMP-0018,Operations,Seattle,Full-Time,10/05/2024," $102,581.43 ","$16,810.96",0
+EMP-0019,Engineering,Seattle,Part-Time,2025-05-17,$137009,"$21,241.84",0
+EMP-0020, Engineering ,Austin,Part-Time,"Feb 02, 2024"," $151,349.19 ","$20,283.12",0
+EMP-0021,Support,Austin,Full-Time,11/10/2023,$71305,"$12,037.27",0
+EMP-0022,Sales,Denver,Contract,2022-10-17," $90,037.51 ","$11,798.03",0
+EMP-0023,Engineering,Austin,Full-Time,"Apr 21, 2021",$154329,"$8,624.05",0
+EMP-0024, HR ,Boston,Contract,08/23/2022," $89,073.58 ","$4,690.71",0
+EMP-0025,Engineering,Denver,Contract,2022-03-22,$151709,"$15,276.51",0
+EMP-0026,Sales,Austin,Full-Time,"Jun 06, 2022"," $91,957.09 ","$10,546.40",0
+EMP-0027,Sales,Boston,Full-Time,08/15/2025,$87084,"$13,372.41",0
+EMP-0028, Finance ,Seattle,Full-Time,2021-08-21," $107,235.03 ","$12,960.19",0
+EMP-0029,HR,Seattle,Part-Time,"Mar 12, 2023",$85108,"$10,587.72",0
+EMP-0030,Engineering,Chicago,Full-Time,12/07/2025," $142,374.39 ","$17,535.98",0
+EMP-0031,Engineering,Chicago,Full-Time,2024-03-04,$146275,"$21,748.79",0
+EMP-0032, Engineering ,Austin,Full-Time,"Oct 27, 2023"," $125,173.11 ","$21,421.67",0
+EMP-0033,Engineering,Austin,Full-Time,07/01/2023,$124949,"$10,068.27",0
+EMP-0034,Engineering,Denver,Full-Time,2023-06-25," $138,505.52 ","$18,191.95",0
+EMP-0035,Engineering,Boston,Full-Time,"Oct 15, 2022",$137488,"$18,955.43",0
+EMP-0036, Sales ,Denver,Full-Time,07/10/2023," $115,200.16 ","$11,096.23",0
+EMP-0037,Sales,Austin,Full-Time,2023-05-24,$115582,"$17,797.22",1
+EMP-0038,Finance,Chicago,Full-Time,"Sep 11, 2021"," $102,713.24 ","$5,885.35",0
+EMP-0039,Engineering,Austin,Full-Time,09/12/2022,$143296,"$25,296.19",0
+EMP-0040, Sales ,Seattle,Full-Time,2024-07-08," $109,404.38 ","$14,893.99",0
+EMP-0041,Engineering,Austin,Full-Time,"Nov 18, 2025",$136493,"$11,348.95",0
+EMP-0042,Engineering,Chicago,Full-Time,05/11/2024," $127,714.35 ","$16,792.02",1
+EMP-0043,Engineering,Austin,Full-Time,2025-05-11,$144522,"$21,402.17",0
+EMP-0044, Operations ,Austin,Full-Time,"Aug 02, 2022"," $102,986.58 ","$14,241.87",0
+EMP-0045,Support,Boston,Full-Time,04/18/2023,$84188,"$7,970.85",0
+EMP-0046,Sales,Boston,Full-Time,2024-11-19," $93,614.58 ","$6,607.15",0
+EMP-0047,Sales,Austin,Part-Time,"Dec 14, 2025",$110042,"$14,645.01",1
+EMP-0048, Sales ,Chicago,Full-Time,01/18/2021," $90,382.17 ","$14,491.20",0
+EMP-0049,Operations,Boston,Full-Time,2025-11-22,$75373,"$8,753.80",1
+EMP-0050,Finance,Chicago,Full-Time,"Jan 24, 2023"," $116,152.54 ","$17,694.88",0
+EMP-0051,Engineering,Denver,Full-Time,07/07/2022,$156188,"$20,597.50",0
+EMP-0052, Operations ,Boston,Full-Time,2025-03-24," $87,550.47 ","$6,421.91",0
+EMP-0053,Engineering,Austin,Full-Time,"Jun 03, 2021",$135512,"$10,584.14",0
+EMP-0054,Operations,Seattle,Full-Time,08/04/2023," $99,715.23 ","$14,404.98",0
+EMP-0055,Operations,Austin,Full-Time,2024-02-18,$87644,"$13,823.56",0
+EMP-0056, Sales ,Denver,Full-Time,"Feb 26, 2021"," $99,823.64 ","$9,040.37",0
+EMP-0057,Engineering,Chicago,Full-Time,06/11/2025,$153842,"$22,168.62",0
+EMP-0058,Sales,Seattle,Full-Time,2024-04-28," $106,431.48 ","$10,144.10",0
+EMP-0059,Sales,Denver,Full-Time,"Aug 24, 2022",$102263,"$14,899.20",0
+EMP-0060, Sales ,Austin,Full-Time,05/05/2024," $101,533.98 ","$8,616.48",0
+EMP-0061,Engineering,Austin,Full-Time,2025-08-21,$136642,"$7,217.95",0
+EMP-0062,Operations,Chicago,Full-Time,"Nov 28, 2024"," $91,521.53 ","$14,582.43",0
+EMP-0063,Sales,Boston,Full-Time,01/13/2023,$107631,"$5,528.67",0
+EMP-0064, Engineering ,Chicago,Full-Time,2025-07-27," $149,458.84 ","$16,720.34",0
+EMP-0065,Sales,Austin,Contract,"Nov 28, 2021",$115028,"$10,635.46",0
+EMP-0066,Finance,Denver,Full-Time,02/18/2023," $119,542.75 ","$14,352.90",1
+EMP-0067,Engineering,Chicago,Part-Time,2024-04-20,$145887,"$20,674.66",1
+EMP-0068, Sales ,Denver,Full-Time,"Mar 04, 2025"," $83,962.35 ","$14,447.72",1
+EMP-0069,Operations,Denver,Part-Time,11/22/2024,$81603,"$7,765.64",0
+EMP-0070,Engineering,Chicago,Contract,2021-11-16," $127,529.97 ","$14,345.63",0
+EMP-0071,HR,Boston,Full-Time,"Sep 27, 2023",$90893,"$8,137.54",0
+EMP-0072, Finance ,Austin,Contract,11/18/2025," $122,038.81 ","$10,839.34",0
+EMP-0073,Engineering,Denver,Part-Time,2025-06-16,$133810,"$12,598.09",0
+EMP-0074,Support,Seattle,Contract,"Sep 28, 2025"," $69,016.17 ","$4,405.12",0
+EMP-0075,Engineering,Boston,Full-Time,09/28/2024,$140904,"$16,454.53",0
+EMP-0076, Engineering ,Boston,Full-Time,2023-06-21," $136,328.07 ","$17,720.03",0
+EMP-0077,Engineering,Denver,Full-Time,"Dec 05, 2022",$127463,"$19,892.53",0
+EMP-0078,Engineering,Austin,Full-Time,03/05/2023," $132,096.99 ","$15,883.54",0
+EMP-0079,Sales,Seattle,Full-Time,2022-11-05,$97073,"$12,713.08",0
+EMP-0080, Support ,Chicago,Full-Time,"Sep 03, 2023"," $71,831.75 ","$10,568.54",0
+EMP-0081,Sales,Denver,Full-Time,01/04/2021,$95003,"$15,171.87",0
+EMP-0082,Finance,Chicago,Contract,2022-09-07," $125,549.00 ","$7,747.25",0
+EMP-0083,Engineering,Seattle,Full-Time,"Apr 12, 2024",$128389,"$22,974.30",0
+EMP-0084, Sales ,Chicago,Full-Time,11/24/2023," $97,976.21 ","$16,972.49",0
+EMP-0085,Engineering,Seattle,Contract,2021-02-12,$147303,"$19,279.67",0
+EMP-0086,Engineering,Boston,Full-Time,"Jan 18, 2024"," $156,013.79 ","$20,947.20",0
+EMP-0087,Finance,Chicago,Contract,01/16/2024,$113715,"$18,794.27",0
+EMP-0088, Sales ,Seattle,Full-Time,2022-09-08," $115,968.83 ","$12,673.33",0
+EMP-0089,Operations,Denver,Full-Time,"Nov 03, 2023",$85674,"$8,136.63",0
+EMP-0090,Operations,Denver,Part-Time,05/02/2023," $72,738.45 ","$4,032.88",0
+EMP-0091,Sales,Austin,Full-Time,2025-08-20,$99273,"$5,247.16",0
+EMP-0092, Engineering ,Austin,Full-Time,"Sep 28, 2022"," $131,668.24 ","$23,218.76",0
+EMP-0093,Engineering,Denver,Full-Time,12/05/2023,$133439,"$14,838.63",0
+EMP-0094,HR,Seattle,Full-Time,2025-06-14," $67,403.67 ","$5,553.98",0
+EMP-0095,Engineering,Austin,Full-Time,"Jul 16, 2025",$141017,"$16,197.81",0
+EMP-0096, Finance ,Denver,Full-Time,05/08/2022," $125,259.84 ","$11,374.08",0
+EMP-0097,HR,Denver,Full-Time,2025-09-06,$98408,"$6,483.29",0
+EMP-0098,Engineering,Austin,Full-Time,"Jul 26, 2024"," $126,776.01 ","$8,080.14",0
+EMP-0099,Sales,Austin,Full-Time,05/25/2021,$110214,"$13,028.77",0
+EMP-0100, Engineering ,Seattle,Part-Time,2021-04-23," $151,633.32 ","$23,412.12",0
+EMP-0101,HR,Denver,Full-Time,"Dec 15, 2023",$94590,"$11,068.37",0
+EMP-0102,Support,Seattle,Full-Time,01/10/2024," $59,097.05 ","$7,962.90",0
+EMP-0103,Engineering,Denver,Full-Time,2024-05-03,$153111,"$22,140.12",0
+EMP-0104, Operations ,Denver,Full-Time,"Jan 18, 2024"," $81,968.42 ","$9,818.07",0
+EMP-0105,Engineering,Austin,Full-Time,02/15/2025,$145946,"$10,683.38",0
+EMP-0106,Operations,Denver,Contract,2024-05-21," $92,289.66 ","$10,230.70",1
+EMP-0107,Engineering,Seattle,Part-Time,"Sep 25, 2025",$131269,"$20,523.94",0
+EMP-0108, Engineering ,Chicago,Full-Time,02/05/2025," $123,051.24 ","$12,223.99",0
+EMP-0109,Sales,Boston,Full-Time,2023-09-12,$85830,"$11,897.26",1
+EMP-0110,Engineering,Austin,Full-Time,"May 20, 2022"," $145,965.70 ","$20,204.53",0
+EMP-0111,Sales,Denver,Full-Time,06/24/2021,$88968,"$9,747.64",1
+EMP-0112, Operations ,Seattle,Full-Time,2025-11-16," $73,846.56 ","$4,913.21",0
+EMP-0113,Sales,Boston,Part-Time,"Aug 20, 2021",$93047,"$6,473.58",0
+EMP-0114,Engineering,Denver,Full-Time,06/15/2022," $150,530.11 ","$24,077.44",0
+EMP-0115,Sales,Boston,Contract,2023-05-15,$108147,"$11,177.84",0
+EMP-0116, Sales ,Seattle,Full-Time,"Jan 07, 2025"," $90,253.09 ","$12,714.59",0
+EMP-0117,Finance,Boston,Full-Time,03/26/2023,$99451,"$9,952.19",0
+EMP-0118,Operations,Boston,Full-Time,2025-05-18," $88,299.62 ","$8,754.44",0
+EMP-0119,HR,Boston,Full-Time,"May 02, 2025",$90988,"$14,305.25",0
+EMP-0120, HR ,Denver,Full-Time,11/16/2024," $89,151.21 ","$11,548.53",0
+,,,,,,,
+EMP-0121,Finance,Denver,Full-Time,2023-07-08,$129457,"$17,065.88",0
+EMP-0122,HR,Denver,Full-Time,"Sep 12, 2025"," $94,277.09 ","$9,012.33",0
+EMP-0123,Engineering,Boston,Full-Time,10/12/2024,$152041,"$23,421.13",0
+EMP-0124, Sales ,Austin,Full-Time,2022-03-16," $104,004.31 ","$11,593.86",0
+EMP-0125,Sales,Seattle,Full-Time,"Feb 04, 2025",$86975,"$8,843.72",0
+EMP-0126,Sales,Denver,Part-Time,07/08/2021," $93,920.66 ","$15,653.99",1
+EMP-0127,Engineering,Chicago,Full-Time,2024-11-14,$126384,"$8,052.25",0
+EMP-0128, HR ,Denver,Contract,"Oct 06, 2023"," $70,236.89 ","$6,675.04",0
+EMP-0129,Sales,Austin,Part-Time,07/25/2025,$115206,"$7,125.66",0
+EMP-0130,Sales,Austin,Full-Time,2021-08-16," $94,952.61 ","$5,964.03",1
+EMP-0131,Engineering,Austin,Full-Time,"Sep 08, 2025",$137437,"$13,126.57",0
+EMP-0132, HR ,Denver,Full-Time,05/25/2023," $93,252.10 ","$14,189.81",0
+EMP-0133,Sales,Austin,Full-Time,2021-10-25,$104006,"$9,515.58",0
+EMP-0134,HR,Chicago,Full-Time,"Sep 06, 2025"," $83,937.35 ","$6,958.21",0
+EMP-0135,Engineering,Boston,Full-Time,04/23/2023,$154701,"$22,372.52",0
+EMP-0136, Sales ,Denver,Full-Time,2023-05-04," $112,655.77 ","$9,247.14",0
+EMP-0137,Operations,Chicago,Full-Time,"Nov 11, 2021",$83804,"$8,812.82",0
+EMP-0138,Sales,Austin,Part-Time,11/15/2024," $102,867.93 ","$12,757.87",0
+EMP-0139,Finance,Boston,Contract,2023-08-01,$108246,"$11,969.49",0
+EMP-0140, HR ,Chicago,Full-Time,"Jan 04, 2025"," $92,168.03 ","$9,781.63",0
+EMP-0141,Support,Chicago,Full-Time,01/03/2022,$63782,"$3,601.41",0
+EMP-0142,HR,Denver,Full-Time,2021-11-20," $84,243.01 ","$11,142.58",1
+EMP-0143,Engineering,Boston,Full-Time,"Feb 26, 2021",$149955,"$26,969.73",0
+EMP-0144, Finance ,Austin,Full-Time,12/01/2025," $121,718.49 ","$19,727.86",0
+EMP-0145,Sales,Boston,Full-Time,2021-07-10,$88085,"$11,728.10",0
+EMP-0146,Engineering,Boston,Full-Time,"Aug 19, 2021"," $137,027.95 ","$15,366.13",0
+EMP-0147,Engineering,Austin,Full-Time,03/14/2021,$129518,"$22,696.17",0
+EMP-0148, Operations ,Seattle,Full-Time,2023-01-04," $76,572.98 ","$7,672.39",0
+EMP-0149,Support,Austin,Full-Time,"May 18, 2021",$63441,"$5,977.64",0
+EMP-0150,Operations,Austin,Contract,12/08/2021," $85,775.43 ","$8,166.14",0
+EMP-0151,Engineering,Seattle,Full-Time,2023-11-04,$136272,"$17,229.91",0
+EMP-0152, Engineering ,Seattle,Part-Time,"Feb 21, 2024"," $143,238.24 ","$18,766.70",0
+EMP-0153,Support,Denver,Full-Time,06/28/2025,$87807,"$12,595.37",0
+EMP-0154,Support,Chicago,Full-Time,2024-07-26," $88,257.91 ","$12,601.68",0
+EMP-0155,Engineering,Boston,Full-Time,"May 10, 2023",$127452,"$21,975.75",0
+EMP-0156, Engineering ,Austin,Full-Time,02/07/2024," $145,241.60 ","$24,956.60",1
+EMP-0157,Support,Seattle,Full-Time,2023-02-09,$72963,"$8,588.42",0
+EMP-0158,Sales,Denver,Full-Time,"Nov 19, 2023"," $107,382.12 ","$18,442.23",0
+EMP-0159,Sales,Chicago,Contract,09/09/2022,$101864,"$12,042.69",0
+EMP-0160, Operations ,Austin,Full-Time,2021-07-15," $101,733.88 ","$5,778.53",0
+EMP-0161,Sales,Boston,Full-Time,"Feb 09, 2023",$87006,"$9,131.12",0
+EMP-0162,Engineering,Seattle,Full-Time,02/02/2021," $148,160.18 ","$17,568.50",0
+EMP-0163,Sales,Seattle,Contract,2025-05-06,$93463,"$9,907.48",0
+EMP-0164, Sales ,Boston,Full-Time,"Jul 28, 2024"," $95,512.44 ","$7,446.84",0
+EMP-0165,Operations,Boston,Full-Time,12/08/2023,$94872,"$14,700.53",0
+EMP-0166,Sales,Austin,Contract,2023-03-03," $98,639.28 ","$7,760.90",0
+EMP-0167,Support,Denver,Full-Time,"Jan 09, 2024",$85052,"$12,220.31",0
+EMP-0168, Operations ,Austin,Full-Time,06/23/2024," $97,521.13 ","$14,521.57",0
+EMP-0169,Sales,Chicago,Full-Time,2021-12-22,$92525,"$13,114.63",0
+EMP-0170,Engineering,Chicago,Contract,"Apr 09, 2023"," $143,881.14 ","$12,247.93",0
+EMP-0171,Support,Denver,Part-Time,05/15/2024,$89453,"$13,201.63",0
+EMP-0172, Engineering ,Denver,Full-Time,2023-07-01," $129,098.40 ","$22,619.83",0
+EMP-0173,Sales,Denver,Full-Time,"Jan 03, 2025",$84861,"$4,418.55",0
+EMP-0174,Operations,Seattle,Full-Time,01/25/2024," $70,601.30 ","$12,192.39",0
+EMP-0175,Engineering,Denver,Full-Time,2022-04-02,$135694,"$7,364.73",1
+EMP-0176, Operations ,Denver,Full-Time,"Dec 25, 2025"," $73,276.84 ","$7,669.61",0
+EMP-0177,HR,Austin,Full-Time,06/03/2022,$68726,"$5,096.01",0
+EMP-0178,Engineering,Austin,Full-Time,2023-01-21," $130,009.74 ","$22,553.12",0
+EMP-0179,Sales,Boston,Part-Time,"Aug 04, 2024",$94465,"$9,039.55",0
+EMP-0180, Engineering ,Austin,Full-Time,07/15/2022," $124,436.53 ","$17,617.22",0
+EMP-0181,Finance,Boston,Full-Time,2023-08-20,$120556,"$15,189.43",0
+EMP-0182,Engineering,Denver,Full-Time,"Apr 16, 2022"," $125,088.04 ","$8,350.58",0
+EMP-0183,HR,Denver,Full-Time,09/28/2023,$70078,"$10,907.42",0
+EMP-0184, Operations ,Austin,Part-Time,2024-01-22," $83,688.76 ","$13,146.28",0
+EMP-0185,Operations,Chicago,Full-Time,"Apr 27, 2024",$81212,"$8,227.36",0
+EMP-0186,HR,Seattle,Part-Time,10/15/2023," $72,662.27 ","$8,817.35",0
+EMP-0187,Engineering,Boston,Contract,2022-07-09,$130622,"$23,282.16",0
+EMP-0188, Sales ,Seattle,Full-Time,"Oct 01, 2022"," $116,769.87 ","$18,872.95",0
+EMP-0189,Engineering,Denver,Contract,12/24/2022,$133544,"$17,637.74",1
+EMP-0190,Engineering,Boston,Full-Time,2022-08-23," $156,252.70 ","$23,742.28",0
+EMP-0191,Operations,Chicago,Full-Time,"Nov 04, 2021",$88443,"$10,411.42",0
+EMP-0192, Sales ,Chicago,Full-Time,08/18/2021," $84,854.81 ","$5,403.74",0
+EMP-0193,Operations,Chicago,Contract,2024-10-12,$100216,"$10,705.13",0
+EMP-0194,Support,Boston,Full-Time,"Aug 13, 2022"," $79,630.14 ","$10,637.38",0
+EMP-0195,Operations,Denver,Full-Time,03/04/2021,$76473,"$13,376.53",0
+EMP-0196, Sales ,Austin,Full-Time,2022-09-13," $116,858.46 ","$16,320.25",0
+EMP-0197,Support,Seattle,Full-Time,"Aug 10, 2022",$82401,"$13,451.05",0
+EMP-0198,Engineering,Seattle,Contract,02/02/2023," $147,838.35 ","$26,243.38",1
+EMP-0199,Engineering,Boston,Part-Time,2024-02-21,$127214,"$18,969.85",0
+EMP-0200, Engineering ,Chicago,Full-Time,"Sep 12, 2023"," $124,202.01 ","$20,178.97",0
+EMP-0201,Support,Austin,Contract,05/07/2023,$59683,"$3,575.68",0
+EMP-0202,Operations,Austin,Full-Time,2023-01-06," $73,697.75 ","$11,754.11",1
+EMP-0203,Support,Austin,Full-Time,"Mar 20, 2025",$78159,"$12,251.11",0
+EMP-0204, Support ,Chicago,Full-Time,09/05/2021," $83,584.27 ","$14,948.21",0
+EMP-0205,Operations,Seattle,Full-Time,2022-12-04,$100750,"$6,749.92",0
+EMP-0206,Engineering,Denver,Contract,"Apr 16, 2024"," $149,965.08 ","$25,803.03",0
+EMP-0207,Sales,Austin,Full-Time,06/10/2021,$113912,"$9,933.73",0
+EMP-0208, Operations ,Chicago,Full-Time,2023-03-25," $85,206.53 ","$7,239.46",0
+EMP-0209,Operations,Seattle,Full-Time,"May 09, 2024",$94886,"$10,228.41",0
+EMP-0210,Engineering,Boston,Full-Time,04/13/2025," $147,626.35 ","$20,080.83",0
+EMP-0211,Engineering,Boston,Full-Time,2024-01-19,$137045,"$12,869.81",0
+EMP-0212, Engineering ,Seattle,Full-Time,"Mar 13, 2025"," $141,488.73 ","$15,979.69",0
+EMP-0213,Operations,Denver,Full-Time,05/13/2023,$98178,"$8,803.58",0
+EMP-0214,HR,Boston,Full-Time,2023-07-18," $74,301.48 ","$11,970.89",0
+EMP-0215,Sales,Austin,Full-Time,"Sep 19, 2024",$115074,"$11,048.29",0
+EMP-0216, Sales ,Austin,Full-Time,03/02/2025," $105,488.12 ","$17,476.08",0
+EMP-0217,Engineering,Seattle,Full-Time,2025-08-14,$142504,"$11,724.72",0
+EMP-0218,Finance,Boston,Full-Time,"Jan 25, 2021"," $115,336.82 ","$14,740.91",0
+EMP-0219,Operations,Austin,Full-Time,03/06/2025,$99112,"$15,943.74",1
+EMP-0220, Engineering ,Boston,Part-Time,2022-10-17," $131,878.83 ","$9,787.88",0
+EMP-0221,Engineering,Boston,Contract,"May 28, 2022",$132059,"$7,679.32",0
+EMP-0222,Sales,Boston,Part-Time,05/07/2024," $88,630.64 ","$6,824.66",0
+EMP-0223,Sales,Boston,Full-Time,2022-02-10,$86118,"$8,474.53",0
+EMP-0224, HR ,Chicago,Full-Time,"Nov 13, 2025"," $80,933.32 ","$10,796.18",0
+EMP-0225,Engineering,Denver,Full-Time,04/06/2022,$125475,"$18,170.16",0
+EMP-0226,Sales,Denver,Full-Time,2022-08-27," $86,048.13 ","$10,189.24",0
+EMP-0227,Engineering,Denver,Full-Time,"Feb 12, 2024",$145603,"$24,195.09",0
+EMP-0228, Operations ,Denver,Full-Time,03/02/2025," $86,691.46 ","$6,262.78",0
+EMP-0229,Sales,Denver,Full-Time,2024-02-16,$106712,"$8,348.21",0
+EMP-0230,Sales,Austin,Full-Time,"Jun 01, 2023"," $116,896.66 ","$6,919.54",0
+EMP-0231,Operations,Chicago,Full-Time,07/12/2025,$98521,"$11,754.62",0
+EMP-0232, Finance ,Austin,Full-Time,2023-12-17," $106,997.37 ","$17,938.34",0
+EMP-0233,Support,Austin,Full-Time,"Feb 26, 2022",$82588,"$8,729.69",0
+EMP-0234,Operations,Denver,Full-Time,08/17/2022," $94,783.94 ","$5,622.23",0
+EMP-0235,Operations,Denver,Full-Time,2021-02-02,$73900,"$10,497.95",0
+EMP-0236, Sales ,Chicago,Part-Time,"Jul 03, 2023"," $95,463.14 ","$17,093.26",0
+EMP-0237,Sales,Seattle,Full-Time,02/02/2022,$105731,"$10,112.43",0
+EMP-0238,Finance,Denver,Contract,2022-11-27," $98,253.03 ","$13,102.93",0
+EMP-0239,HR,Austin,Full-Time,"Jun 08, 2025",$95958,"$14,652.55",0
+EMP-0240, Sales ,Seattle,Full-Time,11/19/2024," $108,753.48 ","$13,442.67",0
+EMP-0241,Engineering,Denver,Full-Time,2023-03-09,$138691,"$11,721.85",0
+EMP-0242,Engineering,Denver,Full-Time,"Sep 02, 2025"," $147,911.70 ","$14,496.60",0
+EMP-0243,Sales,Boston,Contract,06/06/2022,$101130,"$9,304.85",0
+EMP-0244, Engineering ,Denver,Contract,2024-12-07," $131,897.90 ","$17,654.48",0
+EMP-0245,Engineering,Boston,Contract,"Jul 19, 2021",$146827,"$10,350.64",0
+EMP-0246,Operations,Denver,Full-Time,11/07/2023," $78,369.08 ","$8,668.39",0
+EMP-0247,Engineering,Chicago,Full-Time,2021-08-09,$138647,"$14,926.36",0
+EMP-0248, HR ,Denver,Full-Time,"Nov 19, 2024"," $68,458.66 ","$3,521.55",0
+EMP-0249,HR,Chicago,Full-Time,02/27/2024,$73838,"$13,168.44",0
+EMP-0250,Support,Boston,Full-Time,2023-07-08," $59,560.04 ","$5,072.39",0
+EMP-0251,Operations,Chicago,Part-Time,"Feb 17, 2024",$72057,"$7,785.13",0
+EMP-0252, Sales ,Denver,Full-Time,03/23/2024," $92,497.58 ","$9,288.91",0
+EMP-0253,Engineering,Seattle,Part-Time,2021-03-17,$151408,"$18,354.96",0
+EMP-0254,Support,Denver,Full-Time,"Nov 12, 2022"," $86,284.73 ","$9,539.76",0
+EMP-0255,Operations,Denver,Full-Time,07/17/2024,$87444,"$10,188.68",0
+EMP-0256, Operations ,Boston,Contract,2021-08-20," $85,585.42 ","$13,946.17",0
+EMP-0257,Sales,Chicago,Full-Time,"Dec 12, 2021",$95221,"$14,197.39",0
+EMP-0258,Engineering,Boston,Full-Time,09/24/2025," $139,793.70 ","$13,148.43",1
+EMP-0259,HR,Chicago,Contract,2025-08-03,$82630,"$6,928.51",0
+EMP-0260, Engineering ,Chicago,Full-Time,"Mar 01, 2022"," $125,431.28 ","$7,676.68",0
+EMP-0261,Engineering,Austin,Full-Time,08/11/2023,$124065,"$14,767.73",0
+EMP-0262,Sales,Denver,Part-Time,2023-12-10," $94,989.93 ","$11,995.72",1
+EMP-0263,Support,Boston,Full-Time,"Mar 20, 2025",$63270,"$9,212.53",0
+EMP-0264, Engineering ,Austin,Part-Time,06/25/2023," $127,214.42 ","$18,450.11",0
+EMP-0265,HR,Austin,Full-Time,2022-08-21,$83489,"$6,226.69",0
+EMP-0266,Finance,Chicago,Full-Time,"Aug 07, 2023"," $100,699.29 ","$6,228.65",0
+EMP-0267,Engineering,Seattle,Part-Time,08/16/2025,$126908,"$9,209.59",0
+EMP-0268, Engineering ,Austin,Full-Time,2021-10-25," $137,138.63 ","$9,940.65",0
+EMP-0269,Support,Seattle,Contract,"Apr 07, 2023",$67451,"$4,189.61",0
+EMP-0270,Support,Seattle,Part-Time,11/10/2021," $79,656.33 ","$13,977.90",0
+EMP-0271,Engineering,Chicago,Full-Time,2023-09-13,$136419,"$21,900.66",0
+EMP-0272, Support ,Chicago,Full-Time,"Jan 26, 2022"," $80,503.86 ","$7,144.79",0
+EMP-0273,Sales,Austin,Full-Time,03/13/2024,$113763,"$14,918.50",0
+EMP-0274,Operations,Chicago,Contract,2025-01-06," $86,061.68 ","$5,136.66",0
+EMP-0275,Sales,Denver,Contract,"Jun 24, 2024",$102732,"$10,872.77",0
+EMP-0276, Engineering ,Denver,Full-Time,11/02/2021," $138,405.94 ","$12,536.22",0
+EMP-0277,HR,Chicago,Full-Time,2022-12-06,$72988,"$6,186.67",0
+EMP-0278,Support,Austin,Part-Time,"Mar 13, 2022"," $80,402.65 ","$6,695.22",0
+EMP-0279,Sales,Denver,Full-Time,09/26/2022,$92095,"$4,610.21",0
+EMP-0280, HR ,Denver,Full-Time,2021-12-14," $69,887.93 ","$9,100.76",0
+EMP-0281,Sales,Chicago,Full-Time,"May 18, 2023",$111396,"$17,069.32",0
+EMP-0282,Engineering,Chicago,Full-Time,06/26/2025," $147,803.69 ","$14,319.04",0
+EMP-0283,Finance,Seattle,Full-Time,2025-02-15,$97543,"$14,276.27",0
+EMP-0284, Engineering ,Seattle,Full-Time,"Apr 01, 2024"," $145,258.41 ","$15,716.51",0
+EMP-0285,Support,Denver,Full-Time,09/25/2024,$69840,"$6,469.74",0
+EMP-0286,Support,Denver,Full-Time,2024-07-04," $60,942.73 ","$4,936.29",0
+EMP-0287,Finance,Seattle,Contract,"Jun 23, 2024",$104043,"$5,685.11",0
+EMP-0288, Engineering ,Denver,Full-Time,09/13/2021," $155,690.56 ","$16,818.85",0
+EMP-0289,Sales,Chicago,Full-Time,2024-05-08,$97321,"$11,843.52",1
+EMP-0290,Engineering,Austin,Full-Time,"Aug 06, 2021"," $136,780.10 ","$11,738.90",0
+EMP-0291,Engineering,Austin,Part-Time,02/13/2022,$156711,"$14,730.88",0
+EMP-0292, Finance ,Chicago,Full-Time,2022-07-01," $108,360.68 ","$14,953.32",0
+EMP-0293,Operations,Denver,Contract,"Oct 25, 2025",$76608,"$6,013.94",0
+EMP-0294,Operations,Austin,Part-Time,08/02/2024," $90,496.38 ","$7,157.60",1
+EMP-0295,Sales,Austin,Part-Time,2024-01-04,$96422,"$9,563.36",0
+EMP-0296, Sales ,Chicago,Part-Time,"Aug 17, 2025"," $91,181.40 ","$9,668.71",0
+EMP-0297,Finance,Austin,Full-Time,12/14/2024,$119917,"$8,944.89",0
+EMP-0298,Engineering,Boston,Full-Time,2025-07-23," $135,880.33 ","$9,984.35",0
+EMP-0299,Engineering,Boston,Full-Time,"May 04, 2024",$134197,"$11,631.83",0
+EMP-0300, Engineering ,Seattle,Full-Time,07/22/2022," $136,231.69 ","$21,477.76",1
+EMP-0301,Finance,Chicago,Full-Time,2021-09-03,$100098,"$11,591.42",0
+EMP-0302,Engineering,Boston,Full-Time,"Jun 10, 2021"," $123,256.73 ","$18,078.90",0
+EMP-0303,Operations,Chicago,Full-Time,07/22/2021,$87134,"$4,599.69",0
+EMP-0304, Finance ,Chicago,Full-Time,2022-11-24," $98,861.13 ","$7,910.34",0
+EMP-0305,Sales,Seattle,Contract,"Nov 06, 2024",$95713,"$12,611.22",0
+EMP-0306,Operations,Chicago,Full-Time,08/05/2023," $94,767.20 ","$15,039.24",1
+EMP-0307,Engineering,Austin,Full-Time,2022-07-13,$155239,"$16,697.34",0
+EMP-0308, Sales ,Boston,Full-Time,"Oct 16, 2024"," $85,466.35 ","$8,470.38",0
+EMP-0309,Finance,Austin,Full-Time,10/26/2025,$99379,"$11,584.89",0
+EMP-0310,Support,Denver,Contract,2022-12-25," $72,006.56 ","$10,064.41",0
+EMP-0311,Sales,Denver,Full-Time,"Mar 10, 2022",$95177,"$12,699.72",1
+EMP-0312, Engineering ,Austin,Part-Time,05/21/2025," $151,821.39 ","$25,987.12",1
+EMP-0313,Finance,Seattle,Full-Time,2025-06-12,$128971,"$11,539.93",0
+EMP-0314,HR,Chicago,Full-Time,"Jun 06, 2022"," $69,387.62 ","$7,291.70",0
+EMP-0315,Support,Denver,Part-Time,04/12/2023,$59768,"$7,606.28",1
+EMP-0316, Sales ,Denver,Contract,2024-07-27," $85,934.79 ","$6,921.66",0
+EMP-0317,Engineering,Denver,Full-Time,"Dec 27, 2024",$143092,"$14,540.51",0
+EMP-0318,Engineering,Boston,Full-Time,10/06/2023," $126,903.25 ","$13,715.19",0
+EMP-0319,Sales,Denver,Contract,2023-06-24,$91963,"$12,652.64",1
+EMP-0320, Operations ,Chicago,Full-Time,"Mar 06, 2022"," $103,393.59 ","$9,774.40",1
+EMP-0321,Engineering,Seattle,Contract,10/15/2021,$137371,"$7,649.58",0
+EMP-0322,Engineering,Austin,Contract,2022-02-13," $153,533.02 ","$11,516.81",0
+EMP-0323,Sales,Denver,Part-Time,"Dec 14, 2021",$116055,"$6,973.31",1
+EMP-0324, Sales ,Austin,Full-Time,03/10/2023," $99,268.28 ","$10,774.11",0
+EMP-0325,Engineering,Austin,Full-Time,2025-08-27,$144338,"$22,568.44",0
+EMP-0326,Support,Boston,Full-Time,"Aug 18, 2025"," $58,804.01 ","$8,231.86",1
+EMP-0327,Engineering,Seattle,Part-Time,01/20/2022,$155014,"$11,887.63",0
+EMP-0328, Finance ,Boston,Contract,2024-02-05," $126,309.65 ","$14,473.28",0
+EMP-0329,HR,Denver,Full-Time,"Jan 23, 2022",$75093,"$12,113.93",0
+EMP-0330,Support,Austin,Full-Time,09/04/2025," $64,934.09 ","$9,688.42",0
+EMP-0331,Engineering,Boston,Contract,2021-01-03,$153652,"$9,332.07",0
+EMP-0332, Engineering ,Boston,Full-Time,"Feb 05, 2024"," $151,464.18 ","$20,322.79",0
+EMP-0333,Support,Seattle,Full-Time,03/11/2025,$89482,"$4,721.21",0
+EMP-0334,Finance,Austin,Full-Time,2023-08-14," $98,174.99 ","$17,151.50",0
+EMP-0335,Operations,Chicago,Full-Time,"Nov 21, 2022",$88781,"$5,847.35",0
+EMP-0336, Finance ,Seattle,Full-Time,06/25/2022," $117,883.58 ","$13,660.08",0
+EMP-0337,Operations,Boston,Full-Time,2022-04-28,$89687,"$10,745.40",0
+EMP-0338,Support,Seattle,Full-Time,"Mar 10, 2025"," $66,239.91 ","$11,846.42",0
+EMP-0339,Engineering,Seattle,Full-Time,12/16/2024,$128200,"$6,644.90",0
+EMP-0340, Support ,Seattle,Contract,2023-08-24," $81,629.88 ","$12,115.53",0
+EMP-0341,HR,Austin,Part-Time,"Apr 02, 2023",$86347,"$8,131.68",0
+EMP-0342,Engineering,Austin,Contract,07/17/2021," $139,535.61 ","$9,517.36",0
+EMP-0343,Engineering,Austin,Full-Time,2024-08-06,$126598,"$13,295.25",0
+EMP-0344, Engineering ,Seattle,Full-Time,"Jul 18, 2021"," $132,028.09 ","$12,615.00",0
+EMP-0345,Support,Chicago,Full-Time,06/16/2025,$57829,"$8,729.68",0
+EMP-0346,Engineering,Denver,Full-Time,2025-05-08," $144,681.73 ","$18,330.21",0
+EMP-0347,Engineering,Austin,Full-Time,"Jan 03, 2024",$150895,"$16,936.84",0
+EMP-0348, Finance ,Seattle,Full-Time,01/25/2023," $128,046.95 ","$18,413.74",0
+EMP-0349,Support,Austin,Full-Time,2022-06-24,$57090,"$7,057.61",0
+EMP-0350,Finance,Chicago,Full-Time,"Apr 21, 2021"," $106,013.41 ","$12,567.58",0
+EMP-0351,Support,Chicago,Full-Time,07/10/2024,$59379,"$3,948.08",0
+EMP-0352, HR ,Austin,Full-Time,2022-07-11," $78,853.45 ","$13,817.02",0
+EMP-0353,Engineering,Austin,Part-Time,"Sep 28, 2021",$138036,"$24,120.66",1
+EMP-0354,Support,Austin,Full-Time,06/23/2021," $63,330.31 ","$8,146.34",0
+EMP-0355,Engineering,Austin,Full-Time,2024-02-25,$138921,"$9,322.56",0
+EMP-0356, HR ,Denver,Full-Time,"May 12, 2021"," $70,811.98 ","$10,113.98",0
+EMP-0357,Finance,Austin,Full-Time,01/23/2021,$117916,"$8,273.21",0
+EMP-0358,Engineering,Denver,Full-Time,2024-10-11," $144,507.33 ","$14,628.24",0
+EMP-0359,HR,Austin,Full-Time,"Oct 24, 2023",$98027,"$9,739.52",0
+EMP-0360, Operations ,Boston,Full-Time,10/19/2024," $82,223.46 ","$5,169.39",0
+EMP-0361,Sales,Seattle,Part-Time,2021-12-02,$99960,"$11,079.25",0
+EMP-0362,Finance,Chicago,Contract,"Jun 22, 2023"," $97,564.42 ","$5,618.63",0
+EMP-0363,Operations,Austin,Part-Time,06/09/2023,$89554,"$8,316.99",0
+EMP-0364, Support ,Chicago,Full-Time,2024-08-07," $88,215.61 ","$7,517.34",0
+EMP-0365,Sales,Chicago,Contract,"Feb 11, 2025",$102652,"$8,760.89",0
+EMP-0366,Engineering,Seattle,Contract,08/11/2021," $126,407.17 ","$8,827.40",0
+EMP-0367,Operations,Denver,Contract,2024-11-24,$91150,"$5,281.96",0
+EMP-0368, HR ,Chicago,Contract,"Jul 27, 2023"," $71,114.52 ","$7,364.86",0
+EMP-0369,Sales,Boston,Full-Time,01/12/2022,$86615,"$13,243.91",0
+EMP-0370,Engineering,Boston,Full-Time,2023-01-11," $147,067.88 ","$15,151.93",0
+EMP-0371,Finance,Austin,Full-Time,"Oct 22, 2024",$116408,"$11,756.20",0
+EMP-0372, Sales ,Denver,Full-Time,07/17/2024," $94,241.89 ","$11,380.17",0
+EMP-0373,Engineering,Seattle,Contract,2023-06-13,$124428,"$17,322.95",0
+EMP-0374,Engineering,Boston,Contract,"Mar 07, 2021"," $139,714.73 ","$9,739.86",0
+EMP-0375,Operations,Austin,Full-Time,09/11/2024,$91545,"$5,488.26",1
+EMP-0376, Engineering ,Chicago,Full-Time,2025-09-09," $139,624.14 ","$13,730.23",0
+EMP-0377,Finance,Seattle,Contract,"Apr 20, 2023",$107313,"$19,024.81",0
+EMP-0378,Engineering,Seattle,Full-Time,10/25/2024," $130,297.90 ","$7,403.30",0
+EMP-0379,Operations,Boston,Full-Time,2021-12-05,$85466,"$13,794.17",0
+EMP-0380, Engineering ,Boston,Part-Time,"May 09, 2021"," $147,622.06 ","$9,255.59",0
+EMP-0381,Support,Denver,Contract,11/28/2025,$77183,"$10,948.56",0
+EMP-0382,Support,Boston,Full-Time,2021-06-11," $86,348.38 ","$10,499.64",0
+EMP-0383,Finance,Boston,Full-Time,"Mar 08, 2022",$117568,"$14,395.44",0
+EMP-0384, Operations ,Seattle,Full-Time,07/24/2025," $82,972.74 ","$7,382.96",0
+EMP-0385,Sales,Austin,Part-Time,2021-04-12,$91190,"$16,267.88",0
+EMP-0386,Engineering,Denver,Full-Time,"Dec 24, 2024"," $138,489.27 ","$23,158.90",0
+EMP-0387,Engineering,Chicago,Full-Time,11/12/2022,$142249,"$12,865.60",0
+EMP-0388, Sales ,Denver,Full-Time,2025-09-24," $85,837.24 ","$4,633.15",0
+EMP-0389,Engineering,Denver,Full-Time,"Jan 01, 2021",$134151,"$9,290.00",0
+EMP-0390,Operations,Austin,Full-Time,05/24/2021," $100,644.29 ","$12,891.43",1
+EMP-0391,Operations,Chicago,Full-Time,2025-01-10,$71660,"$8,136.66",0
+EMP-0392, Engineering ,Denver,Full-Time,"Feb 19, 2024"," $136,139.72 ","$13,843.54",0
+EMP-0393,Sales,Seattle,Full-Time,06/08/2023,$107985,"$15,557.06",1
+EMP-0394,Sales,Austin,Full-Time,2023-05-03," $104,366.73 ","$6,370.75",1
+EMP-0395,Operations,Chicago,Full-Time,"May 11, 2023",$88070,"$6,182.79",1
+EMP-0396, Engineering ,Austin,Full-Time,08/20/2025," $144,389.28 ","$8,632.51",0
+EMP-0397,Sales,Chicago,Full-Time,2025-10-15,$104770,"$16,967.27",0
+EMP-0398,Sales,Chicago,Full-Time,"Aug 04, 2024"," $101,917.78 ","$14,572.06",0
+EMP-0399,Operations,Austin,Full-Time,06/20/2025,$84599,"$12,375.30",1
+EMP-0400, Engineering ,Boston,Full-Time,2025-10-03," $143,402.89 ","$18,091.44",0
+EMP-0401,Engineering,Chicago,Full-Time,"Oct 18, 2023",$150450,"$25,613.18",0
+EMP-0402,Sales,Boston,Full-Time,08/07/2023," $110,104.17 ","$12,985.34",0
+EMP-0403,Sales,Chicago,Full-Time,2021-03-20,$96795,"$7,870.16",0
+EMP-0404, Operations ,Denver,Full-Time,"Jan 23, 2023"," $92,269.51 ","$14,446.41",0
+EMP-0405,Finance,Denver,Full-Time,11/06/2021,$105295,"$16,545.93",1
+EMP-0406,Finance,Boston,Full-Time,2025-12-22," $116,132.90 ","$9,016.34",0
+EMP-0407,Sales,Boston,Full-Time,"May 26, 2022",$86867,"$4,747.19",0
+EMP-0408, HR ,Boston,Part-Time,03/16/2025," $71,576.28 ","$11,445.32",0
+EMP-0409,HR,Seattle,Part-Time,2025-09-23,$87242,"$13,668.21",0
+EMP-0410,Operations,Boston,Full-Time,"May 05, 2024"," $94,607.94 ","$5,185.95",0
+EMP-0411,Sales,Chicago,Full-Time,10/23/2021,$116081,"$19,774.56",0
+EMP-0412, Operations ,Seattle,Full-Time,2022-04-19," $74,202.87 ","$5,671.38",1
+EMP-0413,HR,Denver,Full-Time,"Aug 28, 2023",$98615,"$15,686.54",0
+EMP-0414,Engineering,Boston,Full-Time,04/04/2025," $132,085.81 ","$17,527.61",0
+EMP-0415,Engineering,Seattle,Full-Time,2022-04-01,$132686,"$21,784.80",0
+EMP-0416, Operations ,Seattle,Full-Time,"Sep 24, 2022"," $80,012.71 ","$6,180.78",0
+EMP-0417,Finance,Boston,Full-Time,10/06/2024,$110474,"$12,454.23",0
+EMP-0418,Sales,Chicago,Full-Time,2023-02-06," $106,838.84 ","$13,821.51",0
+EMP-0419,Sales,Austin,Full-Time,"Apr 27, 2024",$96159,"$5,972.13",0
+EMP-0420, Engineering ,Chicago,Contract,05/17/2023," $146,521.27 ","$15,493.66",0
+EMP-0421,Engineering,Seattle,Contract,2022-04-06,$154438,"$13,149.97",0
+EMP-0422,Sales,Austin,Full-Time,"Dec 09, 2022"," $93,408.40 ","$8,602.22",1
+EMP-0423,Support,Austin,Full-Time,11/04/2023,$60797,"$5,198.51",0
+EMP-0424, Engineering ,Chicago,Full-Time,2024-06-07," $151,224.05 ","$11,253.98",0
+EMP-0425,Support,Seattle,Full-Time,"Sep 08, 2022",$72606,"$6,464.22",0
+EMP-0426,Sales,Austin,Full-Time,03/05/2025," $88,695.62 ","$10,262.53",0
+EMP-0427,Engineering,Seattle,Full-Time,2024-11-11,$128467,"$16,125.61",0
+EMP-0428, Sales ,Austin,Contract,"Jun 22, 2023"," $92,245.87 ","$11,665.73",0
+EMP-0429,Sales,Chicago,Full-Time,11/08/2025,$103439,"$15,708.26",0
+EMP-0430,Sales,Boston,Full-Time,2023-02-23," $90,258.07 ","$6,613.90",0
+EMP-0431,Sales,Seattle,Full-Time,"Jan 10, 2024",$100957,"$12,485.71",0
+EMP-0432, Finance ,Boston,Contract,01/26/2023," $129,958.62 ","$21,646.90",0
+EMP-0433,Engineering,Austin,Part-Time,2023-05-05,$137176,"$8,368.01",0
+EMP-0434,Sales,Austin,Contract,"Aug 11, 2021"," $102,598.14 ","$6,734.13",0
+EMP-0435,Sales,Boston,Full-Time,04/07/2021,$86426,"$5,534.57",0
+EMP-0436, Engineering ,Chicago,Contract,2025-10-22," $139,477.95 ","$16,745.23",0
+EMP-0437,Sales,Seattle,Full-Time,"Jul 20, 2025",$112852,"$8,624.22",0
+EMP-0438,Sales,Chicago,Full-Time,11/08/2023," $99,488.96 ","$9,263.93",1
+EMP-0439,HR,Seattle,Contract,2021-02-07,$85228,"$13,493.33",0
+EMP-0440, Engineering ,Seattle,Full-Time,"Jan 03, 2023"," $148,208.93 ","$24,592.66",0
+EMP-0441,Sales,Seattle,Part-Time,11/24/2024,$91493,"$6,875.12",0
+EMP-0442,Finance,Boston,Full-Time,2024-11-13," $121,428.99 ","$19,413.96",0
+EMP-0443,HR,Boston,Contract,"Apr 10, 2021",$71406,"$8,194.97",0
+EMP-0444, Operations ,Denver,Full-Time,06/11/2024," $86,879.01 ","$10,076.55",0
+EMP-0445,Sales,Boston,Full-Time,2024-07-25,$90913,"$15,709.49",0
+EMP-0446,Operations,Austin,Full-Time,"Oct 26, 2022"," $77,482.04 ","$11,612.08",0
+EMP-0447,Operations,Boston,Full-Time,05/10/2023,$84395,"$7,295.85",0
+EMP-0448, Engineering ,Seattle,Full-Time,2022-12-01," $131,338.01 ","$11,034.41",0
+EMP-0449,Sales,Austin,Contract,"Apr 27, 2024",$95026,"$10,761.98",0
+EMP-0450,Engineering,Boston,Full-Time,11/07/2021," $136,192.85 ","$22,964.28",0
+,,,,,,,
+EMP-0451,HR,Austin,Full-Time,2023-07-25,$99516,"$5,917.94",0
+EMP-0452, Finance ,Boston,Full-Time,"Feb 11, 2023"," $107,873.52 ","$17,077.72",0
+EMP-0453,Engineering,Boston,Contract,06/10/2022,$143040,"$15,265.75",1
+EMP-0454,Operations,Boston,Full-Time,2021-11-11," $96,971.26 ","$10,783.95",0
+EMP-0455,Engineering,Seattle,Full-Time,"Jul 26, 2023",$128178,"$22,190.93",1
+EMP-0456, HR ,Denver,Contract,09/18/2023," $83,920.71 ","$13,651.75",1
+EMP-0457,Sales,Seattle,Full-Time,2022-06-26,$102435,"$8,472.02",0
+EMP-0458,Operations,Seattle,Full-Time,"May 19, 2023"," $73,902.62 ","$7,656.08",0
+EMP-0459,Sales,Denver,Full-Time,04/27/2023,$97759,"$5,780.31",0
+EMP-0460, Sales ,Boston,Contract,2025-05-06," $92,513.85 ","$5,418.30",0
+EMP-0461,HR,Denver,Full-Time,"Feb 20, 2025",$99168,"$17,451.98",0
+EMP-0462,Operations,Boston,Full-Time,03/20/2024," $94,062.62 ","$14,734.81",0
+EMP-0463,Sales,Chicago,Part-Time,2022-04-12,$116642,"$11,084.99",0
+EMP-0464, Sales ,Austin,Contract,"Apr 28, 2024"," $116,105.22 ","$8,755.65",0
+EMP-0465,Finance,Seattle,Part-Time,03/20/2021,$125785,"$19,851.35",0
+EMP-0466,Operations,Denver,Contract,2021-06-07," $78,558.95 ","$9,382.03",0
+EMP-0467,Sales,Boston,Full-Time,"Dec 18, 2022",$102379,"$9,248.27",0
+EMP-0468, Support ,Boston,Full-Time,09/07/2022," $70,723.15 ","$5,106.70",0
+EMP-0469,HR,Seattle,Full-Time,2022-12-02,$67228,"$4,707.72",0
+EMP-0470,Operations,Austin,Full-Time,"Sep 12, 2024"," $71,852.16 ","$6,330.77",0
+EMP-0471,Engineering,Seattle,Full-Time,06/19/2025,$152161,"$12,513.73",0
+EMP-0472, Finance ,Boston,Full-Time,2021-01-22," $99,748.40 ","$10,837.35",0
+EMP-0473,HR,Chicago,Full-Time,"Sep 23, 2024",$72607,"$6,993.90",0
+EMP-0474,Engineering,Austin,Full-Time,09/15/2021," $127,916.48 ","$8,552.03",1
+EMP-0475,Finance,Boston,Full-Time,2021-04-16,$105988,"$12,831.45",0
+EMP-0476, Operations ,Austin,Full-Time,"Feb 07, 2025"," $79,749.35 ","$9,087.45",0
+EMP-0477,Engineering,Boston,Contract,05/20/2022,$151792,"$12,060.91",0
+EMP-0478,Sales,Austin,Full-Time,2025-11-24," $108,308.38 ","$10,379.39",0
+EMP-0479,HR,Seattle,Full-Time,"Jun 12, 2024",$94650,"$11,366.04",0
+EMP-0480, Engineering ,Denver,Full-Time,05/24/2022," $125,932.07 ","$8,742.93",0
+EMP-0481,Sales,Chicago,Part-Time,2024-09-07,$93054,"$14,458.96",0
+EMP-0482,Sales,Chicago,Full-Time,"Aug 17, 2022"," $106,295.26 ","$10,401.80",0
+EMP-0483,Sales,Boston,Full-Time,01/22/2023,$83114,"$7,422.02",0
+EMP-0484, Support ,Chicago,Full-Time,2021-12-21," $72,898.78 ","$4,565.48",0
+EMP-0485,Sales,Chicago,Full-Time,"Nov 11, 2021",$112768,"$7,418.11",0
+EMP-0486,Sales,Boston,Full-Time,12/02/2025," $110,670.11 ","$9,287.00",0
+EMP-0487,Engineering,Chicago,Full-Time,2024-10-26,$131803,"$13,728.00",0
+EMP-0488, Finance ,Austin,Contract,"Apr 19, 2025"," $121,708.47 ","$21,370.74",0
+EMP-0489,Operations,Denver,Part-Time,09/11/2022,$99926,"$17,048.18",0
+EMP-0490,Support,Denver,Full-Time,2025-05-27," $86,439.88 ","$9,879.70",1
+EMP-0491,Engineering,Boston,Full-Time,"Dec 05, 2022",$131877,"$17,715.56",0
+EMP-0492, Sales ,Boston,Full-Time,07/09/2025," $112,417.64 ","$8,218.56",0
+EMP-0493,Sales,Boston,Contract,2023-02-12,$85453,"$11,230.05",0
+EMP-0494,Engineering,Seattle,Full-Time,"Jun 22, 2025"," $150,177.12 ","$18,610.30",0
+EMP-0495,Engineering,Boston,Full-Time,02/22/2023,$146658,"$21,947.37",0
+EMP-0496, Operations ,Boston,Contract,2022-04-17," $85,584.78 ","$11,663.28",0
+EMP-0497,HR,Chicago,Full-Time,"May 07, 2022",$70210,"$9,992.60",0
+EMP-0498,Operations,Denver,Part-Time,03/05/2022," $89,429.13 ","$10,248.69",0
+EMP-0499,Sales,Boston,Full-Time,2024-06-23,$95486,"$10,458.68",1
+EMP-0500, Operations ,Chicago,Full-Time,"Mar 03, 2024"," $87,693.86 ","$10,279.12",0
+EMP-0501,HR,Austin,Part-Time,01/05/2023,$94763,"$11,995.33",0
+EMP-0502,Finance,Chicago,Full-Time,2024-07-18," $111,173.63 ","$10,795.13",0
+EMP-0503,Sales,Austin,Full-Time,"Jun 07, 2025",$102730,"$10,148.94",0
+EMP-0504, Operations ,Austin,Full-Time,12/06/2021," $85,837.73 ","$10,863.36",0
+EMP-0505,Sales,Austin,Contract,2022-01-12,$111597,"$7,159.65",0
+EMP-0506,Sales,Boston,Full-Time,"Jul 14, 2021"," $89,279.76 ","$12,979.25",0
+EMP-0507,Engineering,Chicago,Full-Time,11/15/2022,$149291,"$8,348.91",1
+EMP-0508, Engineering ,Seattle,Full-Time,2024-01-17," $152,077.78 ","$25,794.22",0
+EMP-0509,Engineering,Chicago,Full-Time,"Dec 16, 2025",$129150,"$8,585.47",0
+EMP-0510,Sales,Boston,Full-Time,08/07/2025," $91,009.36 ","$6,317.48",0
+EMP-0511,Support,Austin,Full-Time,2021-05-12,$72643,"$7,098.75",0
+EMP-0512, HR ,Chicago,Contract,"Nov 13, 2021"," $82,460.64 ","$9,636.52",0
+EMP-0513,Sales,Chicago,Full-Time,01/07/2021,$93526,"$14,591.05",0
+EMP-0514,Sales,Seattle,Contract,2024-11-20," $115,237.74 ","$19,392.72",1
+EMP-0515,Support,Austin,Full-Time,"Aug 06, 2023",$60174,"$9,362.63",0
+EMP-0516, Engineering ,Boston,Part-Time,08/09/2024," $134,219.21 ","$14,996.14",0
+EMP-0517,Sales,Seattle,Full-Time,2021-05-16,$88804,"$5,176.35",0
+EMP-0518,Finance,Seattle,Full-Time,"Nov 16, 2025"," $101,178.07 ","$13,430.49",0
+EMP-0519,Sales,Boston,Part-Time,08/23/2022,$115446,"$15,385.73",0
+EMP-0520, Engineering ,Chicago,Part-Time,2024-08-05," $124,487.39 ","$16,505.88",0
+EMP-0521,Engineering,Boston,Contract,"Jan 07, 2021",$146017,"$9,016.10",0
+EMP-0522,Sales,Chicago,Full-Time,04/17/2025," $108,743.76 ","$7,303.04",0
+EMP-0523,Engineering,Austin,Full-Time,2022-06-02,$152178,"$16,240.95",0
+EMP-0524, Operations ,Denver,Full-Time,"Sep 17, 2021"," $83,186.91 ","$5,620.26",0
+EMP-0525,Sales,Boston,Part-Time,03/24/2023,$113897,"$7,276.58",0
+EMP-0526,Sales,Denver,Full-Time,2021-08-08," $99,902.86 ","$6,793.93",0
+EMP-0527,Sales,Boston,Full-Time,"Mar 26, 2023",$108798,"$10,648.57",1
+EMP-0528, Engineering ,Boston,Full-Time,02/25/2021," $134,091.12 ","$15,209.05",0
+EMP-0529,Engineering,Austin,Part-Time,2023-06-22,$126343,"$20,428.10",0
+EMP-0530,Support,Denver,Full-Time,"Apr 08, 2023"," $74,397.65 ","$8,436.73",0
+EMP-0531,Operations,Chicago,Full-Time,01/16/2025,$85103,"$12,392.91",0
+EMP-0532, Operations ,Chicago,Full-Time,2024-03-02," $81,444.68 ","$6,738.55",0
+EMP-0533,Sales,Austin,Full-Time,"Mar 12, 2021",$107939,"$8,751.79",0
+EMP-0534,Sales,Seattle,Contract,05/27/2023," $89,348.63 ","$6,168.44",0
+EMP-0535,Finance,Denver,Full-Time,2022-03-08,$98126,"$14,701.63",0
+EMP-0536, Engineering ,Chicago,Part-Time,"Jan 04, 2023"," $141,377.53 ","$17,030.67",0
+EMP-0537,Sales,Seattle,Contract,11/26/2025,$92421,"$4,880.19",0
+EMP-0538,Support,Denver,Full-Time,2022-12-18," $80,697.04 ","$10,576.10",0
+EMP-0539,Sales,Boston,Full-Time,"May 02, 2022",$97702,"$17,258.12",1
+EMP-0540, Engineering ,Boston,Full-Time,09/16/2022," $144,113.24 ","$8,136.45",0
+EMP-0541,Support,Boston,Full-Time,2021-09-12,$61298,"$5,694.70",0
+EMP-0542,Finance,Austin,Full-Time,"Apr 21, 2023"," $111,436.34 ","$6,542.16",0
+EMP-0543,Operations,Seattle,Full-Time,03/08/2021,$95332,"$7,689.05",1
+EMP-0544, Sales ,Austin,Part-Time,2024-07-09," $104,701.25 ","$11,512.75",0
+EMP-0545,Engineering,Seattle,Full-Time,"Jul 01, 2021",$141222,"$7,294.09",0
+EMP-0546,Engineering,Denver,Part-Time,06/24/2022," $148,967.78 ","$10,122.40",0
+EMP-0547,Finance,Austin,Contract,2023-08-24,$125496,"$10,080.46",0
+EMP-0548, HR ,Chicago,Full-Time,"Nov 13, 2023"," $81,422.77 ","$8,713.26",0
+EMP-0549,Operations,Chicago,Full-Time,06/23/2022,$72140,"$7,387.59",0
+EMP-0550,Support,Austin,Contract,2025-10-11," $79,130.74 ","$9,052.14",0
+EMP-0551,Engineering,Denver,Full-Time,"Jan 12, 2024",$128957,"$8,943.76",0
+EMP-0552, Operations ,Chicago,Contract,03/14/2021," $93,171.66 ","$16,092.37",0
+EMP-0553,Support,Chicago,Full-Time,2023-05-28,$81605,"$7,256.67",0
+EMP-0554,Engineering,Chicago,Full-Time,"Apr 02, 2025"," $131,432.62 ","$7,032.65",0
+EMP-0555,Engineering,Seattle,Part-Time,03/14/2022,$147523,"$14,993.22",0
+EMP-0556, Support ,Boston,Full-Time,2022-08-20," $79,757.78 ","$5,200.00",0
+EMP-0557,Sales,Austin,Full-Time,"Jun 13, 2024",$104594,"$9,377.95",0
+EMP-0558,Operations,Chicago,Full-Time,10/03/2024," $80,801.74 ","$9,876.13",0
+EMP-0559,Sales,Chicago,Full-Time,2025-03-23,$109818,"$17,728.90",0
+EMP-0560, Engineering ,Boston,Full-Time,"Feb 04, 2021"," $129,369.58 ","$15,677.92",0
+EMP-0561,Finance,Austin,Full-Time,05/22/2021,$123449,"$10,110.09",0
+EMP-0562,Sales,Boston,Full-Time,2023-08-22," $107,769.56 ","$10,183.06",0
+EMP-0563,Operations,Boston,Full-Time,"May 10, 2024",$80885,"$9,325.64",0
+EMP-0564, Engineering ,Denver,Full-Time,10/24/2022," $138,818.98 ","$8,647.12",0
+EMP-0565,Engineering,Denver,Part-Time,2021-06-02,$149204,"$15,510.66",0
+EMP-0566,Engineering,Denver,Full-Time,"May 02, 2023"," $149,436.39 ","$16,441.97",0
+EMP-0567,Engineering,Austin,Contract,10/03/2023,$145078,"$22,400.71",0
+EMP-0568, Support ,Austin,Full-Time,2022-06-18," $85,601.09 ","$7,012.40",0
+EMP-0569,Sales,Austin,Full-Time,"Jul 06, 2023",$103444,"$9,919.96",0
+EMP-0570,Support,Austin,Contract,02/03/2022," $75,475.05 ","$10,113.87",0
+EMP-0571,Operations,Boston,Contract,2022-12-27,$80761,"$7,920.45",0
+EMP-0572, Engineering ,Boston,Full-Time,"Mar 26, 2021"," $152,613.34 ","$13,950.37",0
+EMP-0573,Sales,Denver,Full-Time,03/10/2023,$95200,"$7,636.14",1
+EMP-0574,HR,Chicago,Contract,2023-04-04," $73,687.71 ","$8,796.29",0
+EMP-0575,Finance,Denver,Full-Time,"Mar 03, 2021",$98704,"$7,573.43",0
+EMP-0576, Support ,Boston,Full-Time,07/21/2025," $75,250.85 ","$8,893.62",0
+EMP-0577,Finance,Austin,Full-Time,2024-10-22,$128780,"$19,083.04",0
+EMP-0578,Engineering,Austin,Full-Time,"Jan 12, 2023"," $124,871.14 ","$21,372.94",1
+EMP-0579,Operations,Denver,Contract,06/09/2022,$70030,"$9,154.51",0
+EMP-0580, Engineering ,Denver,Contract,2023-07-27," $150,208.55 ","$25,801.51",0
+EMP-0581,Engineering,Chicago,Full-Time,"Dec 14, 2024",$149272,"$22,455.49",0
+EMP-0582,Sales,Denver,Contract,06/04/2022," $104,794.93 ","$5,692.36",0
+EMP-0583,Sales,Chicago,Full-Time,2022-12-07,$87427,"$8,813.22",1
+EMP-0584, Engineering ,Seattle,Full-Time,"Jun 27, 2021"," $129,120.06 ","$8,357.18",0
+EMP-0585,Engineering,Seattle,Full-Time,08/04/2025,$147292,"$19,917.34",0
+EMP-0586,Sales,Boston,Contract,2021-10-16," $90,869.00 ","$12,967.50",1
+EMP-0587,Engineering,Austin,Full-Time,"Jul 17, 2022",$136281,"$12,926.42",0
+EMP-0588, Engineering ,Chicago,Full-Time,02/10/2024," $151,851.62 ","$13,301.10",0
+EMP-0589,Engineering,Chicago,Full-Time,2024-12-25,$131601,"$20,415.70",0
+EMP-0590,Engineering,Chicago,Full-Time,"Mar 16, 2025"," $155,541.46 ","$20,392.09",0
+EMP-0591,HR,Seattle,Contract,11/04/2022,$67895,"$10,502.57",0
+EMP-0592, Operations ,Denver,Part-Time,2024-12-23," $102,412.56 ","$12,875.51",0
+EMP-0593,Sales,Seattle,Full-Time,"Aug 01, 2023",$116066,"$9,071.35",0
+EMP-0594,Support,Boston,Part-Time,11/02/2021," $72,177.93 ","$7,112.52",1
+EMP-0595,Support,Austin,Contract,2021-12-14,$64056,"$8,359.88",0
+EMP-0596, Engineering ,Denver,Full-Time,"Nov 08, 2022"," $139,009.60 ","$13,092.84",0
+EMP-0597,Sales,Austin,Full-Time,07/21/2025,$112633,"$16,999.14",0
+EMP-0598,Engineering,Austin,Full-Time,2024-05-12," $142,744.93 ","$22,627.08",1
+EMP-0599,Support,Austin,Full-Time,"Feb 18, 2025",$77969,"$5,283.69",0
+EMP-0600, Sales ,Chicago,Full-Time,11/25/2023," $85,170.44 ","$6,872.99",0
+EMP-0601,Operations,Boston,Full-Time,2024-10-25,$80194,"$6,004.36",0
+EMP-0602,Operations,Austin,Full-Time,"Jul 04, 2023"," $93,061.91 ","$16,012.32",0
+EMP-0603,HR,Seattle,Full-Time,12/16/2024,$66526,"$9,462.87",0
+EMP-0604, Engineering ,Boston,Full-Time,2025-02-15," $135,245.78 ","$17,094.00",0
+EMP-0605,Finance,Denver,Part-Time,"Aug 01, 2021",$105177,"$12,618.68",0
+EMP-0606,Sales,Denver,Full-Time,09/08/2021," $94,505.38 ","$6,277.37",0
+EMP-0607,Engineering,Boston,Contract,2022-07-20,$134925,"$11,145.71",0
+EMP-0608, Finance ,Austin,Full-Time,"Dec 06, 2023"," $115,843.46 ","$14,926.91",0
+EMP-0609,Finance,Chicago,Full-Time,02/27/2023,$118024,"$20,623.06",0
+EMP-0610,Sales,Boston,Full-Time,2021-12-09," $89,731.54 ","$11,745.76",0
+EMP-0611,Finance,Seattle,Full-Time,"Apr 10, 2025",$112258,"$7,982.04",0
+EMP-0612, Engineering ,Seattle,Full-Time,05/22/2024," $149,390.28 ","$8,436.12",0
+EMP-0613,Finance,Denver,Full-Time,2024-04-27,$105242,"$11,078.72",0
+EMP-0614,Engineering,Denver,Part-Time,"Feb 19, 2024"," $123,501.25 ","$19,059.85",0
+EMP-0615,Finance,Seattle,Full-Time,03/06/2023,$124892,"$9,935.85",0
+EMP-0616, Support ,Chicago,Full-Time,2025-06-17," $57,168.58 ","$8,630.17",0
+EMP-0617,HR,Chicago,Contract,"Sep 24, 2023",$98149,"$5,111.83",1
+EMP-0618,Engineering,Chicago,Full-Time,01/23/2022," $123,764.49 ","$14,646.37",0
+EMP-0619,Finance,Seattle,Part-Time,2022-05-25,$101276,"$8,562.73",0
+EMP-0620, Operations ,Seattle,Full-Time,"Jan 06, 2021"," $100,105.75 ","$10,837.54",0
+EMP-0621,Operations,Denver,Full-Time,09/16/2022,$101106,"$11,394.26",0
+EMP-0622,Sales,Seattle,Contract,2021-01-12," $90,138.85 ","$11,396.43",0
+EMP-0623,Finance,Austin,Full-Time,"Jan 10, 2022",$97057,"$12,835.47",0
+EMP-0624, HR ,Austin,Contract,11/20/2022," $89,436.97 ","$14,944.41",0
+EMP-0625,Engineering,Denver,Full-Time,2025-08-15,$130400,"$17,790.28",0
+EMP-0626,Sales,Boston,Full-Time,"Jul 15, 2024"," $107,912.27 ","$17,731.71",0
+EMP-0627,Engineering,Boston,Full-Time,03/28/2021,$135754,"$7,489.30",0
+EMP-0628, Engineering ,Seattle,Part-Time,2023-05-07," $139,743.82 ","$21,242.87",0
+EMP-0629,HR,Denver,Contract,"Sep 05, 2023",$70195,"$10,553.23",0
+EMP-0630,Engineering,Boston,Part-Time,06/03/2022," $141,354.82 ","$19,177.20",1
+EMP-0631,Engineering,Denver,Full-Time,2022-03-05,$151453,"$8,741.17",0
+EMP-0632, Sales ,Denver,Contract,"Apr 26, 2024"," $97,609.81 ","$17,554.94",0
+EMP-0633,Operations,Seattle,Full-Time,11/19/2025,$95912,"$10,294.78",0
+EMP-0634,Sales,Chicago,Full-Time,2021-12-22," $111,141.49 ","$12,381.78",1
+EMP-0635,HR,Austin,Part-Time,"Jan 17, 2021",$73803,"$6,428.90",0
+EMP-0636, Sales ,Boston,Full-Time,09/15/2025," $113,121.67 ","$5,691.20",0
+EMP-0637,Support,Austin,Contract,2025-08-20,$63752,"$6,492.97",0
+EMP-0638,Engineering,Boston,Full-Time,"Aug 09, 2025"," $148,701.05 ","$23,734.14",1
+EMP-0639,Finance,Denver,Part-Time,09/12/2022,$100271,"$16,215.85",0
+EMP-0640, HR ,Denver,Part-Time,2022-12-17," $70,864.10 ","$11,107.76",1
+EMP-0641,Engineering,Austin,Full-Time,"Jan 15, 2025",$145694,"$15,647.32",0
+EMP-0642,HR,Austin,Full-Time,04/28/2025," $84,540.78 ","$14,197.70",0
+EMP-0643,Engineering,Seattle,Contract,2023-12-07,$136963,"$20,997.70",0
+EMP-0644, Finance ,Seattle,Full-Time,"Aug 08, 2024"," $96,843.96 ","$12,248.39",0
+EMP-0645,Operations,Boston,Full-Time,10/02/2023,$101577,"$15,559.34",0
+EMP-0646,HR,Denver,Part-Time,2023-06-08," $72,133.17 ","$6,575.20",0
+EMP-0647,Engineering,Austin,Full-Time,"Aug 11, 2023",$134800,"$7,080.79",0
+EMP-0648, Sales ,Austin,Full-Time,02/05/2021," $98,073.46 ","$8,645.37",0
+EMP-0649,Engineering,Chicago,Full-Time,2024-04-24,$140061,"$7,405.75",0
+EMP-0650,Operations,Denver,Full-Time,"Feb 03, 2023"," $86,341.71 ","$11,975.04",0
+EMP-0651,Engineering,Austin,Full-Time,10/20/2024,$155836,"$22,575.62",0
+EMP-0652, Sales ,Austin,Part-Time,2024-02-08," $89,177.41 ","$9,619.53",0
+EMP-0653,Sales,Seattle,Full-Time,"Feb 11, 2022",$91917,"$9,497.47",1
+EMP-0654,Engineering,Chicago,Part-Time,07/12/2024," $125,487.81 ","$16,022.38",0
+EMP-0655,Finance,Boston,Full-Time,2021-06-17,$114410,"$20,185.27",0
+EMP-0656, Finance ,Boston,Contract,"Jul 13, 2024"," $103,715.29 ","$10,981.95",0
+EMP-0657,Engineering,Boston,Contract,12/26/2025,$149963,"$8,136.10",1
+EMP-0658,Operations,Chicago,Part-Time,2021-09-08," $82,489.11 ","$9,660.90",0
+EMP-0659,Finance,Boston,Full-Time,"Mar 14, 2021",$101104,"$16,646.83",0
+EMP-0660, HR ,Boston,Contract,01/10/2023," $99,809.99 ","$13,382.71",0
+EMP-0661,Sales,Chicago,Contract,2021-10-14,$116270,"$11,167.34",0
+EMP-0662,Engineering,Denver,Part-Time,"Jun 17, 2022"," $132,317.92 ","$16,803.31",0
+EMP-0663,Engineering,Austin,Contract,03/14/2022,$155952,"$27,293.18",0
+EMP-0664, HR ,Chicago,Full-Time,2025-08-12," $78,639.11 ","$11,067.19",0
+EMP-0665,HR,Austin,Contract,"Apr 23, 2023",$97228,"$6,551.96",0
+EMP-0666,Engineering,Chicago,Contract,08/15/2022," $130,500.40 ","$23,063.89",0
+EMP-0667,Sales,Boston,Contract,2021-06-13,$111441,"$11,299.51",0
+EMP-0668, Operations ,Boston,Contract,"Nov 22, 2022"," $101,057.30 ","$5,208.75",0
+EMP-0669,Sales,Chicago,Contract,02/20/2021,$108989,"$17,613.99",0
+EMP-0670,Engineering,Denver,Full-Time,2021-08-20," $131,588.39 ","$14,200.28",0
+EMP-0671,Engineering,Chicago,Full-Time,"Feb 21, 2023",$156855,"$10,028.76",0
+EMP-0672, Engineering ,Denver,Full-Time,02/26/2024," $147,715.86 ","$19,172.61",0
+EMP-0673,Engineering,Boston,Full-Time,2024-11-05,$141220,"$11,278.44",0
+EMP-0674,Engineering,Seattle,Full-Time,"Aug 14, 2021"," $146,967.16 ","$16,499.88",0
+EMP-0675,Support,Seattle,Full-Time,03/12/2024,$68053,"$5,720.50",0
+EMP-0676, Operations ,Denver,Full-Time,2025-06-11," $88,373.23 ","$7,774.26",0
+EMP-0677,Finance,Austin,Part-Time,"Oct 28, 2021",$128587,"$13,781.78",0
+EMP-0678,Engineering,Seattle,Full-Time,06/08/2025," $145,002.95 ","$23,308.47",0
+EMP-0679,Sales,Austin,Full-Time,2025-12-01,$105574,"$11,214.61",1
+EMP-0680, Sales ,Chicago,Contract,"Apr 18, 2023"," $109,865.38 ","$15,219.02",0
+EMP-0681,Support,Seattle,Contract,04/17/2025,$74429,"$8,072.69",0
+EMP-0682,Engineering,Seattle,Full-Time,2021-01-22," $141,431.97 ","$14,361.79",0
+EMP-0683,Finance,Boston,Full-Time,"Sep 14, 2022",$105552,"$13,207.94",0
+EMP-0684, HR ,Boston,Part-Time,02/11/2025," $91,620.02 ","$8,564.85",0
+EMP-0685,Engineering,Boston,Full-Time,2024-07-20,$148957,"$9,929.02",0
+EMP-0686,Engineering,Chicago,Part-Time,"Dec 23, 2023"," $135,320.10 ","$19,800.15",0
+EMP-0687,Engineering,Chicago,Full-Time,08/09/2021,$125630,"$21,921.56",0
+EMP-0688, Finance ,Seattle,Full-Time,2022-09-19," $106,069.99 ","$13,229.17",0
+EMP-0689,Engineering,Austin,Part-Time,"Aug 04, 2025",$155174,"$13,405.65",0
+EMP-0690,Engineering,Denver,Full-Time,09/11/2022," $126,438.14 ","$20,399.57",0
+EMP-0691,Support,Seattle,Full-Time,2024-11-10,$56719,"$6,682.98",0
+EMP-0692, HR ,Austin,Contract,"Dec 19, 2022"," $73,877.12 ","$11,976.59",0
+EMP-0693,Engineering,Seattle,Contract,03/18/2021,$124008,"$13,203.54",0
+EMP-0694,Engineering,Denver,Full-Time,2022-03-14," $131,073.20 ","$14,530.49",0
+EMP-0695,Engineering,Chicago,Contract,"Apr 08, 2025",$128113,"$20,873.04",0
+EMP-0696, Sales ,Seattle,Full-Time,02/16/2025," $111,153.94 ","$19,241.07",1
+EMP-0697,Engineering,Seattle,Part-Time,2022-08-27,$143742,"$14,868.92",0
+EMP-0698,Finance,Austin,Full-Time,"Jul 20, 2023"," $110,441.00 ","$12,946.05",0
+EMP-0699,Finance,Austin,Part-Time,09/03/2022,$129115,"$17,811.45",0
+EMP-0700, Operations ,Denver,Full-Time,2025-10-03," $100,081.36 ","$6,257.69",0
+EMP-0701,Operations,Chicago,Part-Time,"Oct 10, 2025",$71270,"$4,428.02",0
+EMP-0702,Engineering,Boston,Full-Time,03/15/2024," $142,336.16 ","$23,497.23",0
+EMP-0703,Operations,Austin,Full-Time,2021-01-09,$88657,"$13,129.68",0
+EMP-0704, Support ,Chicago,Full-Time,"Dec 12, 2024"," $74,648.77 ","$9,477.78",0
+EMP-0705,Operations,Chicago,Full-Time,06/16/2023,$91977,"$14,923.02",0
+EMP-0706,HR,Chicago,Part-Time,2024-12-20," $94,627.19 ","$8,452.79",0
+EMP-0707,Finance,Denver,Part-Time,"Nov 03, 2021",$126543,"$14,557.21",0
+EMP-0708, Sales ,Chicago,Full-Time,05/14/2021," $87,553.03 ","$5,786.15",0
+EMP-0709,Finance,Seattle,Full-Time,2022-10-12,$101345,"$15,287.55",0
+EMP-0710,Finance,Seattle,Full-Time,"Feb 07, 2023"," $128,763.21 ","$20,583.89",0
+EMP-0711,Operations,Austin,Full-Time,10/04/2023,$81687,"$4,213.98",0
+EMP-0712, Sales ,Boston,Contract,2025-06-25," $83,643.46 ","$10,190.68",0
+EMP-0713,Support,Austin,Full-Time,"Feb 28, 2025",$77969,"$6,251.12",0
+EMP-0714,Engineering,Seattle,Contract,08/14/2024," $130,868.28 ","$20,025.01",0
+EMP-0715,Finance,Seattle,Full-Time,2021-02-19,$122812,"$8,899.02",1
+EMP-0716, Finance ,Austin,Full-Time,"Feb 19, 2021"," $103,829.05 ","$8,756.66",0
+EMP-0717,Support,Austin,Full-Time,07/07/2022,$73278,"$11,482.67",0
+EMP-0718,Engineering,Denver,Contract,2022-10-26," $143,867.27 ","$12,293.02",0
+EMP-0719,Engineering,Seattle,Full-Time,"Dec 06, 2024",$155985,"$8,853.44",0
+EMP-0720, Engineering ,Chicago,Full-Time,06/06/2022," $135,566.26 ","$9,558.79",0
+EMP-0721,HR,Boston,Full-Time,2024-12-07,$96936,"$9,372.19",0
+EMP-0722,Sales,Boston,Full-Time,"Aug 23, 2023"," $112,267.24 ","$15,899.57",0
+EMP-0723,Engineering,Boston,Part-Time,12/24/2025,$130148,"$20,610.88",0
+EMP-0724, Sales ,Denver,Full-Time,2021-05-21," $86,433.64 ","$10,239.95",1
+EMP-0725,Engineering,Boston,Full-Time,"Oct 23, 2023",$136640,"$18,619.90",0
+EMP-0726,Sales,Chicago,Full-Time,02/24/2022," $103,405.74 ","$7,665.20",0
+EMP-0727,Engineering,Austin,Full-Time,2024-02-23,$125042,"$7,396.49",0
+EMP-0728, HR ,Denver,Contract,"Apr 25, 2021"," $89,244.82 ","$8,537.50",0
+EMP-0729,Finance,Chicago,Full-Time,11/25/2022,$117634,"$11,785.45",0
+EMP-0730,HR,Austin,Part-Time,2021-10-09," $87,695.32 ","$7,413.09",0
+EMP-0731,Engineering,Chicago,Full-Time,"Mar 12, 2021",$143745,"$16,782.32",0
+EMP-0732, Operations ,Boston,Full-Time,02/01/2025," $96,515.30 ","$12,802.29",0
+EMP-0733,Engineering,Denver,Full-Time,2024-11-03,$130953,"$22,084.02",0
+EMP-0734,Finance,Chicago,Full-Time,"Jan 13, 2024"," $97,485.77 ","$9,326.04",0
+EMP-0735,Operations,Chicago,Full-Time,01/24/2022,$93223,"$13,946.90",0
+EMP-0736, Support ,Austin,Full-Time,2021-11-11," $72,751.25 ","$10,276.56",0
+EMP-0737,Engineering,Seattle,Full-Time,"Mar 05, 2023",$145411,"$8,156.49",0
+EMP-0738,Engineering,Denver,Full-Time,03/15/2022," $134,659.07 ","$12,146.06",0
+EMP-0739,Operations,Boston,Contract,2022-04-28,$74356,"$7,925.56",0
+EMP-0740, Engineering ,Denver,Full-Time,"Jun 22, 2023"," $134,980.72 ","$22,438.38",0
+EMP-0741,Engineering,Chicago,Full-Time,09/01/2022,$135931,"$9,097.94",0
+EMP-0742,Engineering,Denver,Contract,2025-07-28," $141,092.21 ","$13,189.63",1
+EMP-0743,Engineering,Seattle,Full-Time,"Jun 04, 2025",$139324,"$12,216.38",0
+EMP-0744, Support ,Boston,Contract,08/12/2024," $81,639.93 ","$8,453.75",0
+EMP-0745,Engineering,Boston,Full-Time,2022-09-20,$132932,"$9,706.13",0
+EMP-0746,Finance,Chicago,Full-Time,"Jan 20, 2022"," $97,809.37 ","$15,419.77",0
+EMP-0747,Finance,Boston,Full-Time,02/18/2021,$106129,"$14,025.75",0
+EMP-0748, Operations ,Boston,Full-Time,2021-06-22," $78,524.02 ","$7,737.58",1
+EMP-0749,Sales,Denver,Contract,"Nov 16, 2024",$101359,"$9,903.86",0
+EMP-0750,Sales,Chicago,Contract,04/13/2023," $90,041.39 ","$9,690.45",0
+EMP-0751,Finance,Austin,Full-Time,2023-03-23,$122837,"$6,644.23",0
+EMP-0752, HR ,Chicago,Full-Time,"Feb 03, 2024"," $78,440.28 ","$7,037.21",0
+EMP-0753,Sales,Austin,Part-Time,03/12/2023,$88065,"$11,779.11",0
+EMP-0754,Finance,Seattle,Contract,2024-05-11," $104,014.50 ","$12,910.75",0
+EMP-0755,HR,Boston,Contract,"Jul 11, 2022",$87336,"$15,027.75",0
+EMP-0756, Engineering ,Denver,Part-Time,11/07/2021," $124,418.44 ","$19,815.14",0
+EMP-0757,Engineering,Seattle,Full-Time,2022-05-26,$133834,"$20,628.39",0
+EMP-0758,HR,Boston,Part-Time,"Jun 21, 2025"," $77,595.09 ","$10,403.67",0
+EMP-0759,Engineering,Boston,Full-Time,05/08/2023,$131309,"$11,080.49",0
+EMP-0760, Sales ,Denver,Full-Time,2022-07-28," $97,131.93 ","$12,842.76",1
+EMP-0761,Engineering,Austin,Contract,"Mar 03, 2024",$146443,"$21,030.52",0
+EMP-0762,Operations,Chicago,Full-Time,06/05/2022," $103,118.01 ","$11,378.70",0
+EMP-0763,Finance,Seattle,Full-Time,2021-03-18,$117228,"$14,949.49",0
+EMP-0764, Support ,Boston,Full-Time,"Dec 18, 2025"," $60,547.84 ","$10,205.57",1
+EMP-0765,Operations,Denver,Full-Time,06/20/2022,$86171,"$13,844.12",0
+EMP-0766,Operations,Austin,Part-Time,2024-01-12," $85,598.71 ","$15,083.43",0
+EMP-0767,Operations,Austin,Full-Time,"May 27, 2024",$89402,"$14,948.39",0
+EMP-0768, Engineering ,Denver,Contract,07/01/2021," $128,602.82 ","$13,197.34",0
+EMP-0769,Support,Denver,Full-Time,2022-12-08,$59683,"$6,246.72",0
+EMP-0770,Operations,Seattle,Full-Time,"Mar 07, 2021"," $96,407.48 ","$16,797.90",0
+EMP-0771,Finance,Denver,Full-Time,06/01/2025,$112316,"$11,034.42",0
+EMP-0772, Finance ,Seattle,Full-Time,2024-09-06," $100,102.99 ","$10,850.42",1
+EMP-0773,Engineering,Chicago,Full-Time,"Jun 24, 2023",$130968,"$17,431.77",1
+EMP-0774,Operations,Chicago,Contract,06/09/2023," $99,881.10 ","$14,196.95",0
+EMP-0775,Sales,Boston,Part-Time,2023-08-15,$89042,"$15,085.65",0
+EMP-0776, Engineering ,Denver,Full-Time,"May 22, 2022"," $142,507.14 ","$14,237.24",0
+EMP-0777,Sales,Seattle,Full-Time,08/22/2025,$91259,"$10,439.90",0
+EMP-0778,Operations,Boston,Full-Time,2021-06-23," $99,594.74 ","$11,175.88",0
+EMP-0779,Engineering,Austin,Full-Time,"Jan 06, 2025",$151147,"$12,920.86",0
+EMP-0780, Operations ,Seattle,Contract,07/05/2022," $102,084.22 ","$17,934.15",0
+EMP-0781,Support,Denver,Part-Time,2023-09-15,$68074,"$4,084.28",1
+EMP-0782,Support,Austin,Full-Time,"Apr 26, 2024"," $57,382.88 ","$9,149.43",0
+EMP-0783,Operations,Chicago,Contract,09/06/2022,$80550,"$7,638.85",0
+EMP-0784, Operations ,Chicago,Full-Time,2024-08-24," $101,420.75 ","$14,171.49",0
+EMP-0785,Engineering,Boston,Full-Time,"Aug 16, 2023",$134382,"$8,049.80",0
+EMP-0786,Engineering,Chicago,Full-Time,05/20/2022," $123,116.35 ","$21,973.11",0
+EMP-0787,Support,Seattle,Part-Time,2024-05-27,$71324,"$8,795.19",0
+EMP-0788, Engineering ,Chicago,Full-Time,"Apr 13, 2022"," $151,116.46 ","$23,560.69",0
+EMP-0789,Support,Seattle,Full-Time,02/20/2024,$63638,"$8,317.30",0
+EMP-0790,HR,Denver,Full-Time,2024-02-25," $97,471.16 ","$7,640.72",0
+EMP-0791,HR,Boston,Full-Time,"Dec 23, 2021",$88127,"$7,032.91",0
+EMP-0792, Engineering ,Austin,Full-Time,12/07/2024," $148,879.00 ","$9,520.58",0
+EMP-0793,Operations,Austin,Full-Time,2023-06-02,$71390,"$5,096.78",0
+EMP-0794,HR,Boston,Contract,"Mar 23, 2025"," $80,483.76 ","$9,697.70",0
+EMP-0795,Sales,Denver,Full-Time,03/28/2023,$105010,"$11,392.08",0
+EMP-0796, HR ,Austin,Part-Time,2021-01-04," $75,019.64 ","$7,087.98",0
+EMP-0797,Engineering,Denver,Full-Time,"Jul 22, 2021",$143167,"$10,708.65",0
+EMP-0798,Engineering,Denver,Full-Time,01/11/2024," $151,981.24 ","$19,276.48",0
+EMP-0799,Engineering,Austin,Full-Time,2021-07-19,$133473,"$17,296.31",0
+EMP-0800, Finance ,Chicago,Full-Time,"Nov 11, 2021"," $104,819.92 ","$7,962.70",1

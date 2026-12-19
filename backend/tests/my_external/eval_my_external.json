@@ -1,0 +1,66 @@
+[
+  {
+    "id": "m01_total_mrr_by_plan",
+    "category": "sql",
+    "question": "What is the total MRR and account count for each plan tier?",
+    "expect_sql": true,
+    "gold_sql": "SELECT plan_tier, ROUND(SUM(mrr_usd), 2) AS total_mrr, COUNT(*) AS accounts FROM saas_billing GROUP BY plan_tier ORDER BY total_mrr DESC",
+    "expected_keywords": ["Enterprise", "Pro", "Starter"]
+  },
+  {
+    "id": "m02_churn_rate_by_region",
+    "category": "sql",
+    "question": "What is the churn rate percentage by billing region?",
+    "expect_sql": true,
+    "gold_sql": "SELECT billing_region, ROUND(100.0 * AVG(churned), 2) AS churn_rate_pct FROM saas_billing GROUP BY billing_region ORDER BY churn_rate_pct DESC",
+    "expected_keywords": ["US", "EMEA", "APAC"]
+  },
+  {
+    "id": "m03_enterprise_avg_seats",
+    "category": "sql",
+    "question": "What is the average number of seats for Enterprise accounts?",
+    "expect_sql": true,
+    "gold_sql": "SELECT ROUND(AVG(seats), 2) AS avg_seats FROM saas_billing WHERE plan_tier = 'Enterprise'",
+    "expected_keywords": ["Enterprise"]
+  },
+  {
+    "id": "m04_signups_in_2025",
+    "category": "sql",
+    "question": "How many accounts signed up in 2025?",
+    "expect_sql": true,
+    "gold_sql": "SELECT COUNT(*) AS signups_2025 FROM saas_billing WHERE strftime('%Y', signup_date) = '2025'",
+    "expected_keywords": ["2025"]
+  },
+  {
+    "id": "m05_active_mrr_emea",
+    "category": "sql",
+    "question": "What is the total MRR of non-churned accounts in EMEA?",
+    "expect_sql": true,
+    "gold_sql": "SELECT ROUND(SUM(mrr_usd), 2) AS active_emea_mrr FROM saas_billing WHERE billing_region = 'EMEA' AND churned = 0",
+    "expected_keywords": ["EMEA"]
+  },
+  {
+    "id": "m06_chart_mrr_by_region_bar",
+    "category": "chart",
+    "question": "Plot total MRR by billing region as a bar chart",
+    "expect_sql": true,
+    "expect_chart": true,
+    "expected_chart_type": "bar",
+    "gold_sql": "SELECT billing_region, ROUND(SUM(mrr_usd), 2) AS total_mrr FROM saas_billing GROUP BY billing_region ORDER BY total_mrr DESC"
+  },
+  {
+    "id": "m07_ambiguous_best_region",
+    "category": "edge",
+    "question": "Which billing region is performing best?",
+    "expect_sql": true,
+    "rubric_ambiguous": true
+  },
+  {
+    "id": "m08_missing_account_owner",
+    "category": "edge",
+    "question": "Show total MRR by account executive",
+    "expect_sql": true,
+    "expect_missing_field": true,
+    "expected_keywords": [["not available", "not present", "not in the schema", "does not exist"]]
+  }
+]

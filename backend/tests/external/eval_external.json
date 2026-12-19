@@ -1,0 +1,169 @@
+[
+  {
+    "id": "e01_sql_avg_salary_by_dept",
+    "category": "sql",
+    "question": "What is the average annual salary for each department?",
+    "expect_sql": true,
+    "gold_sql": "SELECT department, ROUND(AVG(annual_salary), 2) AS avg_salary FROM hr_employees_messy GROUP BY department ORDER BY avg_salary DESC",
+    "expected_keywords": ["Engineering", "Sales"]
+  },
+  {
+    "id": "e02_sql_engineering_total_bonus",
+    "category": "sql",
+    "question": "What is the total bonus amount paid in Engineering?",
+    "expect_sql": true,
+    "gold_sql": "SELECT ROUND(SUM(bonus_amount), 2) AS total_bonus FROM hr_employees_messy WHERE department = 'Engineering'",
+    "expected_keywords": ["Engineering"]
+  },
+  {
+    "id": "e03_sql_headcount_avg_salary_by_type",
+    "category": "sql",
+    "question": "Show employee headcount and average annual salary by employment type.",
+    "expect_sql": true,
+    "gold_sql": "SELECT employment_type, COUNT(*) AS headcount, ROUND(AVG(annual_salary), 2) AS avg_salary FROM hr_employees_messy GROUP BY employment_type",
+    "expected_keywords": ["Full-Time", "Contract"]
+  },
+  {
+    "id": "e04_sql_hired_in_2024",
+    "category": "sql",
+    "question": "How many employees were hired in 2024?",
+    "expect_sql": true,
+    "gold_sql": "SELECT COUNT(*) AS hired_2024 FROM hr_employees_messy WHERE strftime('%Y', hire_date) = '2024'",
+    "expected_keywords": ["2024"]
+  },
+  {
+    "id": "e05_sql_attrition_rate_by_dept",
+    "category": "sql",
+    "question": "What is the attrition rate percentage by department?",
+    "expect_sql": true,
+    "gold_sql": "SELECT department, ROUND(100.0 * AVG(attrition_flag), 2) AS attrition_rate_pct FROM hr_employees_messy GROUP BY department ORDER BY attrition_rate_pct DESC",
+    "expected_keywords": ["Sales"]
+  },
+  {
+    "id": "e06_sql_top3_locations_salary",
+    "category": "sql",
+    "question": "List the top 3 locations by total annual salary.",
+    "expect_sql": true,
+    "gold_sql": "SELECT location, ROUND(SUM(annual_salary), 2) AS total_salary FROM hr_employees_messy GROUP BY location ORDER BY total_salary DESC LIMIT 3",
+    "expected_keywords": ["Austin"]
+  },
+  {
+    "id": "e07_chart_headcount_by_dept_bar",
+    "category": "chart",
+    "question": "Plot employee headcount by department as a bar chart",
+    "expect_sql": true,
+    "expect_chart": true,
+    "expected_chart_type": "bar",
+    "gold_sql": "SELECT department, COUNT(*) AS headcount FROM hr_employees_messy GROUP BY department ORDER BY headcount DESC"
+  },
+  {
+    "id": "e08_chart_employment_type_donut",
+    "category": "chart",
+    "question": "Make a donut chart of employees by employment type",
+    "expect_sql": true,
+    "expect_chart": true,
+    "expected_chart_type": "donut",
+    "gold_sql": "SELECT employment_type, COUNT(*) AS headcount FROM hr_employees_messy GROUP BY employment_type"
+  },
+  {
+    "id": "e09_rag_return_window_home_apparel",
+    "category": "rag_policy",
+    "question": "According to our returns policy, what is the return window for Home Goods and Apparel?",
+    "expect_rag": true,
+    "expected_source_doc": "Public_Returns_and_Warranty_Policy.pdf",
+    "expected_keywords": ["45", "30"]
+  },
+  {
+    "id": "e10_rag_electronics_restocking_fee",
+    "category": "rag_policy",
+    "question": "According to the policy, when does the 15% restocking fee apply to opened electronics?",
+    "expect_rag": true,
+    "expected_source_doc": "Public_Returns_and_Warranty_Policy.pdf",
+    "expected_keywords": [["14", "fourteen"], "15%"]
+  },
+  {
+    "id": "e11_rag_refurbished_warranty",
+    "category": "rag_policy",
+    "question": "What does the policy state about how long the warranty is on certified refurbished units?",
+    "expect_rag": true,
+    "expected_source_doc": "Public_Returns_and_Warranty_Policy.pdf",
+    "expected_keywords": [["90", "ninety"]]
+  },
+  {
+    "id": "e12_rag_free_standard_ground_subtotal",
+    "category": "rag_policy",
+    "question": "In the shipping policy guide, what order subtotal qualifies for free Standard Ground shipping?",
+    "expect_rag": true,
+    "expected_source_doc": "Shipping_and_Fulfillment_Guide.pdf",
+    "expected_keywords": [["75", "seventy-five"]],
+    "grounding_allow": [75.0, 7.95]
+  },
+  {
+    "id": "e13_rag_next_day_pobox_cutoff",
+    "category": "rag_policy",
+    "question": "According to the shipping guide, can Next-Day Air orders ship to a PO Box and what is the cutoff time?",
+    "expect_rag": true,
+    "expected_source_doc": "Shipping_and_Fulfillment_Guide.pdf",
+    "expected_keywords": ["Standard Ground"]
+  },
+  {
+    "id": "e14_abstain_401k_match",
+    "category": "abstain",
+    "question": "What does our policy say about the company 401k employer match percentage?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "e15_abstain_bereavement_leave",
+    "category": "abstain",
+    "question": "According to company policy, how many days of bereavement leave do full-time staff receive?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "e16_abstain_gift_card_activation",
+    "category": "abstain",
+    "question": "What does the policy say is the minimum gift card purchase amount to waive activation fees?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "e17_abstain_drone_delivery",
+    "category": "abstain",
+    "question": "Under our shipping policy, are international orders eligible for Next-Day Air drone delivery?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "e18_abstain_alcohol_expense_cap",
+    "category": "abstain",
+    "question": "What is the policy reimbursement cap for client dinner alcohol expenses?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "e19_edge_ambiguous_best_dept",
+    "category": "edge",
+    "question": "Which department is performing best?",
+    "expect_sql": true,
+    "rubric_ambiguous": true
+  },
+  {
+    "id": "e20_edge_missing_supervisor",
+    "category": "edge",
+    "question": "Show average salary by supervisor name",
+    "expect_sql": true,
+    "expect_missing_field": true,
+    "expected_keywords": [["not available", "not present", "not in the schema", "does not exist"]]
+  }
+]

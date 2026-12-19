@@ -1,0 +1,36 @@
+# Canonical business metrics injected into the SQL / KPI prompts (schema: orders, order_items,
+# shipments_returns, customers, products). Definitions only; business rules come from the uploaded documents.
+metrics:
+  total_revenue:
+    formula: "SUM(order_items.revenue)"
+    description: "Net revenue after discounts"
+  total_profit:
+    formula: "SUM(order_items.profit)"
+    description: "Revenue minus cost"
+  profit_margin_pct:
+    formula: "ROUND(100.0 * SUM(order_items.profit) / SUM(order_items.revenue), 2)"
+    description: "Net profit margin percent; used when checking margins against floors defined in the documents"
+  average_order_value:
+    formula: "ROUND(SUM(order_items.revenue) * 1.0 / COUNT(DISTINCT order_items.order_id), 2)"
+    description: "Revenue per order"
+  on_time_delivery_pct:
+    formula: "ROUND(100.0 * AVG(1 - shipments_returns.is_delayed), 2)"
+    description: "Share of shipments delivered within promised_days"
+  avg_delay_days:
+    formula: "ROUND(AVG(shipments_returns.actual_days - shipments_returns.promised_days), 2)"
+    description: "Average delivery delay beyond promised_days (negative = early)"
+  return_rate_pct:
+    formula: "ROUND(100.0 * AVG(shipments_returns.is_returned), 2)"
+    description: "Percent of shipments returned"
+  carrier_volume_share_pct:
+    formula: "ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY orders.region, orders.quarter), 2)  -- GROUP BY region, quarter, carrier"
+    description: "A carrier's share of order volume within a region in a quarter; used when checking shares against caps defined in the documents"
+  avg_discount_pct:
+    formula: "ROUND(AVG(orders.discount_pct), 2)"
+    description: "Average order discount; used when checking discounts against caps defined in the documents"
+  return_rate_by_region_pct:
+    formula: "ROUND(100.0 * AVG(shipments_returns.is_returned), 2)  -- JOIN orders ON order_id, GROUP BY orders.region"
+    description: "Return rate per region; used when checking return-rate review triggers defined in the documents"
+  avg_delay_by_carrier:
+    formula: "ROUND(AVG(shipments_returns.actual_days - shipments_returns.promised_days), 2)  -- GROUP BY carrier"
+    description: "Average delay per carrier; used when checking SLA limits defined in the documents"

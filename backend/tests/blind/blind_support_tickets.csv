@@ -1,0 +1,401 @@
+ticket_id,opened_at,channel,priority,agent_team,resolution_hours,csat_score,status,refund_amount
+TKT-1001,10/11/2024,Chat,Critical,Account,3.6,4,Escalated,$0.00
+TKT-1002,"Aug 13, 2025",Chat,High,Technical,8.6,5,Resolved,$0.00
+TKT-1003,2025-01-09,Portal,High,Logistics,2.2,2,Resolved," $1,023.27 "
+TKT-1004,09/18/2024,Email,High,Account,5.2,1,Resolved,$0.00
+TKT-1005,"Oct 23, 2025",Chat,Low,Billing,21.6,5,Escalated," $1,154.63 "
+TKT-1006,2024-08-07,Chat,Medium,Logistics,21.2,5,Resolved,$0.00
+TKT-1007,08/07/2025,Chat,High,Logistics,7.5,5,Open,$0.00
+TKT-1008,"Apr 03, 2025",Chat,Critical,Technical,3.1,1,Resolved,$0.00
+TKT-1009,2025-07-09,Phone,High,Technical,6.0,4,Resolved,$0.00
+TKT-1010,05/10/2025,Chat,Low,Technical,29.8,4,Escalated,$126.43
+TKT-1011,"Mar 04, 2025",Chat,Low,Billing,58.8,4,Resolved,$789.82
+TKT-1012,2025-06-22,Phone,Medium,Billing,25.1,4,Open,$636.09
+TKT-1013,03/27/2025,Chat,Medium,Logistics,15.2,1,Open,$0.00
+TKT-1014,"Jan 14, 2024",Chat,Medium,Logistics,23.8,3,Resolved,$40.96
+TKT-1015,2025-10-19,Phone,Medium,Billing,0.5,3,Resolved,$814.70
+TKT-1016,03/15/2025,Email,High,Account,6.1,5,Open,$0.00
+TKT-1017,"Jan 16, 2025",Chat,High,Logistics,9.8,5,Resolved,$0.00
+TKT-1018,2025-12-26,Chat,Low,Billing,50.3,4,Resolved,$945.09
+TKT-1019,09/18/2025,Phone,Critical,Technical,2.6,4,Escalated,$0.00
+TKT-1020,"May 08, 2024",Chat,Medium,Account,14.9,3,Resolved,$276.35
+TKT-1021,2024-01-01,Portal,Low,Technical,42.7,4,Resolved,$0.00
+TKT-1022,05/22/2024,Phone,High,Logistics,4.6,3,Resolved,$0.00
+TKT-1023,"Mar 23, 2024",Chat,Low,Technical,20.9,4,Open,$0.00
+TKT-1024,2024-06-16,Email,Low,Technical,53.5,5,Open,$0.00
+TKT-1025,06/23/2025,Portal,Low,Technical,38.2,4,Resolved,$0.00
+TKT-1026,"Oct 06, 2024",Chat,High,Billing,3.9,4,Resolved,$844.15
+TKT-1027,2025-06-19,Phone,High,Billing,4.1,5,Escalated," $1,319.06 "
+TKT-1028,12/23/2025,Email,Medium,Billing,14.8,4,Open,$70.26
+TKT-1029,"Mar 26, 2024",Email,Low,Technical,34.1,4,Resolved,$0.00
+TKT-1030,2025-02-22,Chat,Low,Billing,24.5,2,Open,$578.31
+TKT-1031,09/12/2024,Chat,Medium,Logistics,19.7,5,Resolved,$0.00
+TKT-1032,"Dec 19, 2025",Portal,Medium,Billing,31.1,4,Escalated,$527.87
+TKT-1033,2024-12-14,Portal,High,Technical,6.0,5,Resolved,$0.00
+TKT-1034,12/19/2025,Email,Low,Technical,22.3,4,Resolved,$15.98
+TKT-1035,"Feb 20, 2024",Email,Medium,Technical,22.5,5,Resolved,$0.00
+TKT-1036,2025-02-06,Email,Medium,Technical,24.4,4,Resolved,$304.10
+TKT-1037,10/06/2025,Chat,Low,Technical,20.5,1,Resolved,$0.00
+TKT-1038,"Sep 02, 2024",Chat,Low,Technical,40.6,5,Resolved,$22.14
+TKT-1039,2024-08-14,Phone,Low,Account,42.9,4,Resolved,$0.00
+TKT-1040,02/06/2024,Email,Medium,Billing,19.2,5,Resolved,$256.97
+TKT-1041,"Dec 12, 2025",Email,Low,Logistics,45.8,5,Resolved,$0.00
+TKT-1042,2025-05-04,Portal,High,Logistics,4.3,4,Open,$884.71
+TKT-1043,10/14/2024,Email,High,Technical,8.0,1,Resolved,$0.00
+TKT-1044,"Apr 17, 2024",Chat,Critical,Billing,4.4,5,Resolved," $1,033.54 "
+TKT-1045,2024-09-07,Chat,Medium,Technical,20.7,4,Resolved,$0.00
+TKT-1046,10/08/2024,Phone,Critical,Account,2.5,4,Escalated,$0.00
+TKT-1047,"Apr 27, 2025",Phone,Medium,Account,13.7,5,Open,$0.00
+TKT-1048,2024-02-16,Email,Critical,Account,4.2,1,Escalated," $1,415.61 "
+TKT-1049,08/07/2024,Chat,Low,Account,39.2,5,Resolved,$0.00
+TKT-1050,"Apr 10, 2024",Chat,High,Logistics,10.5,2,Resolved,$0.00
+TKT-1051,2025-05-22,Email,High,Billing,10.4,4,Resolved," $1,315.34 "
+TKT-1052,12/24/2025,Chat,Medium,Logistics,7.3,5,Resolved,$0.00
+TKT-1053,"Jul 17, 2025",Phone,Medium,Account,12.4,5,Resolved,$945.09
+TKT-1054,2024-12-26,Email,Medium,Technical,20.8,3,Open,$778.64
+TKT-1055,08/18/2024,Phone,High,Billing,10.3,5,Escalated,$844.58
+TKT-1056,"Sep 18, 2024",Email,High,Account,6.5,4,Resolved,$0.00
+TKT-1057,2025-09-15,Chat,Medium,Billing,34.3,5,Resolved,$654.28
+TKT-1058,12/05/2024,Email,Low,Technical,48.4,4,Open,$0.00
+TKT-1059,"Feb 07, 2025",Email,Medium,Billing,19.7,4,Escalated," $1,231.28 "
+TKT-1060,2024-11-05,Portal,Medium,Billing,28.5,4,Open," $1,283.22 "
+TKT-1061,10/02/2025,Chat,Medium,Billing,0.5,1,Open,$912.49
+TKT-1062,"Mar 17, 2025",Email,High,Billing,9.8,3,Escalated," $1,382.93 "
+TKT-1063,2024-02-05,Chat,Medium,Billing,15.5,3,Resolved,$416.56
+TKT-1064,02/26/2025,Email,High,Logistics,7.8,5,Open," $1,202.60 "
+TKT-1065,"Jul 09, 2024",Chat,High,Logistics,8.7,3,Resolved,$0.00
+TKT-1066,2024-06-07,Phone,High,Logistics,7.4,4,Resolved,$0.00
+TKT-1067,04/22/2024,Phone,High,Billing,7.6,4,Escalated,$538.94
+TKT-1068,"Dec 06, 2025",Email,Critical,Logistics,0.6,4,Resolved,$0.00
+TKT-1069,2024-04-02,Portal,Low,Technical,43.2,5,Resolved,$0.00
+TKT-1070,08/22/2024,Phone,Critical,Logistics,3.9,3,Escalated," $1,083.13 "
+TKT-1071,"Jul 03, 2025",Chat,Medium,Billing,24.2,4,Resolved,$998.97
+TKT-1072,2025-11-20,Phone,Low,Logistics,38.1,4,Resolved,$0.00
+TKT-1073,02/09/2024,Phone,Critical,Account,1.8,5,Resolved,$870.65
+TKT-1074,"Nov 04, 2024",Email,High,Logistics,7.7,2,Open,$0.00
+TKT-1075,2024-04-21,Chat,Low,Billing,55.6,4,Resolved,$705.89
+TKT-1076,07/22/2025,Portal,Medium,Technical,16.5,4,Resolved,$628.45
+TKT-1077,"Sep 07, 2024",Email,Medium,Logistics,9.1,3,Resolved,$0.00
+TKT-1078,2024-01-22,Chat,Critical,Account,3.8,3,Resolved,$385.37
+TKT-1079,10/14/2024,Chat,High,Logistics,7.5,5,Escalated," $1,435.37 "
+TKT-1080,"May 06, 2025",Email,Medium,Account,18.2,2,Resolved,$881.80
+TKT-1081,2025-05-22,Phone,Critical,Billing,4.8,4,Escalated," $1,305.75 "
+TKT-1082,03/12/2025,Portal,High,Billing,7.3,4,Resolved," $1,389.80 "
+TKT-1083,"Sep 12, 2024",Chat,Low,Billing,32.6,4,Resolved,$642.25
+TKT-1084,2024-08-15,Email,Medium,Logistics,23.5,5,Resolved,$0.00
+TKT-1085,10/07/2025,Phone,Medium,Logistics,22.4,5,Open," $1,282.95 "
+TKT-1086,"Feb 19, 2025",Email,Medium,Account,21.3,5,Resolved,$0.00
+TKT-1087,2025-12-05,Phone,Low,Logistics,43.3,4,Resolved,$0.00
+TKT-1088,02/23/2025,Phone,High,Account,6.1,3,Open,$0.00
+TKT-1089,"Jun 27, 2025",Portal,Medium,Billing,26.7,4,Resolved,$950.41
+TKT-1090,2024-02-23,Portal,High,Logistics,4.5,3,Resolved," $1,211.17 "
+TKT-1091,10/14/2025,Chat,Medium,Technical,19.6,4,Escalated,$0.00
+TKT-1092,"Jul 17, 2025",Portal,Low,Billing,50.0,4,Resolved," $1,112.91 "
+TKT-1093,2025-09-21,Phone,Low,Logistics,23.4,4,Resolved,$0.00
+TKT-1094,04/20/2025,Email,Low,Technical,46.8,5,Resolved,$0.00
+TKT-1095,"Aug 18, 2024",Chat,Medium,Billing,14.8,4,Escalated," $1,192.42 "
+TKT-1096,2025-07-08,Email,Medium,Billing,24.3,5,Resolved," $1,344.90 "
+TKT-1097,08/12/2024,Email,Medium,Account,15.5,4,Resolved,$0.00
+TKT-1098,"Mar 28, 2024",Chat,Medium,Technical,26.9,5,Resolved,$0.00
+TKT-1099,2025-10-26,Phone,Medium,Logistics,19.9,3,Open,$294.67
+TKT-1100,04/05/2025,Portal,Low,Logistics,48.2,4,Escalated,$0.00
+TKT-1101,"Jul 26, 2025",Email,Low,Account,38.1,5,Resolved,$0.00
+TKT-1102,2024-11-08,Portal,Low,Logistics,67.0,5,Resolved,$0.00
+TKT-1103,01/28/2024,Email,Medium,Logistics,18.9,4,Resolved,$0.00
+TKT-1104,"Feb 04, 2024",Portal,Medium,Account,30.4,4,Resolved,$0.00
+TKT-1105,2024-08-08,Chat,Medium,Technical,7.2,4,Open,$0.00
+TKT-1106,06/23/2024,Chat,Critical,Logistics,3.7,1,Resolved,$0.00
+TKT-1107,"Oct 01, 2025",Phone,Medium,Technical,26.8,4,Resolved,$0.00
+TKT-1108,2024-10-27,Chat,Medium,Billing,5.6,5,Resolved,$936.64
+TKT-1109,06/22/2025,Chat,Low,Billing,16.0,3,Open,$153.62
+TKT-1110,"Oct 24, 2025",Email,Medium,Technical,26.3,4,Escalated,$949.97
+TKT-1111,2024-08-18,Chat,High,Billing,11.7,3,Open,$196.86
+TKT-1112,10/22/2024,Chat,High,Billing,13.2,4,Escalated,$781.00
+TKT-1113,"May 18, 2025",Chat,High,Technical,9.9,3,Resolved,$0.00
+TKT-1114,2025-03-27,Email,Low,Account,27.8,3,Escalated,$182.84
+TKT-1115,04/09/2025,Email,Critical,Billing,3.2,2,Resolved,$507.85
+TKT-1116,"Dec 03, 2025",Chat,High,Billing,7.4,5,Resolved,$276.55
+TKT-1117,2025-02-12,Chat,Medium,Billing,10.8,5,Resolved," $1,070.89 "
+TKT-1118,06/05/2025,Chat,High,Account,11.6,4,Resolved,$0.00
+TKT-1119,"Jul 13, 2025",Phone,Medium,Billing,11.9,2,Resolved,$742.09
+TKT-1120,2024-01-11,Chat,High,Technical,12.6,4,Resolved,$705.17
+TKT-1121,07/05/2024,Email,Medium,Logistics,19.0,4,Open,$0.00
+TKT-1122,"Dec 14, 2024",Portal,Critical,Logistics,2.8,5,Resolved,$0.00
+TKT-1123,2025-08-14,Portal,High,Billing,5.8,5,Resolved,$624.49
+TKT-1124,02/26/2024,Portal,High,Billing,10.5,2,Resolved,$598.37
+TKT-1125,"Jan 01, 2025",Email,High,Billing,5.7,4,Resolved," $1,225.79 "
+TKT-1126,2024-01-11,Phone,Medium,Logistics,2.0,4,Resolved,$0.00
+TKT-1127,06/14/2024,Chat,Low,Logistics,46.3,5,Resolved,$835.79
+TKT-1128,"Apr 28, 2024",Phone,Low,Technical,37.9,3,Open,$616.16
+TKT-1129,2025-07-05,Chat,Medium,Billing,17.6,3,Resolved,$373.03
+TKT-1130,06/10/2025,Chat,Low,Logistics,29.2,3,Resolved,$0.00
+TKT-1131,"Aug 08, 2024",Portal,Low,Technical,30.8,2,Resolved," $1,245.44 "
+TKT-1132,2024-09-24,Email,Medium,Logistics,26.4,4,Open,$0.00
+TKT-1133,08/03/2025,Email,High,Logistics,7.6,4,Resolved,$0.00
+TKT-1134,"Aug 16, 2024",Portal,Critical,Account,4.5,2,Open,$579.29
+TKT-1135,2024-01-14,Email,High,Account,12.4,5,Resolved,$0.00
+TKT-1136,01/17/2025,Portal,Critical,Technical,2.8,2,Resolved,$0.00
+TKT-1137,"Mar 16, 2025",Portal,Medium,Logistics,22.3,1,Open,$0.00
+TKT-1138,2025-11-02,Portal,Low,Logistics,36.0,5,Resolved,$0.00
+TKT-1139,04/16/2025,Phone,High,Technical,8.1,5,Open,$0.00
+TKT-1140,"Apr 17, 2025",Email,Medium,Billing,14.3,4,Resolved,$686.57
+TKT-1141,2025-08-26,Portal,Medium,Technical,16.9,3,Resolved,$0.00
+TKT-1142,06/16/2024,Chat,Critical,Account,3.1,5,Resolved,$0.00
+TKT-1143,"May 07, 2024",Email,Low,Account,47.3,4,Resolved,$0.00
+TKT-1144,2025-03-21,Chat,Low,Logistics,28.0,5,Resolved,$0.00
+TKT-1145,04/24/2025,Phone,Low,Technical,37.6,4,Resolved,$583.20
+TKT-1146,"Nov 06, 2025",Email,Low,Account,44.6,3,Resolved,$0.00
+TKT-1147,2025-06-07,Chat,Medium,Technical,15.0,5,Resolved,$0.00
+TKT-1148,08/17/2025,Phone,Low,Logistics,48.6,2,Resolved,$0.00
+TKT-1149,"Dec 02, 2025",Email,Low,Technical,32.7,5,Resolved,$0.00
+TKT-1150,2024-01-19,Chat,Low,Billing,36.0,2,Open,$791.24
+TKT-1151,05/05/2025,Chat,Medium,Technical,13.8,3,Resolved,$266.64
+TKT-1152,"Oct 02, 2024",Phone,Low,Technical,60.6,1,Resolved,$0.00
+TKT-1153,2024-01-23,Portal,Low,Logistics,25.9,3,Escalated,$0.00
+TKT-1154,10/26/2024,Email,High,Account,5.6,4,Resolved,$0.00
+TKT-1155,"Jun 16, 2025",Portal,Medium,Billing,17.2,4,Open,$322.90
+TKT-1156,2024-08-18,Chat,Low,Logistics,39.2,5,Resolved,$177.06
+TKT-1157,03/04/2024,Email,Low,Technical,19.8,4,Resolved,$0.00
+TKT-1158,"Jul 22, 2024",Email,Medium,Logistics,16.7,3,Escalated,$937.69
+TKT-1159,2025-02-09,Email,Critical,Account,1.4,4,Resolved,$137.37
+TKT-1160,11/24/2025,Email,High,Logistics,5.0,3,Resolved,$277.19
+TKT-1161,"May 19, 2025",Phone,High,Logistics,12.6,5,Resolved,$0.00
+TKT-1162,2025-12-02,Portal,Medium,Billing,25.4,4,Resolved," $1,039.69 "
+TKT-1163,06/26/2024,Chat,Medium,Technical,19.6,4,Open,$0.00
+TKT-1164,"Feb 21, 2025",Email,High,Logistics,6.7,3,Escalated,$0.00
+TKT-1165,2024-07-15,Email,Medium,Account,16.4,5,Escalated,$772.61
+TKT-1166,11/07/2025,Email,High,Logistics,12.6,5,Resolved,$0.00
+TKT-1167,"Feb 28, 2025",Phone,Medium,Account,23.5,5,Open," $1,234.15 "
+TKT-1168,2024-04-08,Chat,Low,Technical,28.4,5,Open," $1,273.04 "
+TKT-1169,09/11/2025,Portal,Low,Technical,31.9,4,Escalated," $1,104.68 "
+TKT-1170,"Jul 03, 2024",Chat,Critical,Account,3.2,4,Resolved,$0.00
+TKT-1171,2025-10-21,Phone,Low,Billing,50.2,4,Escalated,$783.34
+TKT-1172,10/02/2025,Email,Low,Technical,33.2,3,Resolved,$0.00
+TKT-1173,"Oct 07, 2025",Chat,Medium,Billing,9.1,5,Resolved," $1,375.30 "
+TKT-1174,2024-09-11,Phone,Critical,Account,2.6,2,Open,$0.00
+TKT-1175,11/03/2024,Portal,Low,Technical,64.6,3,Resolved,$0.00
+TKT-1176,"Jan 06, 2024",Email,Medium,Logistics,10.4,5,Resolved,$0.00
+TKT-1177,2025-12-06,Email,Medium,Logistics,26.5,5,Resolved,$0.00
+TKT-1178,06/02/2025,Portal,Low,Billing,39.3,4,Resolved," $1,212.13 "
+TKT-1179,"Jun 19, 2025",Phone,Medium,Logistics,22.8,3,Open," $1,154.84 "
+TKT-1180,2024-01-20,Phone,Low,Logistics,37.1,5,Resolved,$0.00
+TKT-1181,02/13/2024,Portal,Low,Technical,44.9,3,Resolved,$0.00
+TKT-1182,"Jan 04, 2024",Chat,Medium,Account,30.5,4,Resolved,$0.00
+TKT-1183,2024-11-24,Email,High,Billing,5.6,4,Resolved,$332.31
+TKT-1184,06/12/2025,Chat,High,Technical,7.1,4,Resolved,$0.00
+TKT-1185,"Aug 16, 2024",Email,High,Account,12.0,5,Resolved,$846.63
+TKT-1186,2024-05-14,Email,High,Billing,5.1,4,Open," $1,089.24 "
+TKT-1187,09/05/2024,Chat,Medium,Technical,14.3,2,Resolved," $1,303.37 "
+TKT-1188,"Sep 15, 2024",Chat,Low,Account,70.6,2,Escalated,$0.00
+TKT-1189,2025-02-25,Portal,Medium,Logistics,15.4,3,Escalated,$0.00
+TKT-1190,08/10/2024,Email,Low,Technical,33.2,5,Resolved,$0.00
+TKT-1191,"Nov 27, 2025",Email,Low,Logistics,23.4,4,Resolved,$0.00
+TKT-1192,2024-09-12,Chat,High,Billing,11.8,5,Resolved,$843.03
+TKT-1193,06/16/2025,Phone,High,Billing,11.1,4,Open,$489.05
+TKT-1194,"Feb 06, 2025",Chat,High,Logistics,7.2,5,Open,$0.00
+TKT-1195,2025-02-03,Phone,Medium,Technical,18.1,2,Open,$0.00
+TKT-1196,02/19/2024,Email,Critical,Billing,2.7,3,Open,$988.62
+TKT-1197,"Mar 22, 2025",Chat,Medium,Billing,12.4,3,Resolved,$634.04
+TKT-1198,2025-11-10,Phone,Low,Logistics,34.1,5,Escalated,$360.79
+TKT-1199,09/27/2025,Email,Medium,Logistics,8.7,5,Resolved,$855.51
+TKT-1200,"Nov 02, 2024",Chat,Low,Technical,20.1,4,Resolved,$0.00
+TKT-1201,2024-05-11,Portal,Medium,Billing,7.5,4,Escalated,$444.61
+TKT-1202,11/08/2025,Email,High,Billing,9.8,2,Escalated,$603.10
+TKT-1203,"Jan 22, 2024",Email,Medium,Technical,24.2,3,Resolved,$0.00
+TKT-1204,2025-06-27,Chat,Medium,Account,17.6,5,Resolved,$0.00
+TKT-1205,05/27/2025,Chat,Low,Logistics,32.3,4,Resolved,$0.00
+TKT-1206,"Aug 12, 2024",Chat,Low,Account,35.4,4,Resolved,$0.00
+TKT-1207,2025-08-25,Phone,Medium,Technical,15.0,5,Open,$0.00
+TKT-1208,09/22/2024,Email,Medium,Account,14.1,3,Open,$0.00
+TKT-1209,"May 16, 2025",Email,Low,Logistics,55.0,3,Escalated,$0.00
+TKT-1210,2025-02-08,Phone,High,Account,6.4,2,Resolved,$0.00
+TKT-1211,07/14/2025,Chat,Low,Technical,49.2,3,Resolved,$0.00
+TKT-1212,"Jul 07, 2024",Chat,Medium,Technical,26.6,4,Resolved,$0.00
+TKT-1213,2025-02-07,Email,Medium,Billing,20.4,4,Resolved,$27.18
+TKT-1214,04/09/2024,Email,Critical,Logistics,2.4,5,Escalated," $1,419.90 "
+TKT-1215,"Feb 13, 2025",Portal,Medium,Account,23.7,3,Resolved,$0.00
+TKT-1216,2024-09-08,Chat,Low,Account,30.1,4,Resolved,$0.00
+TKT-1217,09/12/2025,Phone,Low,Technical,25.0,3,Resolved,$0.00
+TKT-1218,"May 01, 2025",Email,Medium,Logistics,10.0,5,Resolved,$0.00
+TKT-1219,2025-11-18,Chat,Medium,Logistics,19.7,5,Open,$0.00
+TKT-1220,04/07/2025,Portal,Medium,Technical,13.0,4,Escalated," $1,277.42 "
+TKT-1221,"Nov 08, 2024",Chat,Medium,Logistics,12.6,4,Resolved,$527.77
+TKT-1222,2024-03-09,Email,Medium,Billing,14.0,4,Resolved,$631.90
+TKT-1223,01/03/2025,Chat,High,Technical,6.6,5,Resolved,$0.00
+TKT-1224,"Jun 27, 2024",Chat,Low,Account,22.4,5,Resolved,$941.52
+TKT-1225,2024-02-08,Chat,Low,Account,27.4,5,Resolved,$0.00
+TKT-1226,03/13/2025,Chat,Medium,Account,16.0,1,Resolved," $1,412.41 "
+TKT-1227,"Feb 05, 2025",Portal,High,Account,7.9,5,Resolved,$964.66
+TKT-1228,2024-05-03,Portal,High,Technical,12.4,2,Open,$0.00
+TKT-1229,08/10/2025,Email,Medium,Account,17.7,5,Resolved,$0.00
+TKT-1230,"Jul 26, 2025",Email,Medium,Billing,8.9,5,Open," $1,244.91 "
+TKT-1231,2025-03-01,Email,High,Account,11.9,4,Escalated,$0.00
+TKT-1232,04/12/2024,Phone,High,Technical,12.1,5,Open,$646.32
+TKT-1233,"Jan 09, 2024",Email,High,Account,9.0,5,Resolved,$0.00
+TKT-1234,2025-06-02,Email,Medium,Account,22.2,4,Resolved,$0.00
+TKT-1235,09/28/2024,Phone,Medium,Technical,14.0,5,Resolved,$0.00
+TKT-1236,"Mar 23, 2025",Email,High,Account,7.3,5,Open,$0.00
+TKT-1237,2024-08-06,Portal,High,Technical,8.0,4,Open,$0.00
+TKT-1238,02/04/2024,Portal,Low,Account,29.2,4,Resolved,$838.24
+TKT-1239,"Mar 16, 2025",Email,Medium,Logistics,14.4,4,Open,$0.00
+TKT-1240,2025-03-22,Email,Critical,Logistics,2.4,5,Resolved,$0.00
+TKT-1241,04/14/2025,Email,Low,Logistics,30.5,4,Resolved,$0.00
+TKT-1242,"Feb 23, 2024",Email,Medium,Account,19.7,3,Resolved,$0.00
+TKT-1243,2024-01-25,Email,Low,Technical,44.2,4,Resolved,$622.04
+TKT-1244,12/21/2025,Email,Medium,Technical,18.8,3,Open,$0.00
+TKT-1245,"Oct 19, 2024",Email,Medium,Billing,20.5,4,Resolved,$253.98
+TKT-1246,2024-05-07,Phone,High,Logistics,7.3,5,Escalated,$0.00
+TKT-1247,10/14/2025,Email,High,Technical,7.2,5,Resolved,$0.00
+TKT-1248,"Mar 20, 2025",Chat,High,Billing,7.4,4,Resolved,$468.39
+TKT-1249,2025-07-13,Email,Medium,Billing,17.2,4,Resolved,$304.03
+TKT-1250,10/15/2025,Email,High,Technical,6.3,4,Resolved,$0.00
+TKT-1251,"Dec 26, 2024",Email,Low,Billing,28.2,3,Open,$730.14
+TKT-1252,2024-03-09,Chat,High,Billing,9.7,4,Resolved,$382.56
+TKT-1253,07/28/2025,Chat,Low,Billing,32.6,4,Resolved," $1,264.12 "
+TKT-1254,"Jan 10, 2024",Email,Medium,Billing,8.6,4,Resolved,$808.25
+TKT-1255,2024-07-11,Chat,Medium,Account,6.4,4,Open,$0.00
+TKT-1256,03/12/2024,Portal,Medium,Technical,16.6,5,Resolved,$0.00
+TKT-1257,"Jun 18, 2024",Email,Medium,Account,22.6,5,Open,$344.72
+TKT-1258,2024-01-01,Phone,Medium,Account,18.6,4,Resolved,$0.00
+TKT-1259,03/05/2025,Email,High,Billing,5.3,3,Resolved,$738.94
+TKT-1260,"Aug 20, 2024",Email,Medium,Billing,8.3,5,Open,$471.91
+TKT-1261,2024-08-20,Chat,Medium,Billing,17.9,3,Resolved,$81.67
+TKT-1262,02/20/2024,Portal,High,Technical,14.0,5,Escalated,$936.05
+TKT-1263,"Jun 02, 2024",Portal,High,Logistics,9.1,5,Resolved,$0.00
+TKT-1264,2025-09-05,Email,Low,Account,26.8,5,Open,$0.00
+TKT-1265,06/26/2024,Phone,Medium,Billing,22.4,5,Resolved," $1,088.38 "
+TKT-1266,"Feb 01, 2025",Email,Low,Technical,14.8,3,Escalated,$99.61
+TKT-1267,2025-03-22,Phone,Low,Logistics,15.1,2,Resolved,$0.00
+TKT-1268,12/08/2025,Chat,Low,Technical,19.1,3,Resolved,$0.00
+TKT-1269,"Mar 20, 2024",Chat,Medium,Billing,17.9,5,Open," $1,137.06 "
+TKT-1270,2025-11-25,Email,Medium,Account,18.2,4,Resolved,$0.00
+TKT-1271,04/20/2024,Portal,High,Billing,6.5,4,Resolved,$986.24
+TKT-1272,"Jun 02, 2025",Chat,Low,Billing,53.1,5,Escalated,$366.38
+TKT-1273,2024-01-27,Phone,Medium,Account,13.3,5,Resolved,$0.00
+TKT-1274,06/11/2025,Portal,Medium,Account,11.0,4,Escalated,$0.00
+TKT-1275,"May 17, 2025",Email,Medium,Billing,13.2,4,Open,$324.85
+TKT-1276,2024-11-10,Phone,Medium,Logistics,21.2,3,Resolved,$0.00
+TKT-1277,06/18/2024,Chat,Medium,Logistics,4.9,4,Resolved,$131.13
+TKT-1278,"Jan 21, 2025",Phone,Low,Technical,52.3,4,Resolved,$941.16
+TKT-1279,2025-05-04,Email,Critical,Logistics,3.4,5,Resolved,$711.96
+TKT-1280,05/07/2024,Phone,High,Billing,11.8,3,Resolved," $1,125.76 "
+TKT-1281,"Feb 26, 2024",Chat,Low,Account,30.0,5,Resolved,$315.85
+TKT-1282,2025-07-21,Portal,Medium,Billing,15.4,5,Resolved,$949.89
+TKT-1283,05/12/2025,Portal,High,Account,9.0,4,Resolved,$78.78
+TKT-1284,"Sep 15, 2025",Portal,Medium,Billing,14.9,3,Escalated,$29.57
+TKT-1285,2025-12-16,Portal,Medium,Account,12.7,4,Resolved,$610.69
+TKT-1286,07/02/2025,Email,Medium,Billing,25.6,3,Resolved,$669.20
+TKT-1287,"Oct 03, 2024",Email,Critical,Billing,2.7,4,Resolved,$50.52
+TKT-1288,2024-01-26,Portal,Medium,Logistics,21.7,3,Resolved,$0.00
+TKT-1289,09/04/2024,Chat,Medium,Logistics,33.7,3,Resolved,$835.95
+TKT-1290,"May 10, 2025",Chat,High,Billing,8.5,5,Resolved,$779.51
+TKT-1291,2024-07-10,Email,Medium,Technical,15.6,5,Resolved,$456.80
+TKT-1292,08/27/2024,Chat,Medium,Billing,14.2,5,Resolved," $1,080.20 "
+TKT-1293,"Jul 19, 2025",Email,Medium,Logistics,16.8,4,Resolved,$0.00
+TKT-1294,2025-07-07,Phone,Medium,Logistics,14.4,4,Resolved,$0.00
+TKT-1295,03/27/2025,Email,Low,Technical,10.4,2,Resolved,$998.87
+TKT-1296,"Jun 14, 2025",Email,Medium,Account,23.3,2,Resolved,$0.00
+TKT-1297,2024-12-17,Chat,Low,Logistics,41.4,4,Open,$0.00
+TKT-1298,12/08/2025,Email,Low,Logistics,38.3,4,Resolved,$0.00
+TKT-1299,"Apr 07, 2024",Email,Critical,Logistics,4.2,1,Escalated,$0.00
+TKT-1300,2025-06-10,Email,Critical,Logistics,3.0,2,Resolved,$0.00
+TKT-1301,07/22/2025,Phone,Medium,Technical,20.6,4,Resolved,$0.00
+TKT-1302,"Mar 19, 2024",Portal,High,Billing,3.8,4,Open,$596.21
+TKT-1303,2025-02-19,Chat,Medium,Account,17.9,5,Open,$75.42
+TKT-1304,11/03/2024,Email,Low,Billing,50.2,3,Escalated," $1,061.95 "
+TKT-1305,"Oct 18, 2025",Portal,Critical,Logistics,3.0,5,Resolved,$0.00
+TKT-1306,2025-09-22,Chat,Medium,Logistics,15.2,4,Open,$0.00
+TKT-1307,08/14/2025,Chat,Medium,Billing,19.5,4,Resolved,$366.47
+TKT-1308,"May 18, 2024",Chat,Medium,Technical,6.5,5,Resolved,$137.81
+TKT-1309,2025-03-17,Email,High,Logistics,9.8,4,Resolved,$300.54
+TKT-1310,04/03/2025,Email,Medium,Account,17.5,4,Resolved,$0.00
+TKT-1311,"Sep 15, 2024",Chat,Medium,Logistics,7.3,5,Open,$622.73
+TKT-1312,2025-02-13,Chat,Low,Technical,36.4,4,Resolved,$0.00
+TKT-1313,10/17/2025,Chat,Low,Logistics,39.3,5,Resolved,$0.00
+TKT-1314,"Dec 21, 2025",Chat,Medium,Account,13.2,3,Open,$0.00
+TKT-1315,2024-03-19,Chat,Low,Logistics,44.9,3,Resolved,$0.00
+TKT-1316,09/27/2025,Portal,Critical,Billing,5.8,3,Resolved," $1,209.23 "
+TKT-1317,"Apr 08, 2025",Phone,High,Logistics,7.9,4,Open,$0.00
+TKT-1318,2025-03-13,Portal,Low,Account,19.3,2,Resolved,$0.00
+TKT-1319,03/20/2025,Chat,Critical,Account,3.9,5,Escalated," $1,171.05 "
+TKT-1320,"May 07, 2024",Chat,Medium,Billing,20.3,4,Open," $1,079.95 "
+TKT-1321,2025-04-20,Portal,High,Account,5.0,3,Resolved,$682.62
+TKT-1322,11/18/2024,Phone,Medium,Account,21.5,5,Open,$670.84
+TKT-1323,"Oct 16, 2024",Phone,High,Account,6.2,2,Resolved,$0.00
+TKT-1324,2024-02-22,Email,Medium,Account,12.2,3,Resolved,$0.00
+TKT-1325,10/16/2024,Phone,High,Billing,4.5,4,Open,$597.22
+TKT-1326,"Oct 25, 2025",Chat,Medium,Account,21.9,2,Open," $1,330.26 "
+TKT-1327,2024-12-05,Phone,High,Account,4.6,4,Resolved,$0.00
+TKT-1328,02/04/2024,Chat,Medium,Account,14.6,4,Resolved,$0.00
+TKT-1329,"Aug 21, 2024",Chat,Critical,Billing,5.0,5,Resolved," $1,261.06 "
+TKT-1330,2025-04-20,Chat,Low,Account,22.0,3,Resolved,$0.00
+TKT-1331,08/23/2024,Phone,Medium,Billing,19.9,3,Resolved,$446.42
+TKT-1332,"Dec 19, 2024",Email,Low,Account,37.4,4,Resolved,$781.42
+TKT-1333,2024-06-15,Chat,High,Logistics,6.5,4,Resolved,$978.61
+TKT-1334,05/08/2024,Chat,Low,Technical,38.6,5,Open,$413.85
+TKT-1335,"Nov 24, 2025",Email,High,Technical,4.1,4,Escalated,$0.00
+TKT-1336,2025-10-13,Email,High,Billing,4.0,4,Resolved,$630.29
+TKT-1337,03/24/2025,Phone,Critical,Logistics,5.4,3,Escalated," $1,447.78 "
+TKT-1338,"Jan 03, 2025",Chat,Critical,Logistics,4.8,5,Resolved," $1,276.31 "
+TKT-1339,2025-12-18,Portal,Low,Logistics,50.4,2,Resolved,$0.00
+TKT-1340,04/04/2024,Portal,Medium,Logistics,23.6,2,Resolved,$0.00
+TKT-1341,"Dec 07, 2025",Email,High,Billing,10.2,3,Resolved," $1,131.04 "
+TKT-1342,2024-10-08,Email,High,Technical,9.6,3,Resolved,$0.00
+TKT-1343,10/01/2025,Email,Low,Billing,49.8,5,Resolved," $1,061.44 "
+TKT-1344,"Nov 15, 2024",Chat,High,Billing,9.5,5,Escalated," $1,007.86 "
+TKT-1345,2025-09-15,Portal,Critical,Logistics,3.1,4,Resolved," $1,091.24 "
+TKT-1346,03/27/2025,Email,Medium,Logistics,23.4,4,Open,$0.00
+TKT-1347,"Feb 02, 2025",Email,High,Account,11.5,5,Open," $1,066.98 "
+TKT-1348,2025-06-16,Email,Low,Billing,31.2,4,Resolved,$222.09
+TKT-1349,05/27/2025,Portal,Low,Logistics,19.7,4,Resolved,$0.00
+TKT-1350,"Nov 12, 2025",Portal,Medium,Billing,16.0,4,Resolved," $1,415.86 "
+TKT-1351,2025-08-18,Chat,Medium,Logistics,13.4,4,Resolved,$96.20
+TKT-1352,09/10/2025,Chat,Medium,Account,20.1,3,Resolved,$0.00
+TKT-1353,"Sep 24, 2025",Email,High,Technical,4.1,2,Resolved," $1,260.76 "
+TKT-1354,2025-05-12,Phone,Medium,Account,13.7,5,Open,$0.00
+TKT-1355,09/09/2024,Email,Medium,Billing,17.4,5,Open," $1,000.62 "
+TKT-1356,"Sep 07, 2025",Chat,Low,Logistics,40.0,4,Resolved,$0.00
+TKT-1357,2025-01-13,Email,Low,Technical,31.9,2,Resolved,$0.00
+TKT-1358,06/26/2024,Email,Low,Logistics,40.4,4,Escalated,$0.00
+TKT-1359,"Mar 13, 2024",Chat,High,Billing,8.4,5,Escalated,$340.25
+TKT-1360,2025-10-07,Portal,High,Billing,4.7,2,Resolved," $1,280.01 "
+TKT-1361,01/28/2025,Phone,Critical,Account,3.9,5,Resolved,$771.40
+TKT-1362,"Sep 21, 2024",Phone,High,Billing,9.0,3,Resolved,$590.61
+TKT-1363,2024-02-08,Email,Medium,Logistics,9.1,4,Resolved,$0.00
+TKT-1364,02/18/2025,Email,Medium,Logistics,8.2,3,Resolved,$53.31
+TKT-1365,"Jan 04, 2025",Email,High,Logistics,6.2,4,Resolved,$0.00
+TKT-1366,2024-11-01,Email,Low,Technical,43.7,5,Escalated,$0.00
+TKT-1367,05/01/2025,Phone,Medium,Logistics,11.6,5,Resolved,$0.00
+TKT-1368,"Dec 01, 2025",Email,High,Billing,6.3,3,Open,$274.60
+TKT-1369,2024-10-12,Chat,Critical,Technical,3.0,4,Resolved,$0.00
+TKT-1370,11/24/2024,Email,High,Logistics,7.1,4,Open,$450.72
+TKT-1371,"Feb 16, 2024",Email,High,Billing,6.8,3,Open," $1,000.46 "
+TKT-1372,2025-08-04,Email,High,Logistics,11.5,1,Resolved,$0.00
+TKT-1373,04/28/2024,Phone,Medium,Billing,6.4,5,Open,$424.99
+TKT-1374,"Nov 01, 2025",Email,Medium,Logistics,20.6,4,Resolved,$0.00
+TKT-1375,2024-06-06,Chat,Medium,Account,14.0,4,Open,$0.00
+TKT-1376,03/11/2025,Phone,Low,Technical,35.9,2,Escalated,$0.00
+TKT-1377,"Jun 17, 2024",Chat,Medium,Technical,9.6,2,Escalated,$190.13
+TKT-1378,2024-08-26,Chat,Medium,Logistics,14.6,5,Resolved,$0.00
+TKT-1379,12/20/2025,Portal,Medium,Technical,10.6,4,Resolved,$0.00
+TKT-1380,"May 08, 2024",Chat,High,Logistics,9.4,4,Resolved,$0.00
+TKT-1381,2025-11-25,Email,Low,Account,40.6,5,Open,$173.17
+TKT-1382,12/05/2025,Chat,High,Account,9.1,3,Escalated,$0.00
+TKT-1383,"Oct 03, 2025",Chat,Critical,Billing,5.0,4,Escalated," $1,222.22 "
+TKT-1384,2025-04-28,Phone,Medium,Technical,18.1,5,Resolved,$860.70
+TKT-1385,11/21/2024,Portal,High,Account,12.2,5,Resolved,$0.00
+TKT-1386,"Mar 01, 2024",Email,Medium,Billing,24.1,3,Resolved,$121.84
+TKT-1387,2024-06-25,Email,Medium,Billing,27.5,4,Open,$216.33
+TKT-1388,12/17/2024,Phone,Medium,Logistics,17.0,3,Resolved,$0.00
+TKT-1389,"Jul 27, 2024",Chat,High,Account,11.7,3,Resolved,$28.32
+TKT-1390,2024-01-12,Phone,Critical,Account,4.3,3,Escalated,$0.00
+TKT-1391,09/18/2024,Portal,Medium,Account,26.4,2,Resolved," $1,360.94 "
+TKT-1392,"Apr 27, 2024",Email,Medium,Logistics,12.8,4,Resolved,$0.00
+TKT-1393,2024-10-21,Email,High,Logistics,8.0,1,Resolved,$949.35
+TKT-1394,08/07/2025,Chat,Medium,Logistics,13.9,5,Resolved,$0.00
+TKT-1395,"Mar 20, 2024",Chat,High,Logistics,10.1,3,Escalated,$642.69
+TKT-1396,2025-12-10,Phone,Low,Billing,30.2,1,Resolved,$100.57
+TKT-1397,06/05/2024,Portal,Medium,Technical,13.0,4,Resolved,$850.84
+TKT-1398,"May 07, 2025",Email,Medium,Account,18.8,4,Resolved,$729.48
+TKT-1399,2024-02-05,Chat,High,Logistics,10.2,3,Resolved,$852.67
+TKT-1400,02/19/2024,Phone,Low,Billing,41.5,5,Resolved,$323.39

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "b01_sql_avg_resolution_by_priority",
+    "category": "sql",
+    "question": "What is the average resolution hours for each priority level?",
+    "expect_sql": true,
+    "gold_sql": "SELECT priority, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours FROM blind_support_tickets GROUP BY priority ORDER BY avg_resolution_hours DESC",
+    "expected_keywords": [
+      "Critical",
+      "Low"
+    ]
+  },
+  {
+    "id": "b02_sql_billing_total_refund",
+    "category": "sql",
+    "question": "What is the total refund amount for the Billing team?",
+    "expect_sql": true,
+    "gold_sql": "SELECT ROUND(SUM(refund_amount), 2) AS total_refund FROM blind_support_tickets WHERE agent_team = 'Billing'",
+    "expected_keywords": [
+      "Billing"
+    ]
+  },
+  {
+    "id": "b03_sql_tickets_opened_2025",
+    "category": "sql",
+    "question": "How many support tickets were opened in 2025?",
+    "expect_sql": true,
+    "gold_sql": "SELECT COUNT(*) AS tickets_2025 FROM blind_support_tickets WHERE strftime('%Y', opened_at) = '2025'",
+    "expected_keywords": [
+      "2025"
+    ]
+  },
+  {
+    "id": "b04_sql_escalated_rate_by_channel",
+    "category": "sql",
+    "question": "What percentage of tickets are in Escalated status for each channel?",
+    "expect_sql": true,
+    "gold_sql": "SELECT channel, ROUND(100.0 * AVG(CASE WHEN status = 'Escalated' THEN 1.0 ELSE 0.0 END), 2) AS escalated_pct FROM blind_support_tickets GROUP BY channel ORDER BY escalated_pct DESC",
+    "expected_keywords": [
+      "Email",
+      "Chat"
+    ]
+  },
+  {
+    "id": "b05_chart_tickets_by_team_bar",
+    "category": "chart",
+    "question": "Plot total ticket count by agent team as a bar chart",
+    "expect_sql": true,
+    "expect_chart": true,
+    "expected_chart_type": "bar",
+    "gold_sql": "SELECT agent_team, COUNT(*) AS ticket_count FROM blind_support_tickets GROUP BY agent_team ORDER BY ticket_count DESC"
+  },
+  {
+    "id": "b06_rag_refund_approval_limit",
+    "category": "rag_policy",
+    "question": "According to the support handbook, what are the refund approval limits for frontline agents and Team Leads?",
+    "expect_rag": true,
+    "expected_source_doc": "Blind_Support_Handbook.pdf",
+    "expected_keywords": [
+      "250",
+      "1500"
+    ]
+  },
+  {
+    "id": "b07_rag_csat_target",
+    "category": "rag_policy",
+    "question": "What monthly CSAT target must each support team maintain under the handbook?",
+    "expect_rag": true,
+    "expected_source_doc": "Blind_Support_Handbook.pdf",
+    "expected_keywords": [
+      "4.3"
+    ]
+  },
+  {
+    "id": "b08_rag_weekend_coverage",
+    "category": "rag_policy",
+    "question": "How are support queues staffed on weekends according to the handbook?",
+    "expect_rag": true,
+    "expected_source_doc": "Blind_Support_Handbook.pdf",
+    "expected_keywords": [
+      "Email",
+      "Portal"
+    ]
+  },
+  {
+    "id": "b09_abstain_tuition_reimbursement",
+    "category": "abstain",
+    "question": "What is the annual tuition reimbursement allowance for support agents in the handbook?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "b10_abstain_laptop_refresh_cycle",
+    "category": "abstain",
+    "question": "Under our support policy, how many years is the corporate laptop hardware refresh cycle?",
+    "expect_rag": true,
+    "expect_rag_empty": true,
+    "expect_abstain": true,
+    "forbidden_strings": []
+  },
+  {
+    "id": "b11_edge_missing_customer_tier",
+    "category": "edge",
+    "question": "Show average resolution hours by customer loyalty tier",
+    "expect_sql": true,
+    "expect_missing_field": true,
+    "expected_keywords": [
+      [
+        "not available",
+        "not present",
+        "not in the schema",
+        "does not exist"
+      ]
+    ]
+  },
+  {
+    "id": "b12_edge_ambiguous_best_team",
+    "category": "edge",
+    "question": "Which agent team is performing best?",
+    "expect_sql": true,
+    "rubric_ambiguous": true
+  }
+]
