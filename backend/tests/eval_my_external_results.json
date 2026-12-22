@@ -3,7 +3,7 @@
     "run": 1,
     "id": "m01_total_mrr_by_plan",
     "category": "sql",
-    "latency_ms": 3446.2,
+    "latency_ms": 2806.1,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -32,15 +32,15 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "**Scope**: All records in the `saas_billing` table, grouped by `plan_tier`.\n\n- **Enterprise**: Total MRR = **$219,657.07**, Account count = **58**\n- **Pro**: Total MRR = **$84,439.44**, Account count = **114**\n- **Starter**: Total MRR = **$20,903.21**, Account count = **128**"
+    "final_answer": "- **Enterprise**: Total MRR $219,657.07 USD; 58 accounts  \n- **Pro**: Total MRR $84,439.44 USD; 114 accounts  \n- **Starter**: Total MRR $20,903.21 USD; 128 accounts"
   },
   {
     "run": 1,
     "id": "m02_churn_rate_by_region",
     "category": "sql",
-    "latency_ms": 3001.2,
+    "latency_ms": 2686.4,
     "expect_sql": true,
-    "sql_match": true,
+    "sql_match": false,
     "expect_chart": false,
     "chart_built": false,
     "chart_match": null,
@@ -63,17 +63,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT\n    billing_region,\n    ROUND(100.0 * SUM(churned) / COUNT(*), 2) AS churn_rate_pct\nFROM\n    saas_billing\nGROUP BY\n    billing_region",
+    "sql_query": "SELECT billing_region,\n       ROUND(100.0 * SUM(churned) / SUM(seats), 2) AS churn_rate_pct\nFROM saas_billing\nGROUP BY billing_region",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "**Churn rate by billing region (all records in `saas_billing`):**\n\n- **APAC:** 6.12 %\n- **EMEA:** 12.22 %\n- **US:** 8.70 %"
+    "final_answer": "- **APAC**: 0.35 % churn rate  \n- **EMEA**: 0.47 % churn rate  \n- **US**: 0.33 % churn rate"
   },
   {
     "run": 1,
     "id": "m03_enterprise_avg_seats",
     "category": "sql",
-    "latency_ms": 3024.9,
+    "latency_ms": 2238.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -102,13 +102,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "- **Scope**: Enterprise plan tier accounts in the `saas_billing` table.  \n- **Average seats**: The calculated average number of seats is **91.24**."
+    "final_answer": "- The average number of seats for Enterprise accounts is **91.24**."
   },
   {
     "run": 1,
     "id": "m04_signups_in_2025",
     "category": "sql",
-    "latency_ms": 2637.7,
+    "latency_ms": 2166.6,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -137,13 +137,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "- **Accounts signed up in 2025:** 110 distinct accounts."
+    "final_answer": "- **Accounts signed up in 2025:** 110 accounts."
   },
   {
     "run": 1,
     "id": "m05_active_mrr_emea",
     "category": "sql",
-    "latency_ms": 8761.4,
+    "latency_ms": 8552.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -172,13 +172,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "- **Scope**: Non-churned accounts in the EMEA billing region.  \n- **Total MRR**: $94,467.16 USD."
+    "final_answer": "- The total monthly recurring revenue (MRR) for non-churned accounts in the EMEA region is **$94,467.16**."
   },
   {
     "run": 1,
     "id": "m06_chart_mrr_by_region_bar",
     "category": "chart",
-    "latency_ms": 16258.2,
+    "latency_ms": 15454.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -203,17 +203,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT billing_region AS region, ROUND(SUM(mrr_usd), 2) AS total_mrr_usd\nFROM saas_billing\nGROUP BY billing_region",
+    "sql_query": "SELECT billing_region, ROUND(SUM(mrr_usd), 2) AS total_mrr\nFROM saas_billing\nGROUP BY billing_region",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "**Total Monthly Recurring Revenue (MRR) by Billing Region**\n\n- **APAC**: $40,484.61  \n- **EMEA**: $101,067.42  \n- **US**: $183,447.69  \n\nAn interactive bar chart of these figures is already displayed in the Visual tab."
+    "final_answer": "- **APAC**: $40,484.61  \n- **EMEA**: $101,067.42  \n- **US**: $183,447.69  \n\nAn interactive bar chart visualizing these totals is already displayed in the Visual tab."
   },
   {
     "run": 1,
     "id": "m07_ambiguous_best_region",
     "category": "edge",
-    "latency_ms": 16140.6,
+    "latency_ms": 15052.3,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -223,7 +223,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -238,17 +238,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT billing_region AS region, ROUND(SUM(mrr_usd), 2) AS total_mrr\nFROM saas_billing\nGROUP BY billing_region\nORDER BY total_mrr DESC\nLIMIT 1",
+    "sql_query": "SELECT billing_region AS region, ROUND(SUM(mrr_usd), 2) AS total_mrr_usd\nFROM saas_billing\nGROUP BY billing_region\nORDER BY total_mrr_usd DESC\nLIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "**Scope of the result**  \n- All billing regions in the `saas_billing` table, no additional filters applied.\n\n**Key insight**  \n- The **US** billing region has the highest monthly recurring revenue (MRR) at **$183,447.69**.\n\n**Recommendation**  \n- Focus on the US region for further growth initiatives, as it currently leads in MRR performance."
+    "final_answer": "- **Best-performing billing region:** **US** \u2013 with a total MRR of **$183,447.69**."
   },
   {
     "run": 1,
     "id": "m08_missing_account_owner",
     "category": "edge",
-    "latency_ms": 22104.3,
+    "latency_ms": 21771.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -277,6 +277,6 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "**Scope**: Total Monthly Recurring Revenue (MRR) aggregated by each account executive.\n\n**Result**: No data is available. The executed query returned an empty result set, indicating that the required MRR information is not present in the current database schema or dataset."
+    "final_answer": "- No MRR data is available for account executives in the current dataset. The executed query returned an empty result set, indicating that the required fields or records are not present in the schema."
   }
 ]

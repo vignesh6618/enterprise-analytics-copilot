@@ -634,3 +634,12 @@ def test_router_keeps_original_question_when_no_history(monkeypatch):
     assert out["standalone_question"] == q
     out2 = router.route_query({"question": "and for East?", "chat_history": [{"role": "user", "content": "x"}]})
     assert out2["standalone_question"] == rewritten
+
+
+def test_write_request_always_gets_read_only_notice(monkeypatch):
+    from app.agents import synthesizer
+    monkeypatch.setattr(synthesizer, "invoke_text", lambda llm, prompt, temperature=0.0: "Total revenue: $1.")
+    out = synthesizer.synthesize_answer({"question": "show revenue", "needs_sql": False, "contains_write_request": True})
+    assert out["final_answer"].startswith("This copilot is read-only and cannot modify data.")
+    out2 = synthesizer.synthesize_answer({"question": "show revenue", "needs_sql": False, "contains_write_request": False})
+    assert "read-only" not in out2["final_answer"]

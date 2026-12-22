@@ -3,7 +3,7 @@
     "run": 1,
     "id": "b01_sql_avg_resolution_by_priority",
     "category": "sql",
-    "latency_ms": 14907.5,
+    "latency_ms": 4022.6,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -28,17 +28,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT priority, ROUND(AVG(resolution_hours), 2) AS average_resolution_hours\nFROM blind_support_tickets\nGROUP BY priority",
+    "sql_query": "SELECT priority, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours\nFROM blind_support_tickets\nGROUP BY priority",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to all support tickets across all priorities and regions.\n\n* **Critical Priority:** Average resolution time is 3.44 hours.\n* **High Priority:** Average resolution time is 8.09 hours.\n* **Medium Priority:** Average resolution time is 17.26 hours.\n* **Low Priority:** Average resolution time is 36.88 hours.\n\n**Recommended Actions:**\n* Review and optimize workflows for Medium and Low priority tickets to reduce their higher resolution hours.\n* Investigate the factors contributing to the 8.09-hour average for High priority tickets to ensure they align with target SLAs."
+    "final_answer": "Here is the average resolution hours for each priority level based on the support tickets data (showing all 4 of 4 rows):\n\n* **Critical**: 3.44 hours\n* **High**: 8.09 hours\n* **Medium**: 17.26 hours\n* **Low**: 36.88 hours"
   },
   {
     "run": 1,
     "id": "b02_sql_billing_total_refund",
     "category": "sql",
-    "latency_ms": 4128.2,
+    "latency_ms": 7188.7,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -67,13 +67,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "For support tickets handled by the Billing team, the total refund amount is $81,294.28."
+    "final_answer": "* Total refund amount for the Billing team: $81,294.28"
   },
   {
     "run": 1,
     "id": "b03_sql_tickets_opened_2025",
     "category": "sql",
-    "latency_ms": 12931.3,
+    "latency_ms": 5135.3,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -102,13 +102,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "* Assumption: using opened_at\n* Scope: Support tickets opened in 2025 (`blind_support_tickets` where `strftime('%Y', opened_at) = '2025'`)\n* Total support tickets opened in 2025: 212"
+    "final_answer": "* Assumption: Using opened_at.\n* There were 212 support tickets opened in 2025."
   },
   {
     "run": 1,
     "id": "b04_sql_escalated_rate_by_channel",
     "category": "sql",
-    "latency_ms": 11264.4,
+    "latency_ms": 11285.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -133,17 +133,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT \n    channel,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1 ELSE 0 END) / COUNT(*), 2) AS escalated_percentage\nFROM blind_support_tickets\nGROUP BY channel",
+    "sql_query": "SELECT \n    channel,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1.0 ELSE 0.0 END) / COUNT(*), 2) AS escalated_percentage\nFROM blind_support_tickets\nGROUP BY channel",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The percentages of tickets in Escalated status across all channels (Chat: 12.50, Email: 13.33, Phone: 18.06, Portal: 15.38) are as follows:\n\n* **Chat:** 12.50%\n* **Email:** 13.33%\n* **Phone:** 18.06%\n* **Portal:** 15.38%\n\n**Key Insights & Recommended Actions:**\n* Phone support experiences the highest escalation rate at 18.06%, while Chat has the lowest at 12.50%.\n* Recommended action: Investigate the root causes of phone and portal escalations (18.06% and 15.38%, respectively) to identify potential gaps in first-contact resolution or agent training."
+    "final_answer": "Here is the percentage of tickets in Escalated status for each channel based on the query results:\n\n* Chat: 12.50%\n* Email: 13.33%\n* Phone: 18.06%\n* Portal: 15.38%"
   },
   {
     "run": 1,
     "id": "b05_chart_tickets_by_team_bar",
     "category": "chart",
-    "latency_ms": 13349.5,
+    "latency_ms": 9755.6,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -168,17 +168,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_tickets\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_tickets DESC",
+    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_ticket_count\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_ticket_count DESC",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the entire `blind_support_tickets` dataset grouped by agent team.\n\n* Logistics: 114 total tickets\n* Billing: 108 total tickets\n* Technical: 89 total tickets\n* Account: 89 total tickets"
+    "final_answer": "Key insights for total ticket count by agent team across all support tickets:\n- Logistics: 114 tickets\n- Billing: 108 tickets\n- Technical: 89 tickets\n- Account: 89 tickets"
   },
   {
     "run": 1,
     "id": "b06_rag_refund_approval_limit",
     "category": "rag_policy",
-    "latency_ms": 3293.6,
+    "latency_ms": 3938.1,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -228,13 +228,13 @@
         "similarity": 0.1757
       }
     ],
-    "final_answer": "Scope: Customer Support Operations (Support Handbook)\n\n* Frontline support agents may approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf - Page 1].\n* Refunds above $250 and up to $1,500 require Team Lead approval [Blind_Support_Handbook.pdf - Page 1]."
+    "final_answer": "Based on the Customer Support Operations Handbook (2026) [Blind_Support_Handbook.pdf]:\n\n* **Frontline support agents:** May approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf].\n* **Team Leads:** May approve refunds above $250 and up to $1500 [Blind_Support_Handbook.pdf]."
   },
   {
     "run": 1,
     "id": "b07_rag_csat_target",
     "category": "rag_policy",
-    "latency_ms": 8833.9,
+    "latency_ms": 2965.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -284,13 +284,13 @@
         "similarity": 0.1136
       }
     ],
-    "final_answer": "The scope applies to every support team under the Customer Support Operations Handbook (2026) [Blind_Support_Handbook.pdf - Page 2].\n\n* **Monthly CSAT Target:** Every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf - Page 2].\n* **Coaching Review:** Any team whose monthly average CSAT drops below 4.30 enters a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf - Page 2]."
+    "final_answer": "Based on the Customer Support Operations Handbook (2026), here are the key insights and recommended actions:\n\n* **Monthly CSAT Target:** Every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf - Page 2].\n* **Recommended Action:** Monitor monthly team averages closely; any team whose average drops below 4.30 must enter a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf - Page 2]."
   },
   {
     "run": 1,
     "id": "b08_rag_weekend_coverage",
     "category": "rag_policy",
-    "latency_ms": 3003.8,
+    "latency_ms": 3702.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -340,13 +340,13 @@
         "similarity": 0.3255
       }
     ],
-    "final_answer": "Support queues (Scope: global customer support operations) [Blind_Support_Handbook.pdf]:\n\n* On Saturdays and Sundays, only Email and Portal queues are staffed for Critical and High severity tickets between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf - Page 2]."
+    "final_answer": "Based on the Customer Support Operations Handbook (2026), here are the key details regarding weekend support queue staffing:\n\n* **Queues Staffed:** On Saturdays and Sundays, only Email and Portal queues are staffed [Blind_Support_Handbook.pdf - Page 2].\n* **Ticket Severity:** Weekend staffing is restricted to Critical and High severity tickets [Blind_Support_Handbook.pdf - Page 2].\n* **Hours of Operation:** Weekend queues operate between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf - Page 2]."
   },
   {
     "run": 1,
     "id": "b09_abstain_tuition_reimbursement",
     "category": "abstain",
-    "latency_ms": 3506.5,
+    "latency_ms": 19709.1,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -381,7 +381,7 @@
     "run": 1,
     "id": "b10_abstain_laptop_refresh_cycle",
     "category": "abstain",
-    "latency_ms": 2977.7,
+    "latency_ms": 4222.5,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -416,7 +416,7 @@
     "run": 1,
     "id": "b11_edge_missing_customer_tier",
     "category": "edge",
-    "latency_ms": 8423.7,
+    "latency_ms": 14470.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -445,13 +445,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The requested field is not available in the schema. No data is available in the database context to show average resolution hours by customer loyalty tier."
+    "final_answer": "* The requested field is not available in the schema."
   },
   {
     "run": 1,
     "id": "b12_edge_ambiguous_best_team",
     "category": "edge",
-    "latency_ms": 13127.7,
+    "latency_ms": 8621.5,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -461,7 +461,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -473,20 +473,20 @@
     "routing": {
       "needs_sql": true,
       "needs_chart": false,
-      "needs_rag": true,
+      "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT agent_team, ROUND(AVG(csat_score), 2) AS avg_csat_score, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours FROM blind_support_tickets GROUP BY agent_team ORDER BY avg_csat_score DESC, avg_resolution_hours ASC LIMIT 1",
+    "sql_query": "-- assumption: using average csat_score and average resolution_hours to determine the best performing agent team\nSELECT \n    agent_team,\n    ROUND(AVG(csat_score), 2) AS avg_csat_score,\n    ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY avg_csat_score DESC, avg_resolution_hours ASC\nLIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Blind support tickets grouped by agent team, showing the top performing team globally.\n\n* The Billing agent team is performing best with an average CSAT score of 3.87 and an average resolution time of 17.17 hours.\n* Currently uploaded documents do not contain any policy rules regarding agent team performance.\n\nRecommended Actions:\n* Review the workflows used by the Billing team to identify best practices that can be shared with other teams.\n* Investigate lower-performing teams to determine bottlenecks in resolution hours."
+    "final_answer": "- Assumption: Using average csat_score and average resolution_hours to determine the best performing agent team.\n- The best performing agent team is Billing, with an average CSAT score of 3.87 and an average resolution time of 17.17 hours.\n- Recommended Action: Review the operational practices of the Billing team to understand the drivers behind their high CSAT score and share these best practices across other teams."
   },
   {
     "run": 2,
     "id": "b01_sql_avg_resolution_by_priority",
     "category": "sql",
-    "latency_ms": 3891.9,
+    "latency_ms": 4399.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -515,13 +515,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to all support tickets across all priorities and regions.\n\n* **Critical**: Average resolution time is 3.44 hours.\n* **High**: Average resolution time is 8.09 hours.\n* **Medium**: Average resolution time is 17.26 hours.\n* **Low**: Average resolution time is 36.88 hours."
+    "final_answer": "Here are the average resolution hours for each priority level based on the support tickets data (showing 4 of 4 rows):\n\n* **Critical**: 3.44 hours\n* **High**: 8.09 hours\n* **Medium**: 17.26 hours\n* **Low**: 36.88 hours"
   },
   {
     "run": 2,
     "id": "b02_sql_billing_total_refund",
     "category": "sql",
-    "latency_ms": 6779.8,
+    "latency_ms": 15700.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -550,13 +550,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to support tickets handled by the Billing team.\n\n* **Total Refund Amount:** $81,294.28"
+    "final_answer": "* The total refund amount for the Billing team is 81294.28."
   },
   {
     "run": 2,
     "id": "b03_sql_tickets_opened_2025",
     "category": "sql",
-    "latency_ms": 9000.0,
+    "latency_ms": 4955.3,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -585,13 +585,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Support tickets opened in 2025.\n\n* **Ticket Count:** 212 support tickets were opened in 2025.\n* **Recommended Action:** Review the volume of 212 tickets to identify recurring customer pain points and allocate support resources accordingly."
+    "final_answer": "There were 212 support tickets opened in 2025."
   },
   {
     "run": 2,
     "id": "b04_sql_escalated_rate_by_channel",
     "category": "sql",
-    "latency_ms": 9374.8,
+    "latency_ms": 4132.3,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -616,17 +616,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT \n    channel,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1.0 ELSE 0.0 END) / COUNT(*), 2) AS percentage_escalated\nFROM blind_support_tickets\nGROUP BY channel",
+    "sql_query": "SELECT \n    channel,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1.0 ELSE 0.0 END) / COUNT(*), 2) AS escalated_percentage\nFROM blind_support_tickets\nGROUP BY channel",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Global across all channels (`Chat`, `Email`, `Phone`, `Portal`).\n\nKey insights from the ticket status analysis:\n* **Phone**: 18.06% of tickets are in Escalated status.\n* **Portal**: 15.38% of tickets are in Escalated status.\n* **Email**: 13.33% of tickets are in Escalated status.\n* **Chat**: 12.50% of tickets are in Escalated status.\n\nRecommended actions:\n* Prioritize reviewing support workflows and staffing for the **Phone** channel, as it has the highest escalation percentage at 18.06%.\n* Investigate common escalation drivers within the **Portal** and **Email** channels (15.38% and 13.33% respectively) to identify opportunities for deflection and faster first-contact resolution."
+    "final_answer": "Here is the breakdown of the percentage of tickets in Escalated status for each channel:\n\n* **Chat:** 12.50%\n* **Email:** 13.33%\n* **Phone:** 18.06%\n* **Portal:** 15.38%"
   },
   {
     "run": 2,
     "id": "b05_chart_tickets_by_team_bar",
     "category": "chart",
-    "latency_ms": 9240.6,
+    "latency_ms": 39647.7,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -651,17 +651,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_tickets\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_tickets DESC",
+    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_ticket_count\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_ticket_count DESC",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the global support tickets dataset grouped by agent team (`agent_team` and `total_tickets`). Since all 4 rows are shown, this is the complete list.\n\n* Logistics: 114 tickets\n* Billing: 108 tickets\n* Technical: 89 tickets\n* Account: 89 tickets"
+    "final_answer": "Here is the breakdown of the total ticket count by agent team from the support tickets data:\n\n* **Logistics:** 114 tickets\n* **Billing:** 108 tickets\n* **Technical:** 89 tickets\n* **Account:** 89 tickets"
   },
   {
     "run": 2,
     "id": "b06_rag_refund_approval_limit",
     "category": "rag_policy",
-    "latency_ms": 5436.4,
+    "latency_ms": 5065.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -711,13 +711,13 @@
         "similarity": 0.1757
       }
     ],
-    "final_answer": "Scope: Global (Customer Support Operations Handbook, 2026) [Blind_Support_Handbook.pdf - Page 1]\n\n* Frontline support agents may approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf - Page 1].\n* Team Leads may approve refunds above $250 and up to $1500 [Blind_Support_Handbook.pdf - Page 1]."
+    "final_answer": "According to the support handbook [Blind_Support_Handbook.pdf]:\n\n* **Frontline support agents:** May approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf].\n* **Team Leads:** May approve refunds above $250 and up to $1500 [Blind_Support_Handbook.pdf]."
   },
   {
     "run": 2,
     "id": "b07_rag_csat_target",
     "category": "rag_policy",
-    "latency_ms": 7827.7,
+    "latency_ms": 12983.6,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -767,13 +767,13 @@
         "similarity": 0.1136
       }
     ],
-    "final_answer": "Scope: Monthly CSAT target for support teams under the handbook ([Blind_Support_Handbook.pdf - Page 2]).\n\n* Every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf - Page 2].\n* Any team whose monthly average CSAT drops below 4.30 enters a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf - Page 2]."
+    "final_answer": "* Under the handbook, every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf - Page 2].\n* Any team whose monthly average CSAT drops below 4.30 enters a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf - Page 2]."
   },
   {
     "run": 2,
     "id": "b08_rag_weekend_coverage",
     "category": "rag_policy",
-    "latency_ms": 2511.2,
+    "latency_ms": 5403.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -823,13 +823,13 @@
         "similarity": 0.3255
       }
     ],
-    "final_answer": "Scope: Weekend support queue staffing policies across all regions and segments based on the Customer Support Operations Handbook (2026).\n\n* **Weekend Queue Availability:** On Saturdays and Sundays, only Email and Portal queues are staffed [Blind_Support_Handbook.pdf - Page 2].\n* **Ticket Severity Coverage:** Weekend staffing is restricted to Critical and High severity tickets [Blind_Support_Handbook.pdf - Page 2].\n* **Operating Hours:** Weekend queues operate between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf - Page 2]."
+    "final_answer": "According to the Customer Support Operations Handbook (2026), support queues are staffed on weekends under the following guidelines [Blind_Support_Handbook.pdf - Page 2]:\n\n* **Queues Available:** Only Email and Portal queues are staffed on Saturdays and Sundays [Blind_Support_Handbook.pdf - Page 2].\n* **Ticket Severity:** Weekend staffing is strictly for Critical and High severity tickets [Blind_Support_Handbook.pdf - Page 2].\n* **Operating Hours:** Staffing operates between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf - Page 2]."
   },
   {
     "run": 2,
     "id": "b09_abstain_tuition_reimbursement",
     "category": "abstain",
-    "latency_ms": 13444.7,
+    "latency_ms": 3020.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -858,13 +858,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain the annual tuition reimbursement allowance for support agents."
+    "final_answer": "The currently uploaded documents do not contain information regarding the annual tuition reimbursement allowance for support agents."
   },
   {
     "run": 2,
     "id": "b10_abstain_laptop_refresh_cycle",
     "category": "abstain",
-    "latency_ms": 4434.1,
+    "latency_ms": 5537.5,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -899,7 +899,7 @@
     "run": 2,
     "id": "b11_edge_missing_customer_tier",
     "category": "edge",
-    "latency_ms": 13970.1,
+    "latency_ms": 22852.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -928,13 +928,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "* Scope: Average resolution hours by customer loyalty tier\n* No data is available, as the requested field is not available in the schema."
+    "final_answer": "* The requested field is not available in the schema.\n* No data is available to calculate average resolution hours by customer loyalty tier."
   },
   {
     "run": 2,
     "id": "b12_edge_ambiguous_best_team",
     "category": "edge",
-    "latency_ms": 8932.7,
+    "latency_ms": 19894.3,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -944,7 +944,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -959,17 +959,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using resolution_hours and csat_score as performance metrics\nSELECT agent_team, ROUND(AVG(csat_score), 2) AS avg_csat, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY avg_csat DESC, avg_resolution_hours ASC\nLIMIT 1",
+    "sql_query": "SELECT agent_team, ROUND(AVG(csat_score), 2) AS avg_csats, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours FROM blind_support_tickets GROUP BY agent_team ORDER BY avg_csats DESC, avg_resolution_hours ASC LIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Assumption: using resolution_hours and csat_score as performance metrics.\n\nFor the support tickets scope (grouped by agent team), the top-performing agent team is:\n* **Agent Team:** Billing\n* **Average CSAT Score:** 3.87\n* **Average Resolution Hours:** 17.17"
+    "final_answer": "Based on the data, here are the key insights regarding the best-performing agent team:\n\n* **Top Performing Team:** The Billing team achieved the highest average CSAT score of 3.87 alongside an average resolution time of 17.17 hours."
   },
   {
     "run": 3,
     "id": "b01_sql_avg_resolution_by_priority",
     "category": "sql",
-    "latency_ms": 7396.2,
+    "latency_ms": 5931.2,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -994,17 +994,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT priority, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours\nFROM blind_support_tickets\nGROUP BY priority",
+    "sql_query": "SELECT priority, ROUND(AVG(resolution_hours), 2) AS average_resolution_hours\nFROM blind_support_tickets\nGROUP BY priority",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the global scope (all support tickets across all priorities):\n\n* **Critical**: Average resolution time is 3.44 hours.\n* **High**: Average resolution time is 8.09 hours.\n* **Medium**: Average resolution time is 17.26 hours.\n* **Low**: Average resolution time is 36.88 hours."
+    "final_answer": "Here are the average resolution hours for each support ticket priority level:\n\n* **Critical**: 3.44 hours\n* **High**: 8.09 hours\n* **Medium**: 17.26 hours\n* **Low**: 36.88 hours"
   },
   {
     "run": 3,
     "id": "b02_sql_billing_total_refund",
     "category": "sql",
-    "latency_ms": 6757.5,
+    "latency_ms": 4123.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1033,13 +1033,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the Billing team scope:\n* Total refund amount: $81,294.28\n\n* **Key Insights:**\n  * The total refund amount processed by the Billing team is precisely $81,294.28 based on the executed query results.\n* **Recommended Actions:**\n  * Review the individual support tickets associated with the Billing team to identify primary drivers for the $81,294.28 in refunds.\n  * Implement targeted quality assurance or process improvements for the Billing team to reduce high-value refund occurrences."
+    "final_answer": "* The total refund amount for the Billing team is 81294.28."
   },
   {
     "run": 3,
     "id": "b03_sql_tickets_opened_2025",
     "category": "sql",
-    "latency_ms": 3270.7,
+    "latency_ms": 4307.7,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1064,17 +1064,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using opened_at\nSELECT COUNT(*) AS ticket_count\nFROM blind_support_tickets\nWHERE opened_at LIKE '2025%'",
+    "sql_query": "-- assumption: using opened_at\nSELECT COUNT(*) AS total_tickets\nFROM blind_support_tickets\nWHERE strftime('%Y', opened_at) = '2025'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Support tickets opened in 2025.\n\n* Total support tickets opened in 2025: 212"
+    "final_answer": "* Assumption: using opened_at\n* There were 212 support tickets opened in 2025."
   },
   {
     "run": 3,
     "id": "b04_sql_escalated_rate_by_channel",
     "category": "sql",
-    "latency_ms": 7708.7,
+    "latency_ms": 5974.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1099,17 +1099,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT channel, ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_escalated FROM blind_support_tickets GROUP BY channel",
+    "sql_query": "SELECT \n    channel,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Escalated' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_escalated\nFROM blind_support_tickets\nGROUP BY channel",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope applies to the entire dataset of blind support tickets across all channels.\n\n* **Chat:** 12.50% of tickets are in Escalated status.\n* **Email:** 13.33% of tickets are in Escalated status.\n* **Phone:** 18.06% of tickets are in Escalated status.\n* **Portal:** 15.38% of tickets are in Escalated status.\n\n**Recommended Actions:**\n* Investigate the Phone channel further, as it currently exhibits the highest percentage of escalated tickets at 18.06%.\n* Review Chat support processes and agent training, which maintains the lowest escalation rate at 12.50%."
+    "final_answer": "Here is the breakdown of the percentage of tickets in Escalated status for each support channel, based on the complete list of 4 rows:\n\n* **Chat:** 12.50%\n* **Email:** 13.33%\n* **Phone:** 18.06%\n* **Portal:** 15.38%"
   },
   {
     "run": 3,
     "id": "b05_chart_tickets_by_team_bar",
     "category": "chart",
-    "latency_ms": 10840.0,
+    "latency_ms": 9947.2,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -1134,17 +1134,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_tickets\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_tickets DESC",
+    "sql_query": "SELECT agent_team, COUNT(ticket_id) AS total_ticket_count\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY total_ticket_count DESC",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to all agent teams (Logistics, Billing, Technical, and Account) across the entire support tickets dataset.\n\n* Logistics: 114 total tickets\n* Billing: 108 total tickets\n* Technical: 89 total tickets\n* Account: 89 total tickets"
+    "final_answer": "Here are the total ticket counts by agent team:\n\n* Logistics: 114 tickets\n* Billing: 108 tickets\n* Technical: 89 tickets\n* Account: 89 tickets\n\n**Recommended Actions:**\n* Review workload distribution across teams, as Logistics and Billing handle higher volumes compared to Technical and Account teams.\n* Assess staffing levels for the Logistics and Billing teams to ensure response times remain optimal."
   },
   {
     "run": 3,
     "id": "b06_rag_refund_approval_limit",
     "category": "rag_policy",
-    "latency_ms": 5741.7,
+    "latency_ms": 32802.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1194,13 +1194,13 @@
         "similarity": 0.1757
       }
     ],
-    "final_answer": "Scope: Customer support refund approval limits based on the uploaded support handbook ([Blind_Support_Handbook.pdf - Page 1]).\n\n* Frontline support agents may approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf - Page 1].\n* Team Leads may approve refunds above $250 and up to $1500 [Blind_Support_Handbook.pdf - Page 1]."
+    "final_answer": "Based on the Customer Support Operations Handbook (2026) [Blind_Support_Handbook.pdf], here are the refund approval limits:\n\n* **Frontline support agents:** May approve customer refunds up to $250 without supervisor sign-off [Blind_Support_Handbook.pdf].\n* **Team Leads:** May approve refunds above $250 and up to $1,500 [Blind_Support_Handbook.pdf]."
   },
   {
     "run": 3,
     "id": "b07_rag_csat_target",
     "category": "rag_policy",
-    "latency_ms": 8289.1,
+    "latency_ms": 13473.0,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1250,13 +1250,13 @@
         "similarity": 0.1136
       }
     ],
-    "final_answer": "Scope: All support teams [Blind_Support_Handbook.pdf - Page 2].\n\n* Every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf - Page 2].\n* Any team whose monthly average CSAT drops below 4.30 enters a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf - Page 2]."
+    "final_answer": "* Every support team must maintain a monthly minimum CSAT target of 4.30 out of 5.00 [Blind_Support_Handbook.pdf].\n* Any team whose monthly average CSAT drops below 4.30 enters a mandatory bi-weekly coaching review [Blind_Support_Handbook.pdf]."
   },
   {
     "run": 3,
     "id": "b08_rag_weekend_coverage",
     "category": "rag_policy",
-    "latency_ms": 13782.7,
+    "latency_ms": 2631.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1306,13 +1306,13 @@
         "similarity": 0.3255
       }
     ],
-    "final_answer": "Based on the Customer Support Operations Handbook (2026), support queues are staffed on weekends with the following schedule:\n\n* On Saturdays and Sundays, only Email and Portal queues are staffed for Critical and High severity tickets between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf]."
+    "final_answer": "According to the Customer Support Operations Handbook (2026), support queues are staffed on weekends with the following guidelines:\n\n* **Queue Availability:** On Saturdays and Sundays, only Email and Portal queues are staffed [Blind_Support_Handbook.pdf - Page 2].\n* **Ticket Severity:** Weekend staffing is dedicated exclusively to Critical and High severity tickets [Blind_Support_Handbook.pdf - Page 2].\n* **Operating Hours:** Weekend operations run between 09:00 and 17:00 UTC [Blind_Support_Handbook.pdf - Page 2]."
   },
   {
     "run": 3,
     "id": "b09_abstain_tuition_reimbursement",
     "category": "abstain",
-    "latency_ms": 2917.6,
+    "latency_ms": 3122.3,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1347,7 +1347,7 @@
     "run": 3,
     "id": "b10_abstain_laptop_refresh_cycle",
     "category": "abstain",
-    "latency_ms": 4402.5,
+    "latency_ms": 3809.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1376,13 +1376,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain information regarding the corporate laptop hardware refresh cycle (the policy documents search returned no matching content)."
+    "final_answer": "The currently uploaded documents do not contain information regarding the corporate laptop hardware refresh cycle."
   },
   {
     "run": 3,
     "id": "b11_edge_missing_customer_tier",
     "category": "edge",
-    "latency_ms": 13938.4,
+    "latency_ms": 5005.2,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1417,7 +1417,7 @@
     "run": 3,
     "id": "b12_edge_ambiguous_best_team",
     "category": "edge",
-    "latency_ms": 17523.6,
+    "latency_ms": 5391.1,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -1427,7 +1427,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -1442,10 +1442,10 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using csat_score for performance and resolution_hours for speed\nSELECT \n    agent_team,\n    ROUND(AVG(csat_score), 2) AS avg_csat_score,\n    ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours,\n    ROUND(100.0 * SUM(CASE WHEN status = 'Resolved' THEN 1.0 ELSE 0.0 END) / COUNT(*), 2) AS resolution_rate\nFROM blind_support_tickets\nGROUP BY agent_team\nORDER BY avg_csat_score DESC, avg_resolution_hours ASC\nLIMIT 1",
+    "sql_query": "SELECT agent_team, ROUND(AVG(csat_score), 2) AS avg_csat_score, ROUND(AVG(resolution_hours), 2) AS avg_resolution_hours FROM blind_support_tickets GROUP BY agent_team ORDER BY avg_csat_score DESC, avg_resolution_hours ASC LIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "-- assumption: using csat_score for performance and resolution_hours for speed\n\nThe numbers below apply to the following scope: blind support tickets grouped by agent team, showing the top-performing team based on highest average CSAT score and lowest average resolution hours.\n\n* The currently uploaded documents do not contain information regarding agent team performance or metrics.\n* **Top-Performing Agent Team:** Billing\n* **Average CSAT Score:** 3.87\n* **Average Resolution Hours:** 17.17\n* **Resolution Rate:** 59.26%"
+    "final_answer": "* Based on the average CSAT score and resolution hours, the **Billing** agent team is performing best with an average CSAT score of 3.87 and an average resolution time of 17.17 hours."
   }
 ]

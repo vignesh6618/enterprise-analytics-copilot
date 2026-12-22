@@ -116,6 +116,8 @@ User Question: {q_text}
 {ml_context}{write_note}{chart_note}"""
 
     response = _clean_answer(invoke_text(llm, prompt, temperature=0.0))
+    if state.get("contains_write_request") and "read-only" not in response[:300].lower():
+        response = "This copilot is read-only and cannot modify data. Here is the read-only part of your request:\n\n" + response
     elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
     traces = list(state.get("trace_steps") or [])
     traces.append({

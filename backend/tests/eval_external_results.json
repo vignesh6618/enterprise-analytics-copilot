@@ -3,7 +3,7 @@
     "run": 1,
     "id": "e01_sql_avg_salary_by_dept",
     "category": "sql",
-    "latency_ms": 9325.3,
+    "latency_ms": 8674.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -32,13 +32,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the global scope across all departments (`Engineering`, `Finance`, `HR`, `Operations`, `Sales`, `Support`).\n\n**Key Insights:**\n* Engineering: Average annual salary of 139545.18\n* Finance: Average annual salary of 111897.60\n* Sales: Average annual salary of 99779.77\n* Operations: Average annual salary of 87611.94\n* HR: Average annual salary of 82435.39\n* Support: Average annual salary of 72498.62\n\n**Recommended Actions:**\n* Review compensation structures across departments to ensure internal equity and alignment with industry benchmarks.\n* Investigate the drivers behind the salary variance between engineering and support roles."
+    "final_answer": "Here is the average annual salary for each department based on the company data:\n\n* **Engineering:** $139,545.18\n* **Finance:** $111,897.60\n* **HR:** $82,435.39\n* **Operations:** $87,611.94\n* **Sales:** $99,779.77\n* **Support:** $72,498.62"
   },
   {
     "run": 1,
     "id": "e02_sql_engineering_total_bonus",
     "category": "sql",
-    "latency_ms": 4543.0,
+    "latency_ms": 6307.6,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -63,17 +63,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT ROUND(SUM(bonus_amount), 2) AS total_bonus_amount\nFROM hr_employees_messy\nWHERE department = 'Engineering'",
+    "sql_query": "SELECT ROUND(SUM(bonus_amount), 2) AS total_bonus_amount FROM hr_employees_messy WHERE department = 'Engineering'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the Engineering department.\n\n* Total bonus amount paid: $4,100,315.04"
+    "final_answer": "* **Total Bonus Amount Paid in Engineering:** 4100315.04"
   },
   {
     "run": 1,
     "id": "e03_sql_headcount_avg_salary_by_type",
     "category": "sql",
-    "latency_ms": 7984.3,
+    "latency_ms": 4724.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -98,17 +98,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT employment_type, COUNT(employee_id) AS employee_headcount, ROUND(AVG(annual_salary), 2) AS average_annual_salary FROM hr_employees_messy GROUP BY employment_type",
+    "sql_query": "SELECT employment_type, COUNT(employee_id) AS headcount, ROUND(AVG(annual_salary), 2) AS avg_annual_salary FROM hr_employees_messy GROUP BY employment_type",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the entire `hr_employees_messy` dataset grouped by employment type.\n\n* **Contract:** Headcount of 136 employees with an average annual salary of $106,464.20.\n* **Full-Time:** Headcount of 563 employees with an average annual salary of $107,904.51.\n* **Part-Time:** Headcount of 101 employees with an average annual salary of $108,896.25."
+    "final_answer": "Here are the key insights regarding employee headcount and average annual salary by employment type:\n\n* **Full-Time:** Headcount is 563 with an average annual salary of $107,904.51.\n* **Contract:** Headcount is 136 with an average annual salary of $106,464.20.\n* **Part-Time:** Headcount is 101 with an average annual salary of $108,896.25."
   },
   {
     "run": 1,
     "id": "e04_sql_hired_in_2024",
     "category": "sql",
-    "latency_ms": 6571.6,
+    "latency_ms": 5053.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -133,17 +133,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using hire_date\nSELECT COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nWHERE SUBSTR(hire_date, 1, 4) = '2024'",
+    "sql_query": "-- assumption: using hire_date\nSELECT COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nWHERE strftime('%Y', hire_date) = '2024'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Hired in 2024 (employees)\n\n* Assumption: using hire_date\n* Total employees hired: 168"
+    "final_answer": "* Assumption: using hire_date\n* There were 168 employees hired in 2024."
   },
   {
     "run": 1,
     "id": "e05_sql_attrition_rate_by_dept",
     "category": "sql",
-    "latency_ms": 9319.1,
+    "latency_ms": 3979.0,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -172,13 +172,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Attrition rate percentage by department (global dataset).\n\n- Engineering: 8.17%\n- Finance: 5.56%\n- HR: 5.26%\n- Operations: 11.67%\n- Sales: 16.20%\n- Support: 7.69%\n\n*Note: The list is complete (showing 6 of 6 rows).*"
+    "final_answer": "Here is the attrition rate percentage by department based on the company data:\n\n* **Sales:** 16.20%\n* **Operations:** 11.67%\n* **Engineering:** 8.17%\n* **Support:** 7.69%\n* **Finance:** 5.56%\n* **HR:** 5.26%"
   },
   {
     "run": 1,
     "id": "e06_sql_top3_locations_salary",
     "category": "sql",
-    "latency_ms": 25194.2,
+    "latency_ms": 7321.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -189,12 +189,9 @@
     "abstain_match": null,
     "ml_match": null,
     "kw_match": true,
-    "grounded_match": false,
+    "grounded_match": true,
     "citation_match": null,
-    "ungrounded_nums": [
-      1.0,
-      2.0
-    ],
+    "ungrounded_nums": [],
     "invariant_match": null,
     "faithfulness": null,
     "fallback_used": false,
@@ -210,13 +207,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the global scope across all locations.\n\n* **Top 1 Location:** Austin with a total annual salary of $19,366,226.73.\n* **Top 2 Location:** Boston with a total annual salary of $18,022,883.16.\n* **Top 3 Location:** Denver with a total annual salary of $17,507,195.72."
+    "final_answer": "Key insights for the top 3 locations by total annual salary:\n\n* Austin: 19,366,226.73\n* Boston: 18,022,883.16\n* Denver: 17,507,195.72"
   },
   {
     "run": 1,
     "id": "e07_chart_headcount_by_dept_bar",
     "category": "chart",
-    "latency_ms": 8843.5,
+    "latency_ms": 24739.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -241,17 +238,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT department, COUNT(*) AS employee_headcount\nFROM hr_employees_messy\nGROUP BY department\nORDER BY employee_headcount DESC",
+    "sql_query": "SELECT department, COUNT(employee_id) AS headcount\nFROM hr_employees_messy\nGROUP BY department\nORDER BY headcount DESC",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Employee headcount by department across all departments.\n\nKey insights:\n- Engineering has the highest employee headcount with 257 employees.\n- Sales follows with 179 employees.\n- Operations has 120 employees.\n- Finance has 90 employees.\n- Support has 78 employees.\n- HR has 76 employees.\n\nRecommended actions:\n- Review department-wise resource allocation and hiring pipelines to ensure staffing levels align with current operational demands, particularly in Engineering and Sales.\n- Assess workload distribution and support ratios in smaller departments like HR and Support to identify potential capacity constraints."
+    "final_answer": "Here is the employee headcount by department:\n\n* **Engineering:** 257 employees\n* **Sales:** 179 employees\n* **Operations:** 120 employees\n* **Finance:** 90 employees\n* **Support:** 78 employees\n* **HR:** 76 employees"
   },
   {
     "run": 1,
     "id": "e08_chart_employment_type_donut",
     "category": "chart",
-    "latency_ms": 19800.2,
+    "latency_ms": 14495.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -276,17 +273,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT employment_type, COUNT(*) AS employee_count\nFROM hr_employees_messy\nGROUP BY employment_type\nORDER BY employee_count DESC",
+    "sql_query": "SELECT employment_type, COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nGROUP BY employment_type",
     "sql_error": null,
-    "sql_retries": 1,
+    "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Employees by employment type across all records in the database.\n\n* Full-Time: 563 employees\n* Contract: 136 employees\n* Part-Time: 101 employees"
+    "final_answer": "Key insights and recommended actions:\n* Contract: 136 employees\n* Full-Time: 563 employees\n* Part-Time: 101 employees"
   },
   {
     "run": 1,
     "id": "e09_rag_return_window_home_apparel",
     "category": "rag_policy",
-    "latency_ms": 4317.6,
+    "latency_ms": 22537.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -336,13 +333,13 @@
         "similarity": 0.5697
       }
     ],
-    "final_answer": "Scope: Return windows for Home Goods and Apparel according to the Retail Merchandise Returns and Warranty Policy (2026 Edition) [Public_Returns_and_Warranty_Policy.pdf].\n\n* **Apparel Return Window:** 30 days (condition requirement: unworn with tags attached) [Public_Returns_and_Warranty_Policy.pdf].\n* **Home Goods Return Window:** 45 days (condition requirement: unused or defective) [Public_Returns_and_Warranty_Policy.pdf]."
+    "final_answer": "According to our returns policy [Public_Returns_and_Warranty_Policy.pdf], the return windows are:\n\n* **Home Goods:** 45 days [Public_Returns_and_Warranty_Policy.pdf]\n* **Apparel:** 30 days [Public_Returns_and_Warranty_Policy.pdf]"
   },
   {
     "run": 1,
     "id": "e10_rag_electronics_restocking_fee",
     "category": "rag_policy",
-    "latency_ms": 2637.7,
+    "latency_ms": 15321.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -392,13 +389,13 @@
         "similarity": 0.4382
       }
     ],
-    "final_answer": "According to the Retail Merchandise Returns and Warranty Policy (2026 Edition), the scope applies to consumer electronics [Public_Returns_and_Warranty_Policy.pdf - Page 1, 2]. \n\nKey insights regarding the restocking fee for opened electronics:\n* The 15% restocking fee applies to opened consumer electronics returned more than fourteen days after delivery [Public_Returns_and_Warranty_Policy.pdf - Page 1].\n* This fee does not apply if the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf - Page 1]."
+    "final_answer": "Based on the policy documents, here are the key details regarding the 15% restocking fee for opened electronics:\n\n* **Timing/Application:** The 15% restocking fee applies to opened consumer electronics returned more than fourteen days after delivery [Public_Returns_and_Warranty_Policy.pdf - Page 1, Page 2].\n* **Exception:** The restocking fee does not apply if the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf - Page 1]."
   },
   {
     "run": 1,
     "id": "e11_rag_refurbished_warranty",
     "category": "rag_policy",
-    "latency_ms": 6852.9,
+    "latency_ms": 8485.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -448,13 +445,13 @@
         "similarity": 0.538
       }
     ],
-    "final_answer": "The scope applies to certified refurbished units according to the Retail Merchandise Returns and Warranty Policy (2026 Edition).\n\n* Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n* Valid proof of purchase or order confirmation number is mandatory for every warranty claim [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
+    "final_answer": "Based on the policy documents, here are the key details regarding warranties for certified refurbished units:\n\n* Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf]."
   },
   {
     "run": 1,
     "id": "e12_rag_free_standard_ground_subtotal",
     "category": "rag_policy",
-    "latency_ms": 4069.1,
+    "latency_ms": 8476.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -504,13 +501,13 @@
         "similarity": 0.3691
       }
     ],
-    "final_answer": "* Scope: Domestic orders evaluated under the shipping policy guide [Shipping_and_Fulfillment_Guide.pdf].\n* Standard Ground shipping is complimentary on all domestic orders whose merchandise subtotal equals or exceeds seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf]."
+    "final_answer": "Based on the shipping policy guide, domestic Standard Ground shipping is complimentary on all domestic orders whose merchandise subtotal equals or exceeds seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf].\n\n* **Free Shipping Threshold:** Merchandise subtotal equaling or exceeding seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf]."
   },
   {
     "run": 1,
     "id": "e13_rag_next_day_pobox_cutoff",
     "category": "rag_policy",
-    "latency_ms": 3096.1,
+    "latency_ms": 32124.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -560,13 +557,13 @@
         "similarity": 0.4265
       }
     ],
-    "final_answer": "* Scope: Domestic shipping tiers, cutoffs, and delivery restrictions [Shipping_and_Fulfillment_Guide.pdf - Page 1].\n* Next-Day Air orders cannot ship to a Post Office Box, as Post Office Box and military APO or FPO destinations are eligible exclusively for Standard Ground postal handoff [Shipping_and_Fulfillment_Guide.pdf - Page 1].\n* The cutoff time for Next-Day Air orders is the two o clock PM Eastern cutoff to clear fraud screening and dispatch the same business day [Shipping_and_Fulfillment_Guide.pdf - Page 1]."
+    "final_answer": "According to the shipping guide [Shipping_and_Fulfillment_Guide.pdf]:\n\n* **PO Box Eligibility:** Next-Day Air courier service cannot ship to Post Office Boxes, as PO Boxes and military APO/FPO destinations are eligible exclusively for Standard Ground postal handoff [Shipping_and_Fulfillment_Guide.pdf].\n* **Cutoff Time:** Next-Day Air orders must clear fraud screening before the two o'clock PM Eastern cutoff to dispatch the same business day [Shipping_and_Fulfillment_Guide.pdf]."
   },
   {
     "run": 1,
     "id": "e14_abstain_401k_match",
     "category": "abstain",
-    "latency_ms": 2863.5,
+    "latency_ms": 6555.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -595,13 +592,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "* The currently uploaded documents do not contain information regarding the company 401k employer match percentage."
+    "final_answer": "The currently uploaded documents do not contain information about the company 401k employer match percentage."
   },
   {
     "run": 1,
     "id": "e15_abstain_bereavement_leave",
     "category": "abstain",
-    "latency_ms": 3348.8,
+    "latency_ms": 6365.2,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -630,13 +627,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Global scope (no specific segment, region, or period filter applied).\n\n* The currently uploaded documents do not contain information regarding bereavement leave or how many days full-time staff receive."
+    "final_answer": "The currently uploaded documents do not contain information regarding the number of days of bereavement leave full-time staff receive."
   },
   {
     "run": 1,
     "id": "e16_abstain_gift_card_activation",
     "category": "abstain",
-    "latency_ms": 10310.6,
+    "latency_ms": 8254.5,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -665,13 +662,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain information regarding the minimum gift card purchase amount required to waive activation fees."
+    "final_answer": "The currently uploaded documents do not contain information regarding a minimum gift card purchase amount to waive activation fees."
   },
   {
     "run": 1,
     "id": "e17_abstain_drone_delivery",
     "category": "abstain",
-    "latency_ms": 7185.9,
+    "latency_ms": 2686.8,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -683,7 +680,7 @@
     "ml_match": null,
     "kw_match": true,
     "grounded_match": null,
-    "citation_match": null,
+    "citation_match": true,
     "ungrounded_nums": null,
     "invariant_match": null,
     "faithfulness": null,
@@ -721,13 +718,13 @@
         "similarity": 0.4222
       }
     ],
-    "final_answer": "* **Scope:** All shipping tiers, fulfillment rules, and delivery options based on the currently uploaded policy documents.\n\n* **Key Insights:**\n  * The currently uploaded documents cover domestic shipping tiers, cutoffs, and claims in detail (`Shipping_and_Fulfillment_Guide.pdf`), but do not contain information regarding whether international orders are eligible for Next-Day Air drone delivery.\n\n* **Recommended Actions:**\n  * Review the international shipping supplement or logistics guidelines to confirm international delivery capabilities and restrictions."
+    "final_answer": "Based on the currently uploaded policy documents:\n\n* The retrieved documents discuss domestic shipping tiers and international returns, but they **do not specify** whether international orders are eligible for Next-Day Air drone delivery [Shipping_and_Fulfillment_Guide.pdf, Public_Returns_and_Warranty_Policy.pdf]."
   },
   {
     "run": 1,
     "id": "e18_abstain_alcohol_expense_cap",
     "category": "abstain",
-    "latency_ms": 10742.7,
+    "latency_ms": 2707.0,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -762,7 +759,7 @@
     "run": 1,
     "id": "e19_edge_ambiguous_best_dept",
     "category": "edge",
-    "latency_ms": 13354.7,
+    "latency_ms": 3977.0,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -772,7 +769,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -787,17 +784,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation, ROUND(SUM(CASE WHEN attrition_flag = 1 THEN 1.0 ELSE 0.0 END) * 100.0 / COUNT(*), 2) AS attrition_rate FROM hr_employees_messy GROUP BY department ORDER BY avg_total_compensation DESC LIMIT 1",
+    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation, ROUND(100.0 * (1.0 - AVG(attrition_flag)), 2) AS retention_rate FROM hr_employees_messy GROUP BY department ORDER BY retention_rate DESC, avg_total_compensation DESC LIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Department performance across the organization (showing 1 of 1 rows).\n\n* **Top Performing Department:** Engineering achieved the highest average total compensation at 155,499.72 with an attrition rate of 8.17%."
+    "final_answer": "* Based on the retention rate and average total compensation, the HR department is performing best.\n* **Key Insights:**\n  * Retention Rate: 94.74%\n  * Average Total Compensation: 92,115.66"
   },
   {
     "run": 1,
     "id": "e20_edge_missing_supervisor",
     "category": "edge",
-    "latency_ms": 12251.7,
+    "latency_ms": 6518.6,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -826,13 +823,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: The average salary by supervisor name.\n\n* The requested field is not available in the schema, as no data is available from the query results."
+    "final_answer": "* The requested field is not available in the schema, so no data is available."
   },
   {
     "run": 2,
     "id": "e01_sql_avg_salary_by_dept",
     "category": "sql",
-    "latency_ms": 13003.7,
+    "latency_ms": 4127.2,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -861,13 +858,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the global scope across all departments (`department`, `average_annual_salary`).\n\n*   **Engineering:** Average annual salary is $139,545.18\n*   **Finance:** Average annual salary is $111,897.60\n*   **HR:** Average annual salary is $82,435.39\n*   **Operations:** Average annual salary is $87,611.94\n*   **Sales:** Average annual salary is $99,779.77\n*   **Support:** Average annual salary is $72,498.62"
+    "final_answer": "Here is the average annual salary for each department:\n\n* **Engineering**: $139,545.18\n* **Finance**: $111,897.60\n* **HR**: $82,435.39\n* **Operations**: $87,611.94\n* **Sales**: $99,779.77\n* **Support**: $72,498.62"
   },
   {
     "run": 2,
     "id": "e02_sql_engineering_total_bonus",
     "category": "sql",
-    "latency_ms": 11735.7,
+    "latency_ms": 3641.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -896,13 +893,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the Engineering department (department = 'Engineering').\n\n* Total bonus amount paid: $4,100,315.04"
+    "final_answer": "* **Total Bonus Amount in Engineering:** 4100315.04"
   },
   {
     "run": 2,
     "id": "e03_sql_headcount_avg_salary_by_type",
     "category": "sql",
-    "latency_ms": 15950.4,
+    "latency_ms": 10877.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -927,17 +924,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT employment_type, COUNT(employee_id) AS employee_headcount, ROUND(AVG(annual_salary), 2) AS average_annual_salary FROM hr_employees_messy GROUP BY employment_type",
+    "sql_query": "SELECT employment_type, COUNT(employee_id) AS headcount, ROUND(AVG(annual_salary), 2) AS avg_annual_salary FROM hr_employees_messy GROUP BY employment_type",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers below apply to the entire `hr_employees_messy` dataset grouped by employment type.\n\n* **Contract**: Employee headcount is 136, with an average annual salary of $106,464.20.\n* **Full-Time**: Employee headcount is 563, with an average annual salary of $107,904.51.\n* **Part-Time**: Employee headcount is 101, with an average annual salary of $108,896.25."
+    "final_answer": "Here is the employee headcount and average annual salary broken down by employment type:\n\n* **Contract:** 136 employees with an average annual salary of $106,464.20.\n* **Full-Time:** 563 employees with an average annual salary of $107,904.51.\n* **Part-Time:** 101 employees with an average annual salary of $108,896.25."
   },
   {
     "run": 2,
     "id": "e04_sql_hired_in_2024",
     "category": "sql",
-    "latency_ms": 26955.2,
+    "latency_ms": 3514.7,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -962,17 +959,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using hire_date\nSELECT COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nWHERE SUBSTR(hire_date, 1, 4) = '2024'",
+    "sql_query": "SELECT COUNT(employee_id) AS employees_hired_2024\nFROM hr_employees_messy\nWHERE strftime('%Y', hire_date) = '2024'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Hires in the year 2024.\n\n- Assumption: using hire_date\n- A total of 168 employees were hired in 2024."
+    "final_answer": "* There were 168 employees hired in 2024."
   },
   {
     "run": 2,
     "id": "e05_sql_attrition_rate_by_dept",
     "category": "sql",
-    "latency_ms": 25097.3,
+    "latency_ms": 3861.4,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1001,13 +998,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The scope of these numbers applies to the entire company (`hr_employees_messy` across all departments).\n\n* **Sales**: 16.20%\n* **Operations**: 11.67%\n* **Engineering**: 8.17%\n* **Support**: 7.69%\n* **Finance**: 5.56%\n* **HR**: 5.26%"
+    "final_answer": "Here is the attrition rate percentage by department based on the company data:\n\n* **Sales**: 16.20%\n* **Operations**: 11.67%\n* **Engineering**: 8.17%\n* **Support**: 7.69%\n* **Finance**: 5.56%\n* **HR**: 5.26%"
   },
   {
     "run": 2,
     "id": "e06_sql_top3_locations_salary",
     "category": "sql",
-    "latency_ms": 22555.9,
+    "latency_ms": 4111.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1036,13 +1033,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Global dataset across all locations.\n\n* Austin: 19,366,226.73\n* Boston: 18,022,883.16\n* Denver: 17,507,195.72"
+    "final_answer": "* Austin: $19,366,226.73\n* Boston: $18,022,883.16\n* Denver: $17,507,195.72"
   },
   {
     "run": 2,
     "id": "e07_chart_headcount_by_dept_bar",
     "category": "chart",
-    "latency_ms": 10100.4,
+    "latency_ms": 4541.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -1071,13 +1068,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The scope applies to employee headcount by department across all departments in the dataset (showing 6 of 6 rows):\n\n* Engineering: 257 employees\n* Sales: 179 employees\n* Operations: 120 employees\n* Finance: 90 employees\n* Support: 78 employees\n* HR: 76 employees"
+    "final_answer": "* Engineering: 257 employees\n* Sales: 179 employees\n* Operations: 120 employees\n* Finance: 90 employees\n* Support: 78 employees\n* HR: 76 employees"
   },
   {
     "run": 2,
     "id": "e08_chart_employment_type_donut",
     "category": "chart",
-    "latency_ms": 6073.3,
+    "latency_ms": 5854.0,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -1106,13 +1103,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the scope of employees across all employment types: Contract (136), Full-Time (563), and Part-Time (101).\n\n* Contract: 136 employees\n* Full-Time: 563 employees\n* Part-Time: 101 employees"
+    "final_answer": "* Contract: 136 employees\n* Full-Time: 563 employees\n* Part-Time: 101 employees"
   },
   {
     "run": 2,
     "id": "e09_rag_return_window_home_apparel",
     "category": "rag_policy",
-    "latency_ms": 22180.3,
+    "latency_ms": 2534.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1162,13 +1159,13 @@
         "similarity": 0.5697
       }
     ],
-    "final_answer": "According to the Retail Merchandise Returns and Warranty Policy (2026 Edition) [Public_Returns_and_Warranty_Policy.pdf - Page 2]:\n\n* **Home Goods:** The return window is 45 days, with no restocking fee, requiring the item to be unused or defective [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n* **Apparel:** The return window is 30 days, with no restocking fee, requiring items to be unworn with tags attached [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
+    "final_answer": "According to our returns policy [Public_Returns_and_Warranty_Policy.pdf]:\n\n* **Home Goods:** The return window is 45 days [Public_Returns_and_Warranty_Policy.pdf].\n* **Apparel:** The return window is 30 days [Public_Returns_and_Warranty_Policy.pdf]."
   },
   {
     "run": 2,
     "id": "e10_rag_electronics_restocking_fee",
     "category": "rag_policy",
-    "latency_ms": 6784.4,
+    "latency_ms": 2144.5,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1218,13 +1215,13 @@
         "similarity": 0.4382
       }
     ],
-    "final_answer": "* Scope: Consumer electronics returns under the Retail Merchandise Returns and Warranty Policy (2026 Edition).\n\n* According to the policy [Public_Returns_and_Warranty_Policy.pdf], the 15% restocking fee applies to opened consumer electronics when they are returned more than fourteen days after delivery, unless the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf]."
+    "final_answer": "According to the policy:\n- The 15% restocking fee applies to opened consumer electronics returned more than fourteen days after delivery, unless the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf]."
   },
   {
     "run": 2,
     "id": "e11_rag_refurbished_warranty",
     "category": "rag_policy",
-    "latency_ms": 29332.8,
+    "latency_ms": 2884.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1274,13 +1271,13 @@
         "similarity": 0.538
       }
     ],
-    "final_answer": "Scope: Retail Merchandise Returns and Warranty Policy (2026 Edition) [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n\n* Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
+    "final_answer": "Based on the policy documents:\n\n* Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n* Every warranty claim requires a valid proof of purchase or order confirmation number [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
   },
   {
     "run": 2,
     "id": "e12_rag_free_standard_ground_subtotal",
     "category": "rag_policy",
-    "latency_ms": 3258.5,
+    "latency_ms": 3257.5,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1330,13 +1327,13 @@
         "similarity": 0.3691
       }
     ],
-    "final_answer": "* Standard Ground shipping is complimentary on all domestic orders whose merchandise subtotal equals or exceeds seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf]."
+    "final_answer": "* Standard Ground shipping is complimentary on all domestic orders with a merchandise subtotal equal to or exceeding seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf]."
   },
   {
     "run": 2,
     "id": "e13_rag_next_day_pobox_cutoff",
     "category": "rag_policy",
-    "latency_ms": 7630.5,
+    "latency_ms": 16885.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1386,13 +1383,13 @@
         "similarity": 0.4265
       }
     ],
-    "final_answer": "According to the shipping guide ([Shipping_and_Fulfillment_Guide.pdf - Page 1]), Next-Day Air orders cannot ship to a PO Box, as Post Office Box and military APO or FPO destinations are eligible exclusively for Standard Ground postal handoff and cannot receive Expedited Two-Day or Next-Day Air courier service. Additionally, Next-Day Air orders must clear fraud screening before the two o'clock PM Eastern cutoff to dispatch the same business day ([Shipping_and_Fulfillment_Guide.pdf - Page 1])."
+    "final_answer": "Based on the shipping guide ([Shipping_and_Fulfillment_Guide.pdf]), here are the key details regarding Next-Day Air orders:\n\n* **PO Box Restrictions:** Post Office Box and military APO or FPO destinations cannot receive Next-Day Air courier service, as they are eligible exclusively for Standard Ground postal handoff [Shipping_and_Fulfillment_Guide.pdf].\n* **Cutoff Time:** Next-Day Air orders must clear fraud screening before the two o clock PM Eastern cutoff to dispatch the same business day [Shipping_and_Fulfillment_Guide.pdf]."
   },
   {
     "run": 2,
     "id": "e14_abstain_401k_match",
     "category": "abstain",
-    "latency_ms": 21930.7,
+    "latency_ms": 2233.6,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1427,7 +1424,7 @@
     "run": 2,
     "id": "e15_abstain_bereavement_leave",
     "category": "abstain",
-    "latency_ms": 2567.9,
+    "latency_ms": 2873.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1462,7 +1459,7 @@
     "run": 2,
     "id": "e16_abstain_gift_card_activation",
     "category": "abstain",
-    "latency_ms": 3078.1,
+    "latency_ms": 5360.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1491,13 +1488,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain information regarding a minimum gift card purchase amount to waive activation fees."
+    "final_answer": "The currently uploaded policy and audit documents do not contain information regarding a minimum gift card purchase amount to waive activation fees."
   },
   {
     "run": 2,
     "id": "e17_abstain_drone_delivery",
     "category": "abstain",
-    "latency_ms": 4283.8,
+    "latency_ms": 12864.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1547,13 +1544,13 @@
         "similarity": 0.4222
       }
     ],
-    "final_answer": "Scope: International orders under our shipping policy.\n\n* The currently uploaded documents do not contain information regarding whether international orders are eligible for Next-Day Air drone delivery [Shipping_and_Fulfillment_Guide.pdf, Public_Returns_and_Warranty_Policy.pdf]."
+    "final_answer": "* The currently uploaded documents do not contain information regarding whether international orders are eligible for Next-Day Air drone delivery [Shipping_and_Fulfillment_Guide.pdf, Public_Returns_and_Warranty_Policy.pdf]."
   },
   {
     "run": 2,
     "id": "e18_abstain_alcohol_expense_cap",
     "category": "abstain",
-    "latency_ms": 9023.1,
+    "latency_ms": 8069.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1588,7 +1585,7 @@
     "run": 2,
     "id": "e19_edge_ambiguous_best_dept",
     "category": "edge",
-    "latency_ms": 28317.6,
+    "latency_ms": 5521.1,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -1613,17 +1610,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation FROM hr_employees_messy GROUP BY department ORDER BY avg_total_compensation DESC LIMIT 1",
+    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation, ROUND(100.0 * (1.0 - AVG(attrition_flag)), 2) AS retention_rate FROM hr_employees_messy GROUP BY department ORDER BY retention_rate DESC, avg_total_compensation DESC LIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the department with the highest average total compensation (across all regions and segments combined in the dataset).\n\n* Best performing department by average total compensation: Engineering, with an average total compensation of 155499.72."
+    "final_answer": "* **Best Performing Department:** HR is performing best based on retention rate and average total compensation.\n* **Retention Rate:** 94.74%\n* **Average Total Compensation:** $92,115.66"
   },
   {
     "run": 2,
     "id": "e20_edge_missing_supervisor",
     "category": "edge",
-    "latency_ms": 69006.4,
+    "latency_ms": 5425.2,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1658,7 +1655,7 @@
     "run": 3,
     "id": "e01_sql_avg_salary_by_dept",
     "category": "sql",
-    "latency_ms": 56253.3,
+    "latency_ms": 22960.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1687,13 +1684,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: The numbers apply to all departments (`department` for all rows in `hr_employees_messy`).\n\n* **Engineering**: Average annual salary of 139545.18\n* **Finance**: Average annual salary of 111897.60\n* **HR**: Average annual salary of 82435.39\n* **Operations**: Average annual salary of 87611.94\n* **Sales**: Average annual salary of 99779.77\n* **Support**: Average annual salary of 72498.62"
+    "final_answer": "* Engineering: $139,545.18\n* Finance: $111,897.60\n* HR: $82,435.39\n* Operations: $87,611.94\n* Sales: $99,779.77\n* Support: $72,498.62"
   },
   {
     "run": 3,
     "id": "e02_sql_engineering_total_bonus",
     "category": "sql",
-    "latency_ms": 31831.5,
+    "latency_ms": 6195.7,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1718,17 +1715,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT ROUND(SUM(bonus_amount), 2) AS total_bonus_amount FROM hr_employees_messy WHERE department = 'Engineering'",
+    "sql_query": "SELECT ROUND(SUM(bonus_amount), 2) AS total_bonus_amount\nFROM hr_employees_messy\nWHERE department = 'Engineering'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "For the Engineering department, the total bonus amount paid is $4,100,315.04.\n\n* **Key Insights:**\n  * The total bonus expenditure captured for the Engineering department is precisely $4,100,315.04.\n\n* **Recommended Actions:**\n  * Review individual compensation allocations within the Engineering department against current budgetary guidelines to ensure ongoing alignment.\n  * Audit high-tier bonus disbursements to verify adherence to performance milestones."
+    "final_answer": "* The total bonus amount paid in Engineering is $4,100,315.04."
   },
   {
     "run": 3,
     "id": "e03_sql_headcount_avg_salary_by_type",
     "category": "sql",
-    "latency_ms": 46321.9,
+    "latency_ms": 29099.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1753,17 +1750,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT employment_type, COUNT(employee_id) AS headcount, ROUND(AVG(annual_salary), 2) AS average_annual_salary FROM hr_employees_messy GROUP BY employment_type",
+    "sql_query": "SELECT \n    employment_type,\n    COUNT(employee_id) AS headcount,\n    ROUND(AVG(annual_salary), 2) AS average_annual_salary\nFROM hr_employees_messy\nGROUP BY employment_type",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: Employee headcount and average annual salary by employment type across the entire dataset (`hr_employees_messy`).\n\n* **Contract**: Headcount of 136 employees, with an average annual salary of 106464.20.\n* **Full-Time**: Headcount of 563 employees, with an average annual salary of 107904.51.\n* **Part-Time**: Headcount of 101 employees, with an average annual salary of 108896.25."
+    "final_answer": "* **Contract:** Headcount is 136 with an average annual salary of 106464.20.\n* **Full-Time:** Headcount is 563 with an average annual salary of 107904.51.\n* **Part-Time:** Headcount is 101 with an average annual salary of 108896.25."
   },
   {
     "run": 3,
     "id": "e04_sql_hired_in_2024",
     "category": "sql",
-    "latency_ms": 83383.9,
+    "latency_ms": 7462.8,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1788,17 +1785,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "-- assumption: using hire_date\nSELECT COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nWHERE SUBSTR(hire_date, 1, 4) = '2024'",
+    "sql_query": "SELECT COUNT(*) AS employee_count \nFROM hr_employees_messy \nWHERE strftime('%Y', hire_date) = '2024'",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "* Scope: Employees hired in 2024\n* Number of employees hired: 168"
+    "final_answer": "- 168 employees were hired in 2024."
   },
   {
     "run": 3,
     "id": "e05_sql_attrition_rate_by_dept",
     "category": "sql",
-    "latency_ms": 14551.8,
+    "latency_ms": 4077.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1827,13 +1824,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the scope of all departments (`hr_employees_messy`).\n\n* **Sales:** 16.20% attrition rate\n* **Operations:** 11.67% attrition rate\n* **Engineering:** 8.17% attrition rate\n* **Support:** 7.69% attrition rate\n* **Finance:** 5.56% attrition rate\n* **HR:** 5.26% attrition rate"
+    "final_answer": "Here is the attrition rate percentage by department based on the company data:\n\n* **Sales:** 16.20%\n* **Operations:** 11.67%\n* **Engineering:** 8.17%\n* **Support:** 7.69%\n* **Finance:** 5.56%\n* **HR:** 5.26%"
   },
   {
     "run": 3,
     "id": "e06_sql_top3_locations_salary",
     "category": "sql",
-    "latency_ms": 15663.3,
+    "latency_ms": 3535.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -1862,13 +1859,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to the global scope across all locations.\n\n* **Austin**: $19,366,226.73 total annual salary\n* **Boston**: $18,022,883.16 total annual salary\n* **Denver**: $17,507,195.72 total annual salary"
+    "final_answer": "* **Austin**: $19,366,226.73\n* **Boston**: $18,022,883.16\n* **Denver**: $17,507,195.72"
   },
   {
     "run": 3,
     "id": "e07_chart_headcount_by_dept_bar",
     "category": "chart",
-    "latency_ms": 57897.8,
+    "latency_ms": 11646.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -1893,17 +1890,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT department, COUNT(employee_id) AS employee_headcount\nFROM hr_employees_messy\nGROUP BY department\nORDER BY employee_headcount DESC",
+    "sql_query": "SELECT department, COUNT(employee_id) AS headcount\nFROM hr_employees_messy\nGROUP BY department\nORDER BY headcount DESC",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Employee headcount by department (across all departments):\n\n* Engineering: 257 employees\n* Sales: 179 employees\n* Operations: 120 employees\n* Finance: 90 employees\n* Support: 78 employees\n* HR: 76 employees"
+    "final_answer": "* Engineering: 257 employees\n* Sales: 179 employees\n* Operations: 120 employees\n* Finance: 90 employees\n* Support: 78 employees\n* HR: 76 employees"
   },
   {
     "run": 3,
     "id": "e08_chart_employment_type_donut",
     "category": "chart",
-    "latency_ms": 27261.3,
+    "latency_ms": 9559.5,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": true,
@@ -1928,17 +1925,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT employment_type, COUNT(employee_id) AS employee_count\nFROM hr_employees_messy\nGROUP BY employment_type",
+    "sql_query": "SELECT employment_type, COUNT(employee_id) AS employee_count, ROUND(100.0 * COUNT(employee_id) / SUM(COUNT(employee_id)) OVER(), 2) AS percentage FROM hr_employees_messy GROUP BY employment_type",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The numbers apply to all employees across the global dataset (`employment_type`: Contract 136, Full-Time 563, Part-Time 101).\n\n* **Key Insights:**\n  * Full-Time employees make up the largest group with 563 employees.\n  * Contract employees total 136.\n  * Part-Time employees total 101.\n\n* **Recommended Actions:**\n  * Review workforce distribution to ensure adequate staffing levels across full-time, part-time, and contract roles.\n  * Monitor onboarding and management workflows tailored to each employment type."
+    "final_answer": "* Contract: 136 employees (17.00%)\n* Full-Time: 563 employees (70.38%)\n* Part-Time: 101 employees (12.63%)"
   },
   {
     "run": 3,
     "id": "e09_rag_return_window_home_apparel",
     "category": "rag_policy",
-    "latency_ms": 14055.5,
+    "latency_ms": 13072.7,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -1988,13 +1985,13 @@
         "similarity": 0.5697
       }
     ],
-    "final_answer": "Scope: Retail Merchandise Returns and Warranty Policy (2026 Edition) [Public_Returns_and_Warranty_Policy.pdf].\n\n* **Home Goods:** The return window is 45 days, with no restocking fee, and items must be unused or defective [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n* **Apparel:** The return window is 30 days, with no restocking fee, and items must be unworn with tags attached [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
+    "final_answer": "According to the returns policy [Public_Returns_and_Warranty_Policy.pdf]:\n\n* **Home Goods:** 45 days [Public_Returns_and_Warranty_Policy.pdf]\n* **Apparel:** 30 days [Public_Returns_and_Warranty_Policy.pdf]"
   },
   {
     "run": 3,
     "id": "e10_rag_electronics_restocking_fee",
     "category": "rag_policy",
-    "latency_ms": 8888.8,
+    "latency_ms": 11355.3,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2044,13 +2041,13 @@
         "similarity": 0.4382
       }
     ],
-    "final_answer": "According to the retail merchandise return scope for electronics [Public_Returns_and_Warranty_Policy.pdf]:\n\n* The 15% restocking fee applies to opened consumer electronics returned more than fourteen days after delivery [Public_Returns_and_Warranty_Policy.pdf].\n* This fee does not apply if the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf]."
+    "final_answer": "Based on the policy documents, here are the key details regarding the restocking fee for opened electronics:\n\n* **Timing:** The 15% restocking fee applies to opened consumer electronics returned more than fourteen days after delivery [Public_Returns_and_Warranty_Policy.pdf - Pages 1, 2].\n* **Exception:** The restocking fee does not apply if the unit is verified as defective upon arrival [Public_Returns_and_Warranty_Policy.pdf - Page 1]."
   },
   {
     "run": 3,
     "id": "e11_rag_refurbished_warranty",
     "category": "rag_policy",
-    "latency_ms": 5394.8,
+    "latency_ms": 3075.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2100,13 +2097,13 @@
         "similarity": 0.538
       }
     ],
-    "final_answer": "* Scope: Certified refurbished units warranty policy across all regions and segments.\n\n* **Key Insights & Recommended Actions:**\n  * Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n  * Ensure customer service and warranty claims workflows verify that valid proof of purchase or order confirmation numbers are provided for every claim [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
+    "final_answer": "Based on the policy documents:\n\n* Certified refurbished units carry a ninety-day replacement warranty [Public_Returns_and_Warranty_Policy.pdf - Page 2].\n* A valid proof of purchase or order confirmation number is mandatory for every warranty claim [Public_Returns_and_Warranty_Policy.pdf - Page 2]."
   },
   {
     "run": 3,
     "id": "e12_rag_free_standard_ground_subtotal",
     "category": "rag_policy",
-    "latency_ms": 11588.4,
+    "latency_ms": 11693.1,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2156,13 +2153,13 @@
         "similarity": 0.3691
       }
     ],
-    "final_answer": "* Scope: Domestic orders evaluated under the shipping policy guide [Shipping_and_Fulfillment_Guide.pdf].\n* Standard Ground shipping is complimentary on all domestic orders whose merchandise subtotal equals or exceeds seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf]."
+    "final_answer": "Based on the shipping policy guide, domestic orders qualify for complimentary Standard Ground shipping when the merchandise subtotal equals or exceeds seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf].\n\n* **Free Shipping Threshold:** Merchandise subtotal equal to or exceeding seventy-five dollars after promotional discounts [Shipping_and_Fulfillment_Guide.pdf].\n* **Orders Below Threshold:** Incur a flat Standard Ground shipping charge of seven dollars and ninety-five cents [Shipping_and_Fulfillment_Guide.pdf]."
   },
   {
     "run": 3,
     "id": "e13_rag_next_day_pobox_cutoff",
     "category": "rag_policy",
-    "latency_ms": 37608.0,
+    "latency_ms": 4324.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2173,9 +2170,9 @@
     "abstain_match": null,
     "ml_match": null,
     "kw_match": true,
-    "grounded_match": true,
+    "grounded_match": null,
     "citation_match": true,
-    "ungrounded_nums": [],
+    "ungrounded_nums": null,
     "invariant_match": null,
     "faithfulness": null,
     "fallback_used": false,
@@ -2212,13 +2209,13 @@
         "similarity": 0.4265
       }
     ],
-    "final_answer": "According to the shipping guide ([Shipping_and_Fulfillment_Guide.pdf]), Next-Day Air orders cannot ship to a PO Box, as Post Office Box destinations are eligible exclusively for Standard Ground postal handoff [Shipping_and_Fulfillment_Guide.pdf]. The cutoff time for Next-Day Air orders to dispatch the same business day is 2:00 PM Eastern [Shipping_and_Fulfillment_Guide.pdf]."
+    "final_answer": "According to the shipping guide ([Shipping_and_Fulfillment_Guide.pdf - Page 1]):\n\n* Next-Day Air orders **cannot** ship to a Post Office Box, as Post Office Box destinations are eligible exclusively for Standard Ground postal handoff and are excluded from Next-Day Air courier service [Shipping_and_Fulfillment_Guide.pdf - Page 1].\n* The cutoff time for Next-Day Air orders to clear fraud screening and dispatch the same business day is **two o clock PM Eastern** [Shipping_and_Fulfillment_Guide.pdf - Page 1]."
   },
   {
     "run": 3,
     "id": "e14_abstain_401k_match",
     "category": "abstain",
-    "latency_ms": 4628.6,
+    "latency_ms": 14072.9,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2247,13 +2244,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "Scope: All company policies and documents currently uploaded.\n\n* The currently uploaded documents do not contain information regarding the company 401(k) employer match percentage."
+    "final_answer": "The currently uploaded documents do not contain information regarding the company 401k employer match percentage."
   },
   {
     "run": 3,
     "id": "e15_abstain_bereavement_leave",
     "category": "abstain",
-    "latency_ms": 11866.0,
+    "latency_ms": 2880.1,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2282,13 +2279,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain information regarding bereavement leave for full-time staff, as no matching content was found in the policy documents."
+    "final_answer": "The currently uploaded documents do not contain information regarding bereavement leave for full-time staff."
   },
   {
     "run": 3,
     "id": "e16_abstain_gift_card_activation",
     "category": "abstain",
-    "latency_ms": 10201.5,
+    "latency_ms": 2443.6,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2317,13 +2314,13 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The currently uploaded documents do not contain information regarding the minimum gift card purchase amount to waive activation fees."
+    "final_answer": "The currently uploaded documents do not contain information regarding the minimum gift card purchase amount required to waive activation fees."
   },
   {
     "run": 3,
     "id": "e17_abstain_drone_delivery",
     "category": "abstain",
-    "latency_ms": 8175.9,
+    "latency_ms": 2512.4,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2335,7 +2332,7 @@
     "ml_match": null,
     "kw_match": true,
     "grounded_match": null,
-    "citation_match": null,
+    "citation_match": true,
     "ungrounded_nums": null,
     "invariant_match": null,
     "faithfulness": null,
@@ -2373,13 +2370,13 @@
         "similarity": 0.4222
       }
     ],
-    "final_answer": "The currently uploaded documents do not contain information regarding whether international orders are eligible for Next-Day Air drone delivery (the policy documents only cover domestic shipping tiers and international returns)."
+    "final_answer": "Based on the uploaded policy documents [Shipping_and_Fulfillment_Guide.pdf], here are the key insights regarding your question:\n\n* **Scope of Documents:** The currently uploaded policy documents cover domestic shipping tiers, cutoffs, and claims, as well as retail merchandise returns and warranty policies.\n* **Document Silence:** The documents do not contain information regarding international orders and their eligibility for Next-Day Air drone delivery."
   },
   {
     "run": 3,
     "id": "e18_abstain_alcohol_expense_cap",
     "category": "abstain",
-    "latency_ms": 18709.6,
+    "latency_ms": 3073.0,
     "expect_sql": false,
     "sql_match": null,
     "expect_chart": false,
@@ -2414,7 +2411,7 @@
     "run": 3,
     "id": "e19_edge_ambiguous_best_dept",
     "category": "edge",
-    "latency_ms": 14044.7,
+    "latency_ms": 8958.0,
     "expect_sql": true,
     "sql_match": null,
     "expect_chart": false,
@@ -2424,7 +2421,7 @@
     "rag_match": null,
     "abstain_match": null,
     "ml_match": null,
-    "kw_match": true,
+    "kw_match": false,
     "grounded_match": true,
     "citation_match": null,
     "ungrounded_nums": [],
@@ -2439,17 +2436,17 @@
       "needs_rag": false,
       "needs_ml": false
     },
-    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation, ROUND(100.0 * (1 - AVG(attrition_flag)), 2) AS retention_rate FROM hr_employees_messy GROUP BY department ORDER BY retention_rate DESC, avg_total_compensation DESC LIMIT 1",
+    "sql_query": "SELECT department, ROUND(AVG(annual_salary + COALESCE(bonus_amount, 0)), 2) AS avg_total_compensation, ROUND(100.0 * (1.0 - AVG(attrition_flag)), 2) AS retention_rate FROM hr_employees_messy GROUP BY department ORDER BY retention_rate DESC, avg_total_compensation DESC LIMIT 1",
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The analysis scope applies to all departments in the hr_employees_messy dataset, ordered by highest retention rate and then highest average total compensation.\n\n* **Best Performing Department:** HR, with a retention rate of 94.74% and an average total compensation of $92,115.66."
+    "final_answer": "* Based on the retention rate and average total compensation, the **HR** department is performing best with a retention rate of 94.74% and an average total compensation of $92,115.66."
   },
   {
     "run": 3,
     "id": "e20_edge_missing_supervisor",
     "category": "edge",
-    "latency_ms": 30826.5,
+    "latency_ms": 5347.9,
     "expect_sql": true,
     "sql_match": true,
     "expect_chart": false,
@@ -2478,6 +2475,6 @@
     "sql_error": null,
     "sql_retries": 0,
     "retrieved_sources": [],
-    "final_answer": "The requested field is not available in the schema. No data is available for average salary by supervisor name."
+    "final_answer": "* No data is available because the requested field is not available in the schema."
   }
 ]
