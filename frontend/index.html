@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1821,7 +1821,7 @@
               <span contenteditable="true" onblur="itemTitleBlur('${safeId}', this.innerText)" class="text-xs font-bold focus:outline-none truncate">${escapeHtml(item.title)}</span>
               <span class="text-[10px] font-bold uppercase text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">${escapeHtml(item.chartType)}</span>
             </div>
-            <div id="plot_${escapeHtml(item.id)}" class="flex-1 w-full"></div>
+            <div id="plot_${escapeHtml(item.id)}" class="flex-1 w-full min-h-0 overflow-hidden"></div>
           `;
         } else if (item.kind === "table") {
           const cols = item.cols || [];

@@ -20,3 +20,8 @@ backend/tests/eval_latest*.json
 .vscode/
 .pytest_cache/
 backend/tests/
+
+**/.env
+**/.env.*
+**/venv
+**/.venv
