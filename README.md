@@ -48,7 +48,7 @@ flowchart LR
 
 - **CSV / Excel (`.csv`, `.xlsx`, `.xls`)**: Upload single files or folders in the **+ Connect DB / Folders / PDFs** modal. Uploads automatically detect shifted headers, strip currency/percent symbols into numeric columns, normalize mixed date formats to `YYYY-MM-DD`, and report the detected column type profile.
 - **Documents (`.pdf`, `.docx`, `.txt`)**: Upload policy/SOP documents per workspace. Multi-paragraph pages and PDF tables are chunked with page numbers (`[p. N]`); scanned image-only PDFs are skipped and flagged in `needs_ocr`.
-- **PostgreSQL / MySQL**: Connect external databases via SQLAlchemy URL in the workspace modal.
+- **SQLite databases**: Connect one with a `sqlite:///` URL in the workspace panel. Queries run read-only with a 15-second timeout.
   > **Important:** Always connect with a read-only database user. The backend also enforces read-only transaction mode and a 15-second statement timeout on PostgreSQL, MySQL, and SQLite connections, and masks passwords (`***`) in workspace API responses.
 - **Business metrics YAML**: Each custom workspace can define its own optional business metrics glossary (`WORKSPACES_DIR/<source_id>_metrics.yaml`) via the **Business metrics (optional)** box in the workspace panel (`GET`/`POST /api/workspaces/metrics`). The demo `metrics.yaml` applies only to the `default_ops` workspace.
 - **Privacy notice**:
