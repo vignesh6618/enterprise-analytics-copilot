@@ -238,9 +238,9 @@ async def upload_sheet_workspace(name: str = Form(...), files: list[UploadFile] 
     tmp = tempfile.mkdtemp(prefix="ws_upload_")
     try:
         pairs = []
-        for f in valid:
+        for idx, f in enumerate(valid):
             clean = os.path.basename(f.filename)
-            path = os.path.join(tmp, clean)
+            path = os.path.join(tmp, f"{idx}_{clean}")
             with open(path, "wb") as out:
                 out.write(await _read_limited(f))
             pairs.append((path, clean))

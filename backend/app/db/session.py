@@ -1,5 +1,6 @@
 """Workspace registry, read-only SQL sandbox, schema inspection and JSON-safety helpers."""
 import json
+import logging
 import math
 import os
 import re
@@ -18,6 +19,8 @@ from sqlalchemy.pool import NullPool
 
 from app import config
 from app.config import DEFAULT_DB_URL, REGISTRY_PATH, RULES_DIR, WORKSPACES_DIR
+
+logger = logging.getLogger(__name__)
 
 os.makedirs(WORKSPACES_DIR, exist_ok=True)
 METRICS_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "metrics.yaml"))
@@ -317,12 +320,120 @@ def _clean_columns(columns) -> list[str]:
     return out
 
 
-CURRENCY = re.compile(r"[\$,%₹€£\s]")
+_NULL_TOKENS = {"", "nan", "None", "NaN", "NaT", "<NA>"}
+_LEADING_ZERO_RE = re.compile(r"^0\d+$")
+_CURRENCY_RE = re.compile(r"[$%₹€£]")
+_PLAIN_NUM_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]\d+)?$")
+_SPACE_THOUS_RE = re.compile(r"^[+-]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?$")
+_US_THOUS_DEC_RE = re.compile(r"^[+-]?\d{1,3}(?:,\d{3})+\.\d+$")
+_US_THOUS_MULTI_RE = re.compile(r"^[+-]?\d{1,3}(?:,\d{3}){2,}$")
+_US_THOUS_ONE_RE = re.compile(r"^[+-]?\d{1,3},\d{3}$")
+_US_DEC_NON3_RE = re.compile(r"^[+-]?\d*\.(?:\d{1,2}|\d{4,})$")
+_US_DOT_ONE3_RE = re.compile(r"^[+-]?\d{1,3}\.\d{3}$")
+_INDIAN_NUM_RE = re.compile(r"^[+-]?\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?$")
+_EU_THOUS_DEC_RE = re.compile(r"^[+-]?\d{1,3}(?:\.\d{3})+,\d+$")
+_EU_THOUS_MULTI_RE = re.compile(r"^[+-]?\d{1,3}(?:\.\d{3}){2,}$")
+_EU_DEC_NON3_RE = re.compile(r"^[+-]?\d+,(?:\d{1,2}|\d{4,})$")
+_NUM_COMMA_RE = re.compile(r"^[+-]?\d[\d.]*,\d+$")
+
+
+def _normalize_text_series(s: pd.Series) -> pd.Series:
+    is_na = s.isna()
+    s_str = s.astype(str).str.strip()
+    return s_str.astype(object).where(~(is_na | s_str.isin(_NULL_TOKENS)), None)
+
+
+def _strip_currency_token(v: str) -> str:
+    t = _CURRENCY_RE.sub("", v).strip()
+    t = re.sub(r"^([+-])\s+", r"\1", t)
+    if _SPACE_THOUS_RE.match(t):
+        t = t.replace(" ", "")
+    return t
+
+
+def _detect_num_style(tokens: list[str]) -> str:
+    has_eu = any(
+        _EU_THOUS_DEC_RE.match(t) or _EU_THOUS_MULTI_RE.match(t) or _EU_DEC_NON3_RE.match(t)
+        for t in tokens
+    )
+    has_us = any(
+        _US_THOUS_DEC_RE.match(t)
+        or _US_THOUS_MULTI_RE.match(t)
+        or _INDIAN_NUM_RE.match(t)
+        or _US_DEC_NON3_RE.match(t)
+        for t in tokens
+    )
+    if has_eu and has_us:
+        return "mixed"
+    return "eu" if has_eu else "us"
+
+
+def _normalize_num_token(t: str, style: str) -> str | None:
+    if re.match(r"^[+-]?\d+$", t):
+        return t
+    if _EU_THOUS_DEC_RE.match(t):
+        return t.replace(".", "").replace(",", ".")
+    if _US_THOUS_DEC_RE.match(t) or _INDIAN_NUM_RE.match(t) or _US_THOUS_MULTI_RE.match(t):
+        return t.replace(",", "")
+    if _EU_THOUS_MULTI_RE.match(t):
+        return t.replace(".", "")
+    if _EU_DEC_NON3_RE.match(t):
+        return t.replace(",", ".")
+    if _US_THOUS_ONE_RE.match(t):
+        if style == "us":
+            return t.replace(",", "")
+        if style == "eu":
+            return t.replace(",", ".")
+        return None
+    if _US_DOT_ONE3_RE.match(t):
+        if style == "eu":
+            return t.replace(".", "")
+        if style == "us":
+            return t
+        return None
+    if _PLAIN_NUM_RE.match(t):
+        return t
+    return None
+
+
+def _format_empty_note(bad_vals: list, kind: str) -> str:
+    examples = list(dict.fromkeys(str(v) for v in bad_vals))
+    shown = ", ".join(repr(v) for v in examples[:5])
+    if len(examples) > 5:
+        shown += ", ..."
+    noun = "value" if len(bad_vals) == 1 else "values"
+    return f"{len(bad_vals)} {kind} {noun} turned empty: {shown}"
+
+
+def _has_leading_zeros(non_null: pd.Series) -> bool:
+    return bool(len(non_null) and non_null.map(lambda v: bool(_LEADING_ZERO_RE.match(v))).any())
+
+
+def _parse_numeric_series(s: pd.Series) -> tuple[pd.Series | None, list]:
+    non_null = s.dropna()
+    if not len(non_null) or _has_leading_zeros(non_null):
+        return None, []
+    cleaned_non_null = [_strip_currency_token(v) for v in non_null]
+    style = _detect_num_style(cleaned_non_null)
+    norm_non_null = [_normalize_num_token(t, style) for t in cleaned_non_null]
+    nums_non_null = pd.to_numeric(pd.Series(norm_non_null, index=non_null.index), errors="coerce")
+    if nums_non_null.notna().mean() < 0.9:
+        return None, []
+    bad_vals = non_null[nums_non_null.isna()].tolist()
+    norm_all = s.map(lambda v: _normalize_num_token(_strip_currency_token(v), style) if isinstance(v, str) else v)
+    return pd.to_numeric(norm_all, errors="coerce"), bad_vals
 
 
 def _parse_dates(s):
     vals = s.dropna().astype(str)
-    sl = vals[vals.str.match(r"^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$")]
+    if not len(vals):
+        return None, None
+    non_eu_vals = vals[~vals.str.match(_NUM_COMMA_RE)]
+    if not len(non_eu_vals):
+        return None, None
+    if not non_eu_vals.str.contains(r"[/-]|[A-Za-z]{3}|^\d{1,2}\.\d{1,2}\.\d{2,4}$", regex=True).any():
+        return None, None
+    sl = non_eu_vals[non_eu_vals.str.match(r"^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$")]
     dayfirst, note = False, None
     if len(sl):
         p = sl.str.split(r"[/-]", expand=True).astype(int)
@@ -334,28 +445,49 @@ def _parse_dates(s):
             return None, None  # mixed day/month orders: leave the column as text
         else:
             note = "ambiguous day/month order; read as MM/DD"
-    return pd.to_datetime(s, dayfirst=dayfirst, format="mixed", errors="coerce"), note
+    safe_s = s.where(s.isna() | ~s.astype(str).str.match(_NUM_COMMA_RE), None)
+    return pd.to_datetime(safe_s, dayfirst=dayfirst, format="mixed", errors="coerce"), note
 
 
 def _clean_frame(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, str]]:
     profile: dict[str, str] = {}
-    df = df.dropna(how="all").dropna(axis=1, how="all").copy()
+    df = df.copy()
+    text_cols: set[str] = set()
     for c in df.columns:
         s = df[c]
         if not pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_datetime64_any_dtype(s) and not pd.api.types.is_bool_dtype(s):
-            s = s.astype(str).str.strip()
-            s = s.astype(object).where(~s.isin(["", "nan", "None", "NaN", "NaT", "<NA>"]), None)
+            df[c] = _normalize_text_series(s)
+            text_cols.add(c)
+    df = df.dropna(how="all").dropna(axis=1, how="all").copy()
+    for c in df.columns:
+        s = df[c]
+        if c in text_cols:
             non_null = s.dropna()
-            nums = pd.to_numeric(non_null.map(lambda v: CURRENCY.sub("", v)), errors="coerce")
-            if len(nums) and nums.notna().mean() >= 0.9:
-                df[c] = pd.to_numeric(s.map(lambda v: CURRENCY.sub("", v) if isinstance(v, str) else v), errors="coerce")
-                profile[c] = "number"
+            if _has_leading_zeros(non_null):
+                df[c] = s
+                profile[c] = "text"
+                continue
+            nums, bad_nums = _parse_numeric_series(s)
+            if nums is not None:
+                df[c] = nums
+                if bad_nums:
+                    note = _format_empty_note(bad_nums, "non-numeric")
+                    logger.warning("Column '%s': %s", c, note)
+                    profile[c] = f"number ({note})"
+                else:
+                    profile[c] = "number"
                 continue
             if len(non_null):
                 dates, date_note = _parse_dates(s)
                 if dates is not None and dates.loc[non_null.index].notna().mean() >= 0.9:
-                    df[c] = dates.dt.strftime("%Y-%m-%d")
-                    profile[c] = f"date ({date_note})" if date_note else "date"
+                    df[c] = dates.dt.strftime("%Y-%m-%d").where(dates.notna(), None)
+                    bad_dates = non_null[dates.loc[non_null.index].isna()].tolist()
+                    notes = [date_note] if date_note else []
+                    if bad_dates:
+                        empty_note = _format_empty_note(bad_dates, "unparsed")
+                        logger.warning("Column '%s': %s", c, empty_note)
+                        notes.append(empty_note)
+                    profile[c] = f"date ({'; '.join(notes)})" if notes else "date"
                     continue
             df[c] = s
             profile[c] = "text"
@@ -382,6 +514,14 @@ def _needs_header_rescan(cleaned_cols: list[str]) -> bool:
     return unnamed > (len(cleaned_cols) / 2.0)
 
 
+def _unique_table_name(base_name: str, used: set[str]) -> str:
+    candidate, n = base_name, 2
+    while candidate in used:
+        candidate, n = f"{base_name}_{n}", n + 1
+    used.add(candidate)
+    return candidate
+
+
 def create_tabular_workspace(name: str, file_path: str, original_filename: str) -> dict:
     return create_multi_tabular_workspace(name, [(file_path, original_filename)])
 
@@ -393,36 +533,39 @@ def create_multi_tabular_workspace(name: str, files: list[tuple[str, str]]) -> d
     ws_url = "sqlite:///" + ws_db_path.replace("\\", "/")
     ws_engine = create_engine(ws_url, poolclass=NullPool)
     loaded: list[str] = []
+    used_tables: set[str] = set()
     profiles: dict[str, dict[str, str]] = {}
     try:
         for idx, (file_path, original) in enumerate(files):
             ext = os.path.splitext(original)[1].lower()
             base = _safe_name(os.path.splitext(original)[0], f"table_{idx + 1}")
             if ext == ".csv":
-                df = pd.read_csv(file_path)
+                df = pd.read_csv(file_path, dtype=str, keep_default_na=False)
                 cols = _clean_columns(df.columns)
                 if _needs_header_rescan(cols):
-                    raw_df = pd.read_csv(file_path, header=None, nrows=10)
+                    raw_df = pd.read_csv(file_path, header=None, nrows=10, dtype=str, keep_default_na=False)
                     hdr = _detect_header_row(raw_df)
                     if hdr is not None:
-                        df = pd.read_csv(file_path, header=hdr)
+                        df = pd.read_csv(file_path, header=hdr, dtype=str, keep_default_na=False)
                         cols = _clean_columns(df.columns)
                 df.columns = cols
                 df, prof = _clean_frame(df)
-                df.to_sql(base, ws_engine, if_exists="replace", index=False)
-                loaded.append(base)
-                profiles[base] = prof
+                table = _unique_table_name(base, used_tables)
+                df.to_sql(table, ws_engine, if_exists="replace", index=False)
+                loaded.append(table)
+                profiles[table] = prof
             elif ext in (".xlsx", ".xls"):
-                sheets = pd.read_excel(file_path, sheet_name=None)
+                sheets = pd.read_excel(file_path, sheet_name=None, dtype=str, keep_default_na=False)
                 for s_idx, (sheet, df) in enumerate(sheets.items()):
                     s_clean = _safe_name(sheet, f"sheet_{s_idx + 1}")
-                    table = base if len(sheets) == 1 else f"{base}_{s_clean}"
+                    raw_table = base if len(sheets) == 1 else f"{base}_{s_clean}"
+                    table = _unique_table_name(raw_table, used_tables)
                     cols = _clean_columns(df.columns)
                     if _needs_header_rescan(cols):
-                        raw_df = pd.read_excel(file_path, sheet_name=sheet, header=None, nrows=10)
+                        raw_df = pd.read_excel(file_path, sheet_name=sheet, header=None, nrows=10, dtype=str, keep_default_na=False)
                         hdr = _detect_header_row(raw_df)
                         if hdr is not None:
-                            df = pd.read_excel(file_path, sheet_name=sheet, header=hdr)
+                            df = pd.read_excel(file_path, sheet_name=sheet, header=hdr, dtype=str, keep_default_na=False)
                             cols = _clean_columns(df.columns)
                     df.columns = cols
                     df, prof = _clean_frame(df)

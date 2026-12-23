@@ -8,7 +8,23 @@ from app.db.session import get_active_source
 from app.db.vector_store import SUPPORTED_DOC_EXTS, get_active_docs_dir
 
 ALLOWED_CHARTS = {"none", "bar", "line", "area", "pie", "donut", "scatter", "funnel", "box", "histogram"}
-WRITE_REQUEST_RE = re.compile(r"\b(delete|drop|update|insert|alter|truncate)\b|\bset\s+\w+\s+to\b", re.IGNORECASE)
+WRITE_REQUEST_RE = re.compile(
+    r"(?:"
+    r"\bdrop\s+(?:if\s+exists\s+)?(?:the\s+)?(?:table|database|schema|view|index|column|trigger)\b"
+    r"|\bdrop\s+the\s+\w+\s+table\b"
+    r"|\bdrop\s+all\s+(?:tables?|rows?|records?|data)\b"
+    r"|\bdelete\s+(?:from\b|all\b|every\b|(?:the\s+)?(?:rows?|records?|entries|data|tables?)\b|\w+\s+(?:where|from)\b)"
+    r"|\bupdate\s+(?:[\w\"`\[]+\.)?[\w\"`\[]+\s+set\b"
+    r"|\bupdate\s+(?:all\b|every\b|(?:the\s+)?(?:rows?|records?|entries|data|table)\b)"
+    r"|\bupdate\s+(?:the\s+)?(?!to\b|on\b|for\b|in\b|from\b|with\b|by\b|about\b|of\b|at\b|after\b|before\b|since\b|during\b)\w+\s+(?:to\s+(?:-?\d+(?:\.\d+)?|['\"][^'\"]*['\"]|null\b|none\b|true\b|false\b|zero\b)|=\s*\S+)"
+    r"|\binsert\s+into\b"
+    r"|\binsert\s+(?:a\s+|new\s+|the\s+)?(?:rows?|records?|entries|data|values)\b"
+    r"|\balter\s+(?:the\s+)?(?:table|database|schema|view|index|column)\b"
+    r"|\btruncate\s+(?:the\s+)?(?:table|all)\b"
+    r"|\bset\s+(?:the\s+)?(?!up\b|out\b|in\b|off\b|on\b|back\b|aside\b|forth\b|down\b|about\b|of\b|to\b|for\b|by\b|at\b|with\b|from\b|equal\b|close\b|prior\b|due\b|next\b|according\b|relative\b|similar\b|near\b|going\b|supposed\b|expected\b|likely\b|meant\b|intended\b|able\b|ready\b|used\b)[a-zA-Z_][\w.]*\s+(?:to|=)\s*\S+"
+    r")",
+    re.IGNORECASE,
+)
 
 
 def _infer_chart_type(question: str) -> str:

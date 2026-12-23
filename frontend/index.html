@@ -790,7 +790,8 @@
 
     async function uploadSheetSource(inputId) {
       const name = document.getElementById("sheetWsName").value.trim(), fileInput = document.getElementById(inputId);
-      if (!name || !fileInput.files.length) return;
+      if (!name) return alert("Please enter a workspace name.");
+      if (!fileInput.files.length) return alert("Please choose a file first.");
       const form = new FormData(); form.append("name", name);
       for (const f of fileInput.files) form.append("files", f);
       const res = await fetch("/api/workspaces/upload-sheet", { method: "POST", body: form });
@@ -807,7 +808,7 @@
 
     async function uploadWorkspacePdfs(inputId) {
       const pdfInput = document.getElementById(inputId);
-      if (!pdfInput.files.length) return;
+      if (!pdfInput.files.length) return alert("Please choose a file first.");
       const form = new FormData();
       for (const f of pdfInput.files) form.append("files", f);
       const res = await fetch("/api/workspaces/upload-docs", { method: "POST", body: form });
